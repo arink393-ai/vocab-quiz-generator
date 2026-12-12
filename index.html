@@ -184,6 +184,21 @@
 
   .foot-note{font-size:11px;color:#999;text-align:center;margin-top:18px}
 
+  /* ---------- 課程匯入 Modal ---------- */
+  .modal-mask{position:fixed;inset:0;background:rgba(28,39,51,.45);display:flex;align-items:center;justify-content:center;z-index:50;padding:16px}
+  .modal{background:#fff;border-radius:14px;box-shadow:0 10px 40px rgba(28,39,51,.3);width:100%;max-width:520px;max-height:90vh;display:flex;flex-direction:column;overflow:hidden}
+  .modal-head{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--line)}
+  .modal-head h2{margin:0;font-size:17px}
+  .modal-x{border:none;background:none;font-size:18px;color:var(--ink-soft);cursor:pointer;padding:4px 8px;border-radius:6px}
+  .modal-x:hover{background:#f6f8f9}
+  .modal .seg#srcTab{margin:14px 20px 0}
+  .tab-pane{padding:14px 20px 0;overflow:auto}
+  .tab-pane select[size]{width:100%;font-size:13.5px}
+  .tab-pane select[size] option{padding:5px 6px}
+  .modal-foot{margin-top:auto;padding:14px 20px;border-top:1px solid var(--line)}
+  .modal-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:8px}
+  .modal .status{min-height:16px}
+
   /* 批次列印容器（平時隱藏） */
   #printArea{display:none}
 
@@ -239,6 +254,8 @@
         <button id="saveListBtn" title="把目前單字表存成單字書">另存</button>
         <button id="delListBtn" title="刪除選取的單字書">刪除</button>
       </div>
+
+      <button class="btn ghost" id="importLessonBtn" style="width:100%;margin-bottom:8px">📚 從課程匯入單字（英語貓咪島／龍騰）</button>
 
       <div class="seg" id="wordSrcSeg" style="margin-bottom:8px">
         <button data-wsrc="manual" class="on">✏️ 手動輸入</button>
@@ -335,6 +352,60 @@
     <div class="paper empty" id="paper">填好左側單字表後，按「產生考卷」即可在這裡預覽。</div>
   </main>
 
+</div>
+
+<!-- ===== 課程匯入 Modal ===== -->
+<div id="lessonModal" class="modal-mask" style="display:none">
+  <div class="modal">
+    <div class="modal-head">
+      <h2>從課程匯入單字</h2>
+      <button class="modal-x" id="lessonClose" aria-label="關閉">✕</button>
+    </div>
+    <div class="seg" id="srcTab">
+      <button data-tab="cat" class="on">🐱 英語貓咪島（閱讀課）</button>
+      <button data-tab="lt">📘 龍騰課本</button>
+    </div>
+
+    <!-- 英語貓咪島 -->
+    <div id="tabCat" class="tab-pane">
+      <div class="field">
+        <label>課程（依日期，新到舊）</label>
+        <input type="text" id="catSearch" placeholder="🔍 搜尋主題關鍵字（中英皆可）…">
+        <select id="catLesson" size="8" style="margin-top:8px"></select>
+      </div>
+      <div class="field">
+        <label>程度</label>
+        <div class="seg" id="catLevel">
+          <button data-lv="a" class="on">初級 A</button>
+          <button data-lv="b">中級 B</button>
+          <button data-lv="c">高級 C</button>
+          <button data-lv="all">全部</button>
+        </div>
+      </div>
+      <div class="status" id="catStatus"></div>
+    </div>
+
+    <!-- 龍騰課本 -->
+    <div id="tabLt" class="tab-pane" style="display:none">
+      <div class="field">
+        <label>冊別</label>
+        <select id="ltBook"></select>
+      </div>
+      <div class="field">
+        <label>課次</label>
+        <select id="ltLesson" size="8"></select>
+      </div>
+      <div class="status" id="ltStatus"></div>
+    </div>
+
+    <div class="modal-foot">
+      <div class="status" id="importPreview"></div>
+      <div class="modal-actions">
+        <button class="btn ghost" id="lessonCancel" style="width:auto;padding:10px 16px">取消</button>
+        <button class="btn primary" id="lessonLoad" style="width:auto;padding:10px 20px">載入到單字表</button>
+      </div>
+    </div>
+  </div>
 </div>
 
 <div id="printArea"></div>
@@ -851,8 +922,174 @@ Return ONLY a JSON array, no markdown, no extra text:
     $('ocrBtn').disabled=false;
   });
 
+  /* ===================================================================
+     課程匯入：英語貓咪島（同站 readings）＋ 龍騰（lessons/lungteng.json）
+     ＋ 連結匯入（#q=...，供貓咪島「出考卷」按鈕使用）
+     =================================================================== */
+  const CAT_BASE = '/grammarpath/readings/'; // 同源，免 CORS
+  let catData=null, ltData=null, catLevel='a';
+
+  // base64url ⇄ UTF-8（與貓咪島端共用同一編碼）
+  function b64urlEncode(str){ return btoa(unescape(encodeURIComponent(str))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); }
+  function b64urlDecode(s){ s=s.replace(/-/g,'+').replace(/_/g,'/'); while(s.length%4) s+='='; return decodeURIComponent(escape(atob(s))); }
+
+  // gloss=[en,pos,zh] 或 words=[en,zh] → 「en zh」文字（去重）
+  function pairsToText(pairs){
+    const seen=new Set(), out=[];
+    (pairs||[]).forEach(p=>{
+      if(!Array.isArray(p)) return;
+      const en=(p[0]||'').trim();
+      const zh=(p.length>=3?p[2]:p[1]||'').toString().trim();
+      if(!en||!zh) return;
+      const k=en.toLowerCase(); if(seen.has(k)) return; seen.add(k);
+      out.push(en+' '+zh);
+    });
+    return out.join('\n');
+  }
+
+  // 把一份課程灌入單字表
+  function applyImport({title, info, text}){
+    if(title) $('qTitle').value=title;
+    if(info)  $('qInfo').value=info;
+    $('words').value=text;
+    saveLastWords();
+    const mb=[...$('wordSrcSeg').children].find(b=>b.dataset.wsrc==='manual');
+    if(mb){ [...$('wordSrcSeg').children].forEach(c=>c.classList.toggle('on',c===mb)); $('photoBox').style.display='none'; }
+    if(state.sentSource==='manual') buildManualInputs();
+  }
+
+  // 連結匯入：#q=base64url(JSON{t,i,w})
+  function importFromHash(){
+    const m=(location.hash||'').match(/[#&]q=([^&]+)/);
+    if(!m) return;
+    try{
+      const obj=JSON.parse(b64urlDecode(m[1]));
+      const text=obj.w || (Array.isArray(obj.words)?pairsToText(obj.words):'');
+      if(!text) return;
+      applyImport({title:obj.t||'', info:obj.i||'', text});
+      const st=$('status'); st.className='status ok'; st.textContent='已從英語貓咪島帶入單字，按「產生考卷」即可。';
+      history.replaceState(null,'',location.pathname+location.search);
+    }catch(_){}
+  }
+
+  // Modal 開關
+  const modal=$('lessonModal');
+  function openModal(){ modal.style.display='flex'; loadCat(); loadLt(); }
+  function closeModal(){ modal.style.display='none'; }
+  $('importLessonBtn').addEventListener('click', openModal);
+  $('lessonClose').addEventListener('click', closeModal);
+  $('lessonCancel').addEventListener('click', closeModal);
+  modal.addEventListener('click', e=>{ if(e.target===modal) closeModal(); });
+
+  // 分頁
+  $('srcTab').addEventListener('click', e=>{
+    const b=e.target.closest('button'); if(!b) return;
+    [...$('srcTab').children].forEach(c=>c.classList.toggle('on',c===b));
+    const cat=b.dataset.tab==='cat';
+    $('tabCat').style.display=cat?'':'none';
+    $('tabLt').style.display=cat?'none':'';
+    updatePreview();
+  });
+
+  // 英語貓咪島：抓同站 readings（容忍 404、依日期新到舊）
+  async function loadCat(){
+    if(catData){ renderCatOptions(); return; }
+    const st=$('catStatus'); st.className='status'; st.innerHTML='<span class="spinner"></span>載入英語貓咪島課程…';
+    const months=[], now=new Date();
+    for(let k=6;k>=-1;k--){ const d=new Date(now.getFullYear(), now.getMonth()-k, 1); months.push(d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')); }
+    const all=[];
+    await Promise.all(months.map(async m=>{
+      try{ const r=await fetch(CAT_BASE+m+'.json',{cache:'no-cache'}); if(!r.ok) return; (await r.json()).forEach(a=>all.push(a)); }catch(_){}
+    }));
+    all.sort((a,b)=>String(b.day||b.date||'').localeCompare(String(a.day||a.date||'')));
+    catData=all;
+    if(!all.length){ st.className='status err'; st.textContent='載入失敗：請確認已連上網路（離線時無法取得最新課程）。'; return; }
+    st.className='status ok'; st.textContent=`共 ${all.length} 篇課程，選一篇與程度後按「載入」。`;
+    renderCatOptions();
+  }
+  function renderCatOptions(){
+    const q=($('catSearch').value||'').toLowerCase().trim(), sel=$('catLesson');
+    sel.innerHTML='';
+    (catData||[]).filter(a=> !q || (a.topic||'').toLowerCase().includes(q) || (a.zh||'').toLowerCase().includes(q))
+      .forEach(a=>{ const o=document.createElement('option'); o.value=a.id; o.textContent=`${a.day||a.date||''}　${a.zh||a.topic}`; sel.appendChild(o); });
+    if(sel.options.length) sel.selectedIndex=0;
+    updatePreview();
+  }
+  $('catSearch').addEventListener('input', renderCatOptions);
+  $('catLesson').addEventListener('change', updatePreview);
+  $('catLevel').addEventListener('click', e=>{
+    const b=e.target.closest('button'); if(!b) return;
+    catLevel=b.dataset.lv;
+    [...$('catLevel').children].forEach(c=>c.classList.toggle('on',c===b));
+    updatePreview();
+  });
+  function catGlossText(a, lv){
+    const levels=a.levels||{};
+    let pairs=[];
+    if(lv==='all'){ ['a','b','c'].forEach(x=>{ (levels[x]&&levels[x].gloss||[]).forEach(g=>pairs.push(g)); }); }
+    else pairs=(levels[lv]&&levels[lv].gloss)||[];
+    return pairsToText(pairs);
+  }
+
+  // 龍騰：lessons/lungteng.json（尚未提供時為空，顯示提示）
+  async function loadLt(){
+    if(ltData){ renderLtBooks(); return; }
+    const st=$('ltStatus'); st.className='status'; st.innerHTML='<span class="spinner"></span>載入龍騰單字…';
+    try{ const r=await fetch('./lessons/lungteng.json',{cache:'no-cache'}); if(!r.ok) throw 0; ltData=await r.json(); }
+    catch(_){ ltData={publisher:'龍騰', books:[]}; }
+    const n=(ltData.books||[]).reduce((s,b)=>s+((b.lessons||[]).length),0);
+    if(!n){ st.className='status'; st.textContent='尚未匯入龍騰單字。把各課單字給我、或編輯 lessons/lungteng.json 即可出現在這裡。'; }
+    else{ st.className='status ok'; st.textContent=`共 ${n} 課，選冊別與課次後按「載入」。`; }
+    renderLtBooks();
+  }
+  function renderLtBooks(){
+    const bs=$('ltBook'); bs.innerHTML='';
+    (ltData.books||[]).forEach((b,i)=>{ const o=document.createElement('option'); o.value=i; o.textContent=b.name||('第 '+(i+1)+' 冊'); bs.appendChild(o); });
+    renderLtLessons();
+  }
+  function renderLtLessons(){
+    const bi=parseInt($('ltBook').value)||0, book=(ltData.books||[])[bi]||{lessons:[]}, ls=$('ltLesson');
+    ls.innerHTML='';
+    (book.lessons||[]).forEach((l,i)=>{ const o=document.createElement('option'); o.value=i; o.textContent=l.name||('第 '+(i+1)+' 課'); ls.appendChild(o); });
+    if(ls.options.length) ls.selectedIndex=0;
+    updatePreview();
+  }
+  $('ltBook').addEventListener('change', renderLtLessons);
+  $('ltLesson').addEventListener('change', updatePreview);
+  function ltSelected(){
+    const bi=parseInt($('ltBook').value)||0, li=parseInt($('ltLesson').value)||0;
+    const book=((ltData&&ltData.books)||[])[bi]; if(!book) return null;
+    const les=(book.lessons||[])[li]; if(!les) return null;
+    return {book, les, text:pairsToText(les.words||[])};
+  }
+
+  // 目前選擇 → {title, info, text}
+  function currentSelection(){
+    const on=[...$('srcTab').children].find(b=>b.classList.contains('on'));
+    const tab=on?on.dataset.tab:'cat';
+    if(tab==='cat'){
+      const a=(catData||[]).find(x=>x.id===$('catLesson').value); if(!a) return null;
+      const lvName={a:'初級A',b:'中級B',c:'高級C',all:'全部'}[catLevel];
+      return { title:(a.zh||a.topic)+'　單字小考', info:(a.day||a.date||'')+'（'+lvName+'）', text:catGlossText(a,catLevel) };
+    }
+    const s=ltSelected(); if(!s) return null;
+    return { title:(s.les.name||'龍騰')+'　單字小考', info:((ltData.publisher||'龍騰')+' '+(s.book.name||'')).trim(), text:s.text };
+  }
+  function updatePreview(){
+    const s=currentSelection(), p=$('importPreview');
+    if(!s||!s.text){ p.className='status'; p.textContent='（選一課）'; return; }
+    p.className='status ok'; p.textContent='將載入 '+s.text.split('\n').filter(Boolean).length+' 個單字';
+  }
+  $('lessonLoad').addEventListener('click', ()=>{
+    const s=currentSelection(); if(!s||!s.text) return;
+    applyImport(s); closeModal();
+    const st=$('status'); st.className='status ok';
+    st.textContent=`已載入「${s.title}」的 ${s.text.split('\n').filter(Boolean).length} 個單字，按「產生考卷」即可。`;
+  });
+
   // 初始化
   buildManualInputs();
+  importFromHash();
 
   /* ---------- PWA：離線安裝（僅 http(s) 下註冊） ---------- */
   if('serviceWorker' in navigator && location.protocol.indexOf('http')===0){
