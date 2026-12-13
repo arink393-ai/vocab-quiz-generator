@@ -1,0 +1,313 @@
+{
+ "lesson": "B3 L7",
+ "topic": "Bodies Speak Louder Than Words",
+ "level": "senior high school",
+ "vocab": [
+  {
+   "word": "observe",
+   "stem": "Mr. Lin asked his students to ______ the birds in the park and write down what they saw.",
+   "answer": "observe",
+   "distractors": [
+    "scratch",
+    "adore",
+    "reverse"
+   ]
+  },
+  {
+   "word": "interpret",
+   "stem": "Body language experts say that crossing your arms can be ______ as a sign that you do not want to talk.",
+   "answer": "interpreted",
+   "distractors": [
+    "tracked",
+    "scratched",
+    "reversed"
+   ]
+  },
+  {
+   "word": "stiff",
+   "stem": "After sitting at his desk for six hours, Kevin's neck felt so ______ that he could hardly turn his head.",
+   "answer": "stiff",
+   "distractors": [
+    "meaningful",
+    "automatic",
+    "significant"
+   ]
+  },
+  {
+   "word": "adore",
+   "stem": "Grandma has ______ her grandchildren since the day they were born; she always calls them her little treasures.",
+   "answer": "adored",
+   "distractors": [
+    "interacted",
+    "observed",
+    "exhibited"
+   ]
+  },
+  {
+   "word": "exhibition",
+   "stem": "The museum is holding a special ______ of photos that show how people around the world greet each other.",
+   "answer": "exhibition",
+   "distractors": [
+    "gesture",
+    "theory",
+    "circumstance"
+   ]
+  },
+  {
+   "word": "glance",
+   "stem": "When Amy saw her ex-boyfriend at the party, she ______ at him quickly and then looked away.",
+   "answer": "glanced",
+   "distractors": [
+    "tracked",
+    "adored",
+    "scratched"
+   ]
+  },
+  {
+   "word": "gesture",
+   "stem": "The thumbs-up is a friendly ______ in many countries, but in some parts of the Middle East it is considered rude.",
+   "answer": "gesture",
+   "distractors": [
+    "theory",
+    "psychology",
+    "consciousness"
+   ]
+  },
+  {
+   "word": "track",
+   "stem": "Smartphone apps can now ______ how many steps you take and how well you sleep every night.",
+   "answer": "track",
+   "distractors": [
+    "interpret",
+    "adore",
+    "glance"
+   ]
+  },
+  {
+   "word": "interact",
+   "stem": "Studies show that students who ______ with their classmates in group work often learn more than those who study alone.",
+   "answer": "interact",
+   "distractors": [
+    "observe",
+    "scratch",
+    "exhibit"
+   ]
+  },
+  {
+   "word": "significant",
+   "stem": "Researchers found a ______ difference between the two groups: people who smiled more were rated as much friendlier.",
+   "answer": "significant",
+   "distractors": [
+    "stiff",
+    "theoretical",
+    "fellow"
+   ]
+  }
+ ],
+ "cloze": {
+  "passage": "Job interviews can be stressful, and many people forget that their bodies are talking too. [[1]] the words you say, interviewers pay close attention to how you sit, stand, and move. For example, if you sit back with your arms crossed, the interviewer may think you are not interested. [[2]], if you lean forward a little and nod, you show that you are listening carefully. Eye contact is important [[3]]. Looking down at the floor may make you seem nervous, while looking the interviewer in the eye shows confidence.\n\nOf course, it is natural to feel nervous. [[4]] you notice your hands shaking, take a deep breath and relax your shoulders. [[5]], a warm, natural smile costs nothing but can leave a great first impression.",
+  "blanks": [
+   {
+    "options": [
+     "Instead of",
+     "In case of",
+     "Aside from",
+     "Due to"
+    ],
+    "answer": 2
+   },
+   {
+    "options": [
+     "Moreover",
+     "On the other hand",
+     "As a result",
+     "For instance"
+    ],
+    "answer": 1
+   },
+   {
+    "options": [
+     "at all",
+     "at least",
+     "after all",
+     "as well"
+    ],
+    "answer": 3
+   },
+   {
+    "options": [
+     "Whenever",
+     "Unless",
+     "Although",
+     "Until"
+    ],
+    "answer": 0
+   },
+   {
+    "options": [
+     "Worst of all",
+     "Best of all",
+     "In other words",
+     "For example"
+    ],
+    "answer": 1
+   }
+  ]
+ },
+ "fill": {
+  "passage": "Have you ever noticed that when you chat with a close friend, the two of you often end up sitting the same way? Psychologists call this \"mirroring.\" According to one popular [[1]], people copy each other's body language [[2]], without even thinking about it. Researchers who [[3]] couples in cafés found that partners who mirrored each other the most also showed the deepest [[4]] for each other. Mirroring also helps build trust in our daily [[5]] with teachers, classmates, and co-workers. Students, for example, tend to copy the posture of their [[6]] classmates during group discussions. [[7]], salespeople who gently copy a customer's gestures are often seen as more trustworthy. However, mirroring does not happen under all [[8]]. When two people are arguing, they usually do the [[9]]: they turn their bodies away from each other. So the next time you talk with someone, pay attention to your body. It may be telling a more [[10]] story than your words.",
+  "blanks": [
+   {
+    "word": "theory",
+    "form": "theory"
+   },
+   {
+    "word": "automatically",
+    "form": "automatically"
+   },
+   {
+    "word": "observe",
+    "form": "observed"
+   },
+   {
+    "word": "affection",
+    "form": "affection"
+   },
+   {
+    "word": "interaction",
+    "form": "interactions"
+   },
+   {
+    "word": "fellow",
+    "form": "fellow"
+   },
+   {
+    "word": "moreover",
+    "form": "Moreover"
+   },
+   {
+    "word": "circumstance",
+    "form": "circumstances"
+   },
+   {
+    "word": "reverse",
+    "form": "reverse"
+   },
+   {
+    "word": "meaningful",
+    "form": "meaningful"
+   }
+  ]
+ },
+ "struct": {
+  "passage": "Gestures are a powerful way to communicate, but they do not mean the same thing everywhere. [[1]] In the U.S., for example, the \"OK\" sign, made by forming a circle with the thumb and first finger, means that everything is fine. In Brazil, however, the same gesture is considered very rude. [[2]]\n\nEven a simple nod can cause confusion. In most countries, nodding your head up and down means \"yes.\" [[3]] Travelers who do not know this may think they have been given permission when they have actually been refused.\n\nBecause of these differences, it is wise to learn about local customs before visiting a foreign country. [[4]] After all, the goal of any gesture is to build understanding, not to cause trouble.",
+  "sentences": [
+   "A gesture that is polite in one culture may be offensive in another.",
+   "Using it there to praise a meal could easily upset your host.",
+   "In Bulgaria and parts of Greece, however, the same movement means the reverse.",
+   "When you are not sure, simply observe what the local people do and follow suit."
+  ]
+ },
+ "read": {
+  "passage": "How much of our message do we actually send with words? In studies in the late 1960s, psychologist Albert Mehrabian found that when people talk about their feelings, words account for only 7 percent of the message. Tone of voice accounts for 38 percent, and body language for 55 percent. These numbers became so popular that many people now believe words hardly matter at all.\n\nHowever, Mehrabian himself has said that this is a misunderstanding. His experiments were very limited: participants listened to single words, such as \"maybe,\" spoken in different tones, and looked at photos of faces. The studies only tested situations in which a speaker's words and body language did not match—for example, someone saying \"I'm happy\" with an angry face. Under those circumstances, people trusted the face more than the words. In everyday conversations, where words and body language usually agree, words carry far more meaning.\n\nStill, the studies demonstrate something significant. We are not always conscious of what our bodies are doing, yet other people notice it. A stiff smile or a quick glance at the clock can reveal boredom or worry. Initially, we may think we are hiding our feelings well, but our bodies often tell the truth.",
+  "questions": [
+   {
+    "q": "What is the passage mainly about?",
+    "options": [
+     "A popular belief about body language and the research behind it.",
+     "How to hide one's feelings during a conversation.",
+     "Why tone of voice matters more than body language.",
+     "The history of psychology research in the 1960s."
+    ],
+    "answer": 0
+   },
+   {
+    "q": "According to Mehrabian's findings, how much of a message about feelings is carried by body language?",
+    "options": [
+     "7 percent.",
+     "38 percent.",
+     "55 percent.",
+     "93 percent."
+    ],
+    "answer": 2
+   },
+   {
+    "q": "In paragraph 2, \"those circumstances\" refers to situations in which ______.",
+    "options": [
+     "people listened to single words in a quiet room",
+     "a speaker's words and face sent different messages",
+     "people talked about their feelings with close friends",
+     "a speaker smiled while saying something kind"
+    ],
+    "answer": 1
+   },
+   {
+    "q": "What can be inferred from the last paragraph?",
+    "options": [
+     "Most people are good at hiding their true feelings.",
+     "Glancing at the clock is considered rude in every culture.",
+     "Words are more important than body language in all situations.",
+     "Our bodies may reveal feelings that we do not mean to show."
+    ],
+    "answer": 3
+   }
+  ]
+ },
+ "mixed": {
+  "title": "A Talk on Body Language",
+  "text": "Last week, our school invited body-language coach Ms. Grace Hu to give a talk. \"You can learn a lot about people at a glance,\" she began. Then she gave a demonstration with two student volunteers. The first volunteer kept scratching his neck and avoided eye contact. \"These are classic signs of nervousness,\" Ms. Hu explained. \"He may not be conscious of them, but everyone else can see them.\" The second volunteer stood with her shoulders back and gestured with open palms. \"Open palms show honesty,\" said Ms. Hu. \"Moreover, standing tall makes you look—and feel—more confident.\" At the end, she gave us one piece of advice: \"Don't judge people by a single gesture. Always interpret body language in context.\"",
+  "multi": {
+   "q": "According to Ms. Hu, which of the following are signs of nervousness?",
+   "options": [
+    "Scratching one's neck.",
+    "Gesturing with open palms.",
+    "Avoiding eye contact.",
+    "Standing with shoulders back.",
+    "Smiling at the audience."
+   ],
+   "answers": [
+    0,
+    2
+   ]
+  },
+  "fill": {
+   "items": [
+    {
+     "sentence": "The first volunteer showed signs of ______.",
+     "answer": "nervousness"
+    },
+    {
+     "sentence": "Open palms are a sign of ______.",
+     "answer": "honesty"
+    },
+    {
+     "sentence": "Always interpret body language in ______.",
+     "answer": "context"
+    }
+   ]
+  },
+  "short": {
+   "q": "According to Ms. Hu, what can standing tall do for a person?",
+   "answer": "It makes you look and feel more confident."
+  }
+ },
+ "trans": [
+  {
+   "zh": "研究顯示，在我們傳達的訊息中，肢體語言佔了很大的比例。",
+   "en": "Studies show that body language accounts for a large part of the messages we send.",
+   "keys": [
+    "account for"
+   ]
+  },
+  {
+   "zh": "起初我沒有意識到自己的手勢，但看了老師的示範之後，我才明白它們的重要性。",
+   "en": "Initially, I was not conscious of my own gestures, but after the teacher's demonstration, I realized their significance.",
+   "keys": [
+    "initially",
+    "conscious",
+    "demonstration",
+    "significance"
+   ]
+  }
+ ]
+}

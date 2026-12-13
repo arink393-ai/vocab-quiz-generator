@@ -342,7 +342,16 @@
       <div class="field">
         <label>學測題型與題數</label>
         <div class="gsat-cfg" id="gsatCfg"></div>
-        <div class="hint">★ 由 AI 依本課單字撰寫原創文章與題目，需填 Gemini 金鑰，約 20–60 秒。詞彙題沒有金鑰時，可把下方出題來源改成「課本例句」或「自己輸入」，系統用例句配同詞性誘答出題。份數 ≥ 2 時各卷文章相同、選項順序不同；「重新抽題」只重排選項，不會重新呼叫 AI。</div>
+        <div class="hint">★ 由 AI 依本課單字撰寫原創文章與題目，出題方式見下方（預製題庫、貼到免費 AI 聊天、或 Gemini 金鑰）。詞彙題也可把「詞彙題出題來源」改成「課本例句」或「自己輸入」，用例句配同詞性誘答出題。份數 ≥ 2 時各卷文章相同、選項順序不同；「重新抽題」只重排選項，不會重新出題。</div>
+      </div>
+      <div class="field">
+        <label>★AI 題型出題方式</label>
+        <div class="seg" id="aiWaySeg">
+          <button data-way="bank">📚 預製題庫</button>
+          <button data-way="paste" class="on">📋 貼到 AI 聊天</button>
+          <button data-way="key">🔑 Gemini 金鑰</button>
+        </div>
+        <div class="hint" id="aiWayHint"></div>
       </div>
       <div class="field">
         <label>文章主題（選填）</label>
@@ -473,6 +482,47 @@
       <div class="modal-actions">
         <button class="btn ghost" id="lessonCancel" style="width:auto;padding:10px 16px">取消</button>
         <button class="btn primary" id="lessonLoad" style="width:auto;padding:10px 20px">載入到單字表</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 免金鑰：貼到 AI 聊天 Modal ===== -->
+<div id="pasteModal" class="modal-mask" style="display:none">
+  <div class="modal" style="max-width:640px">
+    <div class="modal-head">
+      <h2>用免費 AI 聊天出題</h2>
+      <button class="modal-x" id="pasteClose" aria-label="關閉">✕</button>
+    </div>
+    <div class="tab-pane">
+      <div class="field">
+        <label>① 複製出題指令</label>
+        <textarea id="pastePrompt" readonly rows="5" style="font-size:12px"></textarea>
+        <div class="btn-row" style="margin-top:6px">
+          <button class="btn primary" id="pasteCopy" style="width:auto;padding:8px 16px">📋 複製指令</button>
+          <span class="hint" id="pasteCopied" style="align-self:center"></span>
+        </div>
+      </div>
+      <div class="field">
+        <label>② 貼到任一個 AI 聊天並送出（免費帳號即可）</label>
+        <div class="hint">
+          <a class="keylink" href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a>
+          <a class="keylink" href="https://gemini.google.com/" target="_blank" rel="noopener">Gemini</a>
+          <a class="keylink" href="https://claude.ai/new" target="_blank" rel="noopener">Claude</a>
+          AI 回覆完後，按回覆下方的「複製」或全選複製整段（包含 { } 的內容）。
+        </div>
+      </div>
+      <div class="field">
+        <label>③ 把 AI 的回覆貼在這裡</label>
+        <textarea id="pasteAnswer" rows="6" placeholder="貼上 AI 回覆的 JSON（{ … }）" style="font-size:12px"></textarea>
+        <div class="status" id="pasteStatus"></div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <div class="modal-actions">
+        <button class="btn ghost" id="pasteMissing" style="width:auto;padding:10px 14px;display:none">只複製還沒完成的題型</button>
+        <button class="btn ghost" id="pastePartial" style="width:auto;padding:10px 14px;display:none">先用已完成的出卷</button>
+        <button class="btn primary" id="pasteApply" style="width:auto;padding:10px 18px">④ 套用並出卷</button>
       </div>
     </div>
   </div>
@@ -763,6 +813,30 @@ Format: [{"zh":"...","en":"...","keys":["..."]}]`;
     },
   };
 
+  /* ---------- 免金鑰：多個題型合併成一段指令，貼到任何 AI 聊天 ---------- */
+  const NAMES = {vocab:'vocabulary questions', cloze:'cloze test', fill:'word-bank cloze', struct:'discourse structure', read:'reading comprehension', mixed:'mixed question set', trans:'translation'};
+  function combine(parts){ // parts=[{key, prompt}]
+    const body = parts.map(p=>`=== TASK "${p.key}" (${NAMES[p.key]}) ===\n${p.prompt.replace(COMMON,'').trim()}`).join('\n\n');
+    return `You are writing several parts of one English test for high school teachers in Taiwan. Complete EVERY task below.\n\n${body}\n\n=== OUTPUT RULES ===\n${COMMON.replace('Return ONLY valid JSON, no markdown.','').trim()}\nReturn ONE JSON object whose keys are exactly: ${parts.map(p=>`"${p.key}"`).join(', ')}. Each value must follow the Format given in its task. Output only that JSON object (one code block is fine) and nothing else.`;
+  }
+
+  /* ---------- 預製題庫：檔案格式與 AI 回覆相同，載入時走同一套驗證 ---------- */
+  function fromBank(b, cfg){
+    const c={}, notes=[];
+    const take=(k, fn)=>{ if(!cfg[k]) return; if(!b[k]){ notes.push(`題庫沒有${SECTION[k].name}`); return; } c[k]=fn(); };
+    take('vocab', ()=>validate.vocab(b.vocab, b.vocab).slice(0, cfg.vocab));
+    take('cloze', ()=>validate.cloze(b.cloze, b.cloze.blanks.length));
+    take('fill',  ()=>validate.fill(b.fill, b.fill.blanks.map(x=>({en:String(x.word)}))));
+    take('struct',()=>validate.struct(b.struct));
+    take('read',  ()=>{ const r=validate.read(b.read, b.read.questions.length); r.questions=r.questions.slice(0, cfg.read); return r; });
+    take('mixed', ()=>validate.mixed(b.mixed));
+    take('trans', ()=>validate.trans(b.trans, Math.min(cfg.trans, b.trans.length)));
+    ['cloze','fill'].forEach(k=>{ if(c[k]){ const n=k==='cloze'?c[k].blanks.length:c[k].forms.length; if(cfg[k]!==n) notes.push(`題庫的${SECTION[k].name}固定 ${n} 格`); } });
+    if(c.vocab && c.vocab.length<cfg.vocab) notes.push(`題庫詞彙題只有 ${c.vocab.length} 題`);
+    if(c.read && c.read.questions.length<cfg.read) notes.push(`題庫閱讀測驗只有 ${c.read.questions.length} 題`);
+    return {content:c, notes};
+  }
+
   /* ---------- 多卷：文章共用，選項順序每卷重排 ---------- */
   function shuffleOpts(options, ans){ const idx=shuffle(options.map((_,i)=>i)); return {options:idx.map(i=>options[i]), ans:idx.indexOf(ans)}; }
   function buildVersion(c){
@@ -801,7 +875,7 @@ Format: [{"zh":"...","en":"...","keys":["..."]}]`;
   }
 
   return {SECTIONS, SECTION, LETTERS, shuffle, posMain, guessPos, formOf, inflect, pickDistractors,
-          vocabFromBank, toItem, prompts, parseJson, validate, buildVersion, itemWeights, allocWeighted};
+          vocabFromBank, toItem, prompts, parseJson, validate, combine, fromBank, buildVersion, itemWeights, allocWeighted};
 })();
 </script>
 
@@ -842,7 +916,10 @@ ready 準備好的`;
     includeFill:true,
     mode:'basic',      // basic | gsat（學測題型卷）
     posMap:{},         // wordLower -> 詞性標籤（課程匯入時帶入，學測詞彙題挑同詞性誘答用）
-    gsat:null          // 學測：AI 生成的內容（重新抽題時重用，不重打 AI）
+    gsat:null,         // 學測：AI 生成的內容（重新抽題時重用，不重打 AI）
+    aiWay:'paste',     // ★AI 題型出題方式：bank 預製題庫｜paste 貼到 AI 聊天｜key Gemini 金鑰
+    lessonRef:null,    // 目前匯入的龍騰課（例 "B3-L7"），找預製題庫用
+    bankReady:false
   };
 
   /* ---------- 解析單字表 ---------- */
@@ -894,7 +971,7 @@ ready 準備好的`;
   });
   $('loadListBtn').addEventListener('click', ()=>{
     const name=$('listSel').value; if(!name) return;
-    const o=getLists(); if(o[name]!=null){ $('words').value=o[name]; saveLastWords(); if(state.sentSource==='manual') buildManualInputs(); }
+    const o=getLists(); if(o[name]!=null){ $('words').value=o[name]; saveLastWords(); state.lessonRef=null; refreshBank(); if(state.sentSource==='manual') buildManualInputs(); }
   });
   $('delListBtn').addEventListener('click', ()=>{
     const name=$('listSel').value; if(!name) return;
@@ -1115,9 +1192,20 @@ Return ONLY a JSON array, no markdown, no extra text:
     throw last;
   }
 
+  function gsatSay(cls, html){ const st=$('status'); st.className='status'+(cls?' '+cls:''); st.innerHTML=html; }
+  function finishGsat(content, copies, fails, notes){
+    if(!Object.keys(content).length){ gsatSay('err', esc('沒有產生任何題目：'+fails.concat(notes).join('；'))); return false; }
+    state.gsat=content;
+    state.versions=Array.from({length:copies},()=>({gsat:GSAT.buildVersion(content)}));
+    state.curVer=0; setVersionMenu(copies); render();
+    const msg=(copies>1?`已產生 ${copies} 卷（甲／乙…，文章相同、選項順序不同）。`:'學測題型卷完成！')+'可切換「題目卷／答案卷」並列印。';
+    const warn=(fails.length?['下列題型沒有完成，可再按「產生考卷」重試：'+fails.join('；')]:[]).concat(notes);
+    gsatSay(warn.length?'err':'ok', esc(msg+(warn.length?'　'+warn.join('；'):'')));
+    return true;
+  }
+
   async function generateGsat(reshuffleOnly){
-    const status=$('status');
-    const say=(cls,html)=>{ status.className='status'+(cls?' '+cls:''); status.innerHTML=html; };
+    const say=gsatSay;
     const copies=Math.min(6, Math.max(1, parseInt($('copies').value)||1));
     state.total=Math.max(1, parseInt($('total').value)||100);
 
@@ -1131,6 +1219,22 @@ Return ONLY a JSON array, no markdown, no extra text:
 
     const cfg=readGsatCfg(), keys=Object.keys(cfg);
     if(!keys.length){ say('err','請至少勾選一種學測題型。'); return; }
+    const way=state.aiWay;
+
+    // 📚 預製題庫：直接讀 lessons/gsat/<冊-課>.json，走同一套驗證
+    if(way==='bank'){
+      if(!state.lessonRef){ say('err','預製題庫要先用「📚 從課程匯入單字」選龍騰的一課。'); return; }
+      say('', '<span class="spinner"></span>載入預製題庫…');
+      let b;
+      try{ const r=await fetch(`./lessons/gsat/${state.lessonRef}.json`,{cache:'no-cache'}); if(!r.ok) throw 0; b=await r.json(); }
+      catch(_){ say('err', esc(`${state.lessonRef.replace('-',' ')} 還沒有預製題庫，請改用「貼到 AI 聊天」或「Gemini 金鑰」。`)); return; }
+      let res;
+      try{ res=GSAT.fromBank(b, cfg); }catch(err){ say('err', esc('題庫格式有誤：'+err.message)); return; }
+      if(!$('gsatTopic').value.trim() && b.topic) $('gsatTopic').value=b.topic;
+      finishGsat(res.content, copies, [], res.notes);
+      return;
+    }
+
     const words=parseWords($('words').value).map(w=>Object.assign({}, w, {pos:GSAT.guessPos(w.en, w.zh, state.posMap[w.en.toLowerCase()])}));
     state.words=words;
     if(words.length<4){ say('err',`單字不足：學測題型至少需要 4 個單字，目前只解析出 ${words.length} 個。`); return; }
@@ -1141,8 +1245,8 @@ Return ONLY a JSON array, no markdown, no extra text:
     }
     const aiVocab = !!cfg.vocab && state.sentSource==='ai';
     const aiKeys = keys.filter(k=>GSAT.SECTION[k].ai).concat(aiVocab?['vocab']:[]);
-    if(aiKeys.length && !getKey()){
-      say('err', `「${aiKeys.map(k=>GSAT.SECTION[k].name).join('、')}」需要 Gemini 金鑰：請在上方填入金鑰。只考詞彙題的話，可把「詞彙題出題來源」改成「課本例句」或「自己輸入」。`);
+    if(way==='key' && aiKeys.length && !getKey()){
+      say('err', `「${aiKeys.map(k=>GSAT.SECTION[k].name).join('、')}」需要 Gemini 金鑰。沒有金鑰的話，把「★AI 題型出題方式」改成「貼到 AI 聊天」即可免費出題。`);
       return;
     }
 
@@ -1167,6 +1271,10 @@ Return ONLY a JSON array, no markdown, no extra text:
     if(cfg.trans)  jobs.trans =[()=>GSAT.prompts.trans(cfg.trans, words, level), d=>GSAT.validate.trans(d, cfg.trans)];
 
     const jk=Object.keys(jobs);
+    // 📋 貼到 AI 聊天：開視窗，等老師貼回 AI 的回覆
+    if(jk.length && way==='paste'){ openPaste({jobs, content, notes, copies}); return; }
+
+    // 🔑 Gemini 金鑰：自動呼叫
     if(jk.length){
       const prog=Object.fromEntries(jk.map(k=>[k,'…']));
       const show=()=>say('', '<span class="spinner"></span>AI 撰寫中（約 20–60 秒）：'+jk.map(k=>`${GSAT.SECTION[k].name} ${prog[k]}`).join('、'));
@@ -1180,15 +1288,91 @@ Return ONLY a JSON array, no markdown, no extra text:
       $('genBtn').disabled=false; $('reshuffleBtn').disabled=false;
       if(aiVocab && content.vocab && content.vocab.length<cfg.vocab) notes.push(`詞彙題有 ${cfg.vocab-content.vocab.length} 題格式不合格已略過`);
     }
-
-    if(!Object.keys(content).length){ say('err', esc('沒有產生任何題目：'+fails.concat(notes).join('；'))); return; }
-    state.gsat=content;
-    state.versions=Array.from({length:copies},()=>({gsat:GSAT.buildVersion(content)}));
-    state.curVer=0; setVersionMenu(copies); render();
-    const msg=(copies>1?`已產生 ${copies} 卷（甲／乙…，文章相同、選項順序不同）。`:'學測題型卷完成！')+'可切換「題目卷／答案卷」並列印。';
-    const warn=(fails.length?['下列題型生成失敗，可再按「產生考卷」重試：'+fails.join('；')]:[]).concat(notes);
-    say(warn.length?'err':'ok', esc(msg+(warn.length?'　'+warn.join('；'):'')));
+    finishGsat(content, copies, fails, notes);
   }
+
+  /* ---------- 📋 免金鑰：貼到 AI 聊天 ---------- */
+  let pending=null; // {jobs, content, notes, copies}
+  const pendingKeys = () => Object.keys(pending.jobs).filter(k=>!pending.content[k]);
+  const pastePromptFor = ks => GSAT.combine(ks.map(k=>({key:k, prompt:pending.jobs[k][0]()})));
+  function openPaste(p){
+    pending=p;
+    $('pastePrompt').value=pastePromptFor(Object.keys(p.jobs));
+    $('pasteAnswer').value=''; $('pasteCopied').textContent='';
+    updatePasteStatus(); $('pasteModal').style.display='flex';
+    gsatSay('', '請依視窗步驟：複製指令 → 貼到 AI 聊天 → 把回覆貼回來。');
+  }
+  function closePaste(){ $('pasteModal').style.display='none'; }
+  function updatePasteStatus(msgs){
+    const ks=Object.keys(pending.jobs), done=ks.filter(k=>pending.content[k]);
+    const bad=msgs && msgs.length;
+    $('pasteStatus').className='status'+(bad?' err':(done.length===ks.length?' ok':''));
+    $('pasteStatus').innerHTML=esc(ks.map(k=>`${GSAT.SECTION[k].name} ${pending.content[k]?'✓':'…'}`).join('、'))+(bad?'<br>'+esc(msgs.join('；')):'');
+    const partial=done.length>0 && done.length<ks.length;
+    $('pasteMissing').style.display=partial?'':'none';
+    $('pastePartial').style.display=partial?'':'none';
+  }
+  async function copyPrompt(){
+    const t=$('pastePrompt').value;
+    try{ await navigator.clipboard.writeText(t); return true; }
+    catch(_){ const ta=$('pastePrompt'); ta.focus(); ta.select(); try{ return document.execCommand('copy'); }catch(__){ return false; } }
+  }
+  $('pasteCopy').addEventListener('click', async ()=>{ $('pasteCopied').textContent=(await copyPrompt())?'已複製 ✓':'請手動全選複製'; });
+  $('pasteMissing').addEventListener('click', async ()=>{
+    $('pastePrompt').value=pastePromptFor(pendingKeys()); $('pasteAnswer').value='';
+    $('pasteCopied').textContent=(await copyPrompt())?'已複製「還沒完成的題型」指令 ✓':'請手動全選複製';
+  });
+  $('pasteApply').addEventListener('click', ()=>{
+    const raw=$('pasteAnswer').value.trim();
+    if(!raw){ updatePasteStatus(['請先貼上 AI 的回覆']); return; }
+    let obj;
+    try{ obj=GSAT.parseJson(raw); }catch(_){ updatePasteStatus(['看不懂這段回覆：請確認複製到整段 { … }，或請 AI「只輸出 JSON」後再貼一次']); return; }
+    const ks=pendingKeys();
+    if(ks.length===1 && (Array.isArray(obj) || !(ks[0] in obj))) obj={[ks[0]]:obj}; // 只剩一種題型時，回覆可能沒有外層 key
+    const errs=[];
+    ks.forEach(k=>{
+      if(!obj || !(k in obj)){ errs.push(`缺少${GSAT.SECTION[k].name}`); return; }
+      try{ pending.content[k]=pending.jobs[k][1](obj[k]); }catch(err){ errs.push(`${GSAT.SECTION[k].name}：${err.message}`); }
+    });
+    if(!pendingKeys().length){ closePaste(); finishGsat(pending.content, pending.copies, [], pending.notes); return; }
+    updatePasteStatus(errs.concat(['可按「只複製還沒完成的題型」請 AI 補做']));
+  });
+  $('pastePartial').addEventListener('click', ()=>{
+    const left=pendingKeys().map(k=>GSAT.SECTION[k].name);
+    closePaste(); finishGsat(pending.content, pending.copies, left, pending.notes);
+  });
+  $('pasteClose').addEventListener('click', closePaste);
+
+  /* ---------- ★AI 題型出題方式：預製題庫／貼到 AI 聊天／Gemini 金鑰 ---------- */
+  let bankIndex=null;
+  async function bankHas(ref){
+    if(!ref) return false;
+    if(!bankIndex){
+      try{ const r=await fetch('./lessons/gsat/index.json',{cache:'no-cache'}); bankIndex=r.ok?await r.json():{lessons:[]}; }
+      catch(_){ bankIndex={lessons:[]}; }
+    }
+    return (bankIndex.lessons||[]).some(l=>l.id===ref);
+  }
+  const WAY_HINT={
+    bank:'使用預先寫好的原創題目（目前有龍騰第三、四冊），不需 AI 與金鑰。請先從課程匯入龍騰的一課。',
+    paste:'免金鑰：按「產生考卷」後複製出題指令，貼到 ChatGPT／Gemini／Claude 等免費 AI 聊天，再把回覆貼回來。',
+    key:'用上方的 Gemini 金鑰自動出題，約 20–60 秒。'
+  };
+  function setAiWay(w, save){
+    state.aiWay=w;
+    [...$('aiWaySeg').children].forEach(c=>c.classList.toggle('on', c.dataset.way===w));
+    const ref=state.lessonRef ? state.lessonRef.replace('-',' ') : '';
+    $('aiWayHint').textContent = WAY_HINT[w] + (w==='bank' && ref ? (state.bankReady?`　目前：${ref} 有題庫 ✓`:`　${ref} 還沒有題庫。`) : '');
+    if(save){ try{ localStorage.setItem('vq_ai_way', w); }catch(_){} }
+  }
+  $('aiWaySeg').addEventListener('click', e=>{ const b=e.target.closest('button'); if(b) setAiWay(b.dataset.way, true); });
+  async function refreshBank(){
+    state.bankReady=await bankHas(state.lessonRef);
+    if(state.bankReady) setAiWay('bank');
+    else setAiWay(state.aiWay==='bank' ? (getKey()?'key':'paste') : state.aiWay);
+  }
+  try{ const w=localStorage.getItem('vq_ai_way'); if(w==='paste'||w==='key') state.aiWay=w; }catch(_){}
+  setAiWay(state.aiWay);
 
   /* ---------- 產生 ---------- */
   async function generate(reshuffleOnly){
@@ -1602,10 +1786,11 @@ Return ONLY a JSON array, no markdown, no extra text:
   }
 
   // 把一份課程灌入單字表
-  function applyImport({title, info, text, pairs, topic}){
+  function applyImport({title, info, text, pairs, topic, ref}){
     if(title) $('qTitle').value=title;
     if(info)  $('qInfo').value=info;
     if(topic) $('gsatTopic').value=topic;
+    state.lessonRef=ref||null; refreshBank();
     // [en, pos, zh] 帶詞性：學測詞彙題挑同詞性誘答用
     (pairs||[]).forEach(p=>{ if(Array.isArray(p) && p.length>=3 && p[0] && p[1]) state.posMap[String(p[0]).trim().toLowerCase()]=String(p[1]); });
     $('words').value=text;
@@ -1732,7 +1917,8 @@ Return ONLY a JSON array, no markdown, no extra text:
     }
     const s=ltSelected(); if(!s) return null;
     return { title:(s.les.name||'龍騰')+'　單字小考', info:((ltData.publisher||'龍騰')+' '+(s.book.name||'')).trim(), text:s.text,
-             pairs:s.les.words||[], topic:String(s.les.name||'').replace(/^[LR]\d+\s+/,'') };
+             pairs:s.les.words||[], topic:String(s.les.name||'').replace(/^[LR]\d+\s+/,''),
+             ref:`${String(s.book.name||'').split(/\s/)[0]}-${String(s.les.name||'').split(/\s/)[0]}` };
   }
   function updatePreview(){
     const s=currentSelection(), p=$('importPreview');

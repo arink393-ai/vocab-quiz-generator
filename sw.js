@@ -1,7 +1,7 @@
 /* 單字測驗生成器 Service Worker — 離線可用
    HTML 採 network-first（確保更新即時），靜態資源 cache-first，
    跨網域（Gemini / Google）一律走網路、不快取。 */
-const CACHE = 'vqg-v7';
+const CACHE = 'vqg-v8';
 const ASSETS = ['./', './index.html', './manifest.json', './icon.svg'];
 // 只處理本 App 自己路徑下的請求；跨路徑（例如 /grammarpath/ 的課程 JSON）一律走網路、永遠取最新
 const SCOPE_PATH = new URL(self.registration.scope).pathname;
