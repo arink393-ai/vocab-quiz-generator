@@ -25,19 +25,27 @@ const parsesAs = (en, zh) => {
   return m ? m[1].replace(/[\s,，、:：]+$/, "").trim() : null;
 };
 
+// 詞性標籤：取開頭第一組 (…)，例如 "(n. [C, U]) 學說" -> "n. [C, U]"；片語沒有詞性 -> "phr."
+// 生成器學測模式用它挑同詞性誘答。
+const posLabel = (en, def) => {
+  const m = String(def || "").match(/^\s*\(([^)]*)\)/);
+  return m ? m[1].trim() : (/\s|\.\.\.|…/.test(en) ? "phr." : "");
+};
+
+// 輸出 [英文, 詞性, 中文]：與英語貓咪島 gloss 同格式
 const books = (raw.books || []).map(b => ({
   name: b.name,
   lessons: (b.lessons || []).map(l => ({
     name: l.name,
     words: (l.pairs || [])
-      .map(([en, def]) => [String(en).trim(), stripPos(def)])
-      .filter(([en, zh]) => en && zh)
+      .map(([en, def]) => [String(en).trim(), posLabel(String(en).trim(), def), stripPos(def)])
+      .filter(([en, , zh]) => en && zh)
   }))
 }));
 
 // 驗證：每個字經生成器解析後英文必須完全一致
 const bad = [];
-books.forEach(b => b.lessons.forEach(l => l.words.forEach(([en, zh]) => {
+books.forEach(b => b.lessons.forEach(l => l.words.forEach(([en, , zh]) => {
   if (parsesAs(en, zh) !== en) bad.push(`${b.name} ${l.name}: "${en}" → 解析成 "${parsesAs(en, zh)}"（中文：${zh}）`);
 })));
 if (bad.length) { console.error("解析驗證失敗：\n" + bad.join("\n")); process.exit(1); }

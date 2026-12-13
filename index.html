@@ -184,6 +184,48 @@
 
   .foot-note{font-size:11px;color:#999;text-align:center;margin-top:18px}
 
+  /* ---------- 學測題型設定（面板） ---------- */
+  .gsat-cfg{display:grid;gap:6px;border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+  .gsat-cfg .row{display:flex;align-items:center;gap:8px;font-size:13px}
+  .gsat-cfg .row label{display:flex;align-items:center;gap:6px;flex:1;cursor:pointer;font-weight:600;color:var(--ink)}
+  .gsat-cfg .row input[type=checkbox]{width:auto;margin:0}
+  .gsat-cfg .row input[type=text]{width:46px;padding:4px 6px;font-size:13px;text-align:center}
+  .gsat-cfg .row .unit{width:30px;font-size:12px;color:var(--ink-soft)}
+  .gsat-cfg .ai{font-size:11px;color:var(--accent);font-weight:700}
+  .gsat-cfg .part{font-size:11.5px;color:var(--ink-soft);font-weight:700;margin-top:2px}
+
+  /* ---------- 學測題型（考卷） ---------- */
+  .gpart{font-size:15px;font-weight:800;margin:16px 0 10px;padding:4px 10px;background:#f3f5f7;border-left:4px solid #000}
+  .gpart:first-of-type{margin-top:4px}
+  .gsec{margin-bottom:16px}
+  .gsec .q-desc{line-height:1.6}
+  .gitem{margin:0 0 9px;page-break-inside:avoid}
+  .gstem{display:flex;gap:4px;line-height:1.75;font-size:14px}
+  .abox{flex:0 0 auto;min-width:2.8em;text-align:center;white-space:nowrap}
+  .gstem .gopts.inl{margin:0;flex:1}
+  .abox .ans{color:var(--answer);font-weight:700}
+  .gnum{flex:0 0 auto;font-weight:700;min-width:1.7em}
+  .gopts{display:grid;gap:1px 12px;margin:2px 0 0 4.5em;font-size:13.5px;line-height:1.6}
+  .gopts.c5{grid-template-columns:repeat(5,1fr)}
+  .gopts.c4{grid-template-columns:repeat(4,1fr)}
+  .gopts.c2{grid-template-columns:repeat(2,1fr)}
+  .gopts.c1{grid-template-columns:1fr}
+  .gopts .hit{color:var(--answer);font-weight:700}
+  .gopts.bank{margin:8px 0 6px;border:1.2px solid #000;padding:6px 10px}
+  .gpass{margin:4px 0 8px}
+  .gpass p{margin:0 0 6px;text-indent:2em;line-height:1.95;text-align:justify;font-size:14px}
+  .gpass .gtitle{text-indent:0;text-align:center;font-weight:700}
+  .gb{display:inline-block;min-width:3.4em;border-bottom:1.3px solid #000;text-align:center;font-weight:700;line-height:1.3;margin:0 2px;text-indent:0}
+  .gb .ans{color:var(--answer)}
+  .gblank{display:inline-block;min-width:5.5em;border-bottom:1.3px solid #000;text-align:center;line-height:1.3}
+  .gblank .ans{color:var(--answer);font-weight:600}
+  .gline{border-bottom:1px solid #000;height:28px;margin:0 0 0 4.5em}
+  .gref{margin:4px 0 0 4.5em;color:var(--answer);font-size:13.5px;line-height:1.6}
+  .gkey{margin-top:18px;border-top:1.4px solid #000;padding-top:8px;page-break-inside:avoid}
+  .gkey table{width:100%;border-collapse:collapse;font-size:13px}
+  .gkey td{border:1px solid #888;padding:3px 7px;vertical-align:top}
+  .gkey td:first-child{width:7.5em;font-weight:700;white-space:nowrap}
+
   /* ---------- 課程匯入 Modal ---------- */
   .modal-mask{position:fixed;inset:0;background:rgba(28,39,51,.45);display:flex;align-items:center;justify-content:center;z-index:50;padding:16px}
   .modal{background:#fff;border-radius:14px;box-shadow:0 10px 40px rgba(28,39,51,.3);width:100%;max-width:520px;max-height:90vh;display:flex;flex-direction:column;overflow:hidden}
@@ -224,11 +266,19 @@
   <!-- ===== 控制面板 ===== -->
   <aside class="panel">
     <div class="brand"><h1>單字測驗生成器</h1><span class="tag">離線可安裝</span></div>
-    <p class="sub">貼上單字表，自動排出三大題考卷與答案卷。支援多卷防作弊、AI 例句、拍照辨識，可直接列印或投影。</p>
+    <p class="sub">貼上單字表，自動排出基礎單字卷或學測題型卷（詞彙、綜合測驗、文意選填、篇章結構、閱讀、混合題、中譯英）與答案卷。支援多卷防作弊、AI 出題、拍照辨識，可直接列印或投影。</p>
 
     <div class="meta-grid">
       <div class="field"><label>考卷標題</label><input type="text" id="qTitle" value="英文單字小考"></div>
       <div class="field"><label>班級／日期</label><input type="text" id="qInfo" value="七年甲班"></div>
+    </div>
+
+    <div class="field">
+      <label>考卷類型</label>
+      <div class="seg" id="modeSeg">
+        <button data-mode="basic" class="on">🧩 基礎單字卷</button>
+        <button data-mode="gsat">🎓 學測題型卷</button>
+      </div>
     </div>
 
     <div class="field">
@@ -275,23 +325,49 @@
       <div class="hint">每行一個單字，英文在前、中文在後，中間用空格／逗號／Tab 皆可。例：<br><code>apple 蘋果</code>　或　<code>give up，放棄</code></div>
     </div>
 
+    <div id="basicOpts">
+      <div class="quad-grid">
+        <div class="field"><label>第一大題字數</label><input type="text" id="n1" value="5" inputmode="numeric"></div>
+        <div class="field"><label>第三大題字數</label><input type="text" id="n3" value="5" inputmode="numeric"></div>
+      </div>
+      <div class="field" style="margin-top:-4px">
+        <div class="check-row">
+          <label><input type="checkbox" id="incFill" checked> 包含第二大題（句子填空）</label>
+        </div>
+        <div class="hint">第一大題：看英文寫中文｜第二大題：用第一大題單字做英文句子填空｜第三大題：看中文寫英文（與第一大題不重複）。份數 ≥ 2 時每卷單字順序、單字庫順序都會洗牌，適合發不同排防抄襲。</div>
+      </div>
+    </div>
+
+    <div id="gsatOpts" style="display:none">
+      <div class="field">
+        <label>學測題型與題數</label>
+        <div class="gsat-cfg" id="gsatCfg"></div>
+        <div class="hint">★ 由 AI 依本課單字撰寫原創文章與題目，需填 Gemini 金鑰，約 20–60 秒。詞彙題沒有金鑰時，可把下方出題來源改成「課本例句」或「自己輸入」，系統用例句配同詞性誘答出題。份數 ≥ 2 時各卷文章相同、選項順序不同；「重新抽題」只重排選項，不會重新呼叫 AI。</div>
+      </div>
+      <div class="field">
+        <label>文章主題（選填）</label>
+        <input type="text" id="gsatTopic" placeholder="例：body language（從課程匯入時自動帶入課名）">
+      </div>
+    </div>
+
     <div class="quad-grid">
-      <div class="field"><label>第一大題字數</label><input type="text" id="n1" value="5" inputmode="numeric"></div>
-      <div class="field"><label>第三大題字數</label><input type="text" id="n3" value="5" inputmode="numeric"></div>
       <div class="field"><label>產生份數（防作弊）</label><input type="text" id="copies" value="1" inputmode="numeric"></div>
       <div class="field"><label>總分</label><input type="text" id="total" value="100" inputmode="numeric"></div>
-    </div>
-    <div class="field" style="margin-top:-4px">
-      <div class="check-row">
-        <label><input type="checkbox" id="incFill" checked> 包含第二大題（句子填空）</label>
-      </div>
-      <div class="hint">第一大題：看英文寫中文｜第二大題：用第一大題單字做英文句子填空｜第三大題：看中文寫英文（與第一大題不重複）。份數 ≥ 2 時每卷單字順序、單字庫順序都會洗牌，適合發不同排防抄襲。</div>
     </div>
 
     <hr class="div">
 
+    <div class="field" id="levelBox">
+      <label>學生程度</label>
+      <select id="level">
+        <option value="elementary school (very simple, present tense)">國小（最簡單）</option>
+        <option value="junior high school" selected>國中</option>
+        <option value="senior high school">高中</option>
+      </select>
+    </div>
+
     <div class="field">
-      <label>第二大題句子來源</label>
+      <label id="srcLabel">第二大題句子來源</label>
       <div class="seg" id="srcSeg">
         <button data-src="ai" class="on">✨ AI 生成</button>
         <button data-src="photo">📷 課本例句</button>
@@ -301,13 +377,7 @@
 
     <div id="aiBox">
       <div class="field">
-        <label>學生程度</label>
-        <select id="level">
-          <option value="elementary school (very simple, present tense)">國小（最簡單）</option>
-          <option value="junior high school" selected>國中</option>
-          <option value="senior high school">高中</option>
-        </select>
-        <div class="hint">AI 生成使用你上方填入的 Gemini 免費金鑰，需連網路；沒有金鑰時請改用「自己輸入」。例句會依單字存入例句庫，多卷／重新抽題時自動重用、不會重複呼叫。</div>
+        <div class="hint">AI 生成使用你上方填入的 Gemini 金鑰，需連網路；沒有金鑰時請改用「自己輸入」。例句會依單字存入例句庫，多卷／重新抽題時自動重用、不會重複呼叫。</div>
       </div>
     </div>
 
@@ -315,7 +385,7 @@
       <div class="field">
         <label>為每個單字寫一句例句（用底線 <code>___</code> 代表空格）</label>
         <div id="manualInputs" class="manual-scroll"></div>
-        <div class="hint">每個單字一欄，可只填你要考的幾個；空著的字若被抽到第二大題會留空白行。空格寫成 <code>___</code>，沒寫系統會自動補在句尾。</div>
+        <div class="hint">每個單字一欄，可只填你要考的幾個；空著的字若被抽到第二大題會留空白行。空格寫成 <code>___</code>，沒寫系統會自動補在句尾。學測詞彙題會用單字原形當選項，例句請寫成填原形剛好的句子（例如 Kids ___ their puppy.）。</div>
       </div>
     </div>
 
@@ -410,6 +480,331 @@
 
 <div id="printArea"></div>
 
+<script id="gsat-core">
+/* ===================================================================
+   學測題型核心（純函式，不碰畫面）：題型定義、AI 提示詞、驗證、洗牌、配分。
+   tools/test-gsat.mjs 會直接抽出這段在 Node 測試，修改後請跑一次。
+   =================================================================== */
+window.GSAT = (function(){
+  "use strict";
+  const shuffle = a => { const r=a.slice(); for(let i=r.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[r[i],r[j]]=[r[j],r[i]];} return r; };
+  const LETTERS = 'ABCDEFGHIJ';
+
+  // weight＝每題預設權重（換算到總分）；ai＝需要 Gemini 撰寫文章
+  const SECTIONS = [
+    {key:'vocab',  part:1, name:'詞彙題',   ai:false, def:10, min:4, max:15, unit:'題', weight:2},
+    {key:'cloze',  part:1, name:'綜合測驗', ai:true,  def:5,  min:3, max:10, unit:'格', weight:2},
+    {key:'fill',   part:1, name:'文意選填', ai:true,  def:10, min:5, max:10, unit:'格', weight:2},
+    {key:'struct', part:1, name:'篇章結構', ai:true,  def:4,  fixed:true, unit:'格', weight:3},
+    {key:'read',   part:1, name:'閱讀測驗', ai:true,  def:4,  min:2, max:6, unit:'題', weight:3},
+    {key:'mixed',  part:2, name:'混合題',   ai:true,  def:3,  fixed:true, unit:'小題', weight:0},
+    {key:'trans',  part:3, name:'中譯英',   ai:true,  def:2,  min:1, max:3, unit:'題', weight:8},
+  ];
+  const SECTION = Object.fromEntries(SECTIONS.map(s=>[s.key,s]));
+
+  /* ---------- 詞性：資料標記優先，其次中文詞尾／英文字尾推測 ---------- */
+  function posMain(label){
+    const t = String(label||'').toLowerCase().trim();
+    if(/^phr/.test(t)) return 'phr';
+    const m = t.match(/^(adj|adv|prep|conj|pron|n|vt|vi|v)\b/);
+    if(!m) return '';
+    return (m[1]==='vt'||m[1]==='vi') ? 'v' : m[1];
+  }
+  function guessPos(en, zh, label){
+    const p = posMain(label); if(p) return p;
+    const e = String(en||'').toLowerCase().trim(), z = String(zh||'').trim();
+    if(/\s|\.\.\.|…/.test(e)) return 'phr';
+    if(/的$/.test(z)) return 'adj';
+    if(/地$/.test(z)) return 'adv';
+    if(e.length>5 && /ly$/.test(e) && !/(ily|ply|fly)$/.test(e)) return 'adv';
+    if(/(tion|sion|ment|ness|ity|ance|ence|ism|ship|logy|hood|dom|ist)$/.test(e)) return 'n';
+    if(/(ous|ful|able|ible|less|ive)$/.test(e)) return 'adj';
+    if(/^(使|讓|被)/.test(z) || /(ize|ise|ify)$/.test(e)) return 'v';
+    return '';
+  }
+
+  /* ---------- 詞形：答案若是過去式／複數／-ing，誘答跟著變化 ---------- */
+  function formOf(answer, base){
+    const a=String(answer).toLowerCase(), b=String(base).toLowerCase();
+    if(a===b || /\s/.test(b)) return 'base';
+    if(a.endsWith('ing')) return 'ing';
+    if(a.endsWith('ed') || (a.endsWith('d') && b.endsWith('e'))) return 'ed';
+    if(a.endsWith('s')) return 's';
+    return 'base';
+  }
+  function inflect(w, form){
+    if(/\s/.test(w) || form==='base') return w;
+    if(form==='ed'){ if(/e$/.test(w)) return w+'d'; if(/[^aeiou]y$/.test(w)) return w.slice(0,-1)+'ied'; return w+'ed'; }
+    if(form==='s'){ if(/(s|x|z|ch|sh)$/.test(w)) return w+'es'; if(/[^aeiou]y$/.test(w)) return w.slice(0,-1)+'ies'; return w+'s'; }
+    if(form==='ing'){ if(/[^e]e$/.test(w)) return w.slice(0,-1)+'ing'; return w+'ing'; }
+    return w;
+  }
+  // 誘答：同詞性優先；片語配片語、單字配單字
+  function pickDistractors(target, pool, n){
+    const isPhr = target.pos==='phr';
+    const others = pool.filter(w=>w.en.toLowerCase()!==target.en.toLowerCase() && ((w.pos==='phr')===isPhr));
+    const same = shuffle(others.filter(w=>target.pos && w.pos===target.pos));
+    const rest = shuffle(others.filter(w=>!(target.pos && w.pos===target.pos)));
+    return same.concat(rest).slice(0,n);
+  }
+  // 沒有 AI 時：用例句庫（課本例句／自己輸入）做詞彙題
+  function vocabFromBank(targets, pool, bank){
+    const items=[];
+    targets.forEach(t=>{
+      const e = bank[t.en.toLowerCase()];
+      if(!e || !/_{2,}/.test(e.sentence||'')) return;
+      const answer = String(e.answer||t.en).trim();
+      const form = formOf(answer, t.en);
+      const ds = pickDistractors(t, pool, 3).map(d=>inflect(d.en, form));
+      if(ds.length<3) return;
+      items.push(toItem(e.sentence.replace(/_{2,}/,'______'), answer, ds));
+    });
+    return items;
+  }
+  function toItem(stem, answer, distractors){
+    const options = shuffle([answer].concat(distractors));
+    return {stem, options, ans: options.indexOf(answer)};
+  }
+
+  /* ---------- 提示詞 ---------- */
+  const LEN = lv => /elementary/.test(lv) ? [80,130] : /junior/.test(lv) ? [130,190] : [190,270];
+  const COMMON = `Write natural, correct American English in the style of Taiwan's GSAT (學測) English exam.
+Do not invent specific statistics, research findings, quotations, real study names, or exact dates. Keep facts general and widely known, or use clearly fictional everyday situations.
+Return ONLY valid JSON, no markdown.`;
+  const listOf = ws => ws.map(w=>`${w.en} (${w.zh})`).join('; ');
+  const topicLine = t => t ? `Topic: ${t}.` : 'Topic: choose one everyday or general-interest topic that suits the words.';
+
+  const prompts = {
+    vocab(targets, pool, level){
+      return `You write ${targets.length} multiple-choice vocabulary questions in the style of the GSAT 詞彙題 for ${level} students in Taiwan.
+Each question tests ONE target word, in this order: ${listOf(targets)}.
+Rules:
+- Each stem is ONE sentence of 12-25 words whose context clearly points to the answer. Put exactly one blank, written as ______ (six underscores), where the answer goes.
+- Use the target in the grammatical form the sentence needs (past tense, plural, -ing, etc.) and give that exact form as "answer".
+- Give three distractors with the SAME part of speech and the SAME grammatical form as the answer. Prefer words from this list: ${pool.map(w=>w.en).join(', ')}. Each distractor must clearly NOT fit the sentence.
+${COMMON}
+Format: [{"word":"<target>","stem":"...______...","answer":"...","distractors":["...","...","..."]}]`;
+    },
+    cloze(n, words, level, topic){
+      const [a,b]=LEN(level), k=Math.min(n, Math.max(2, Math.ceil(n/2)));
+      return `Write ONE passage for a GSAT-style 綜合測驗 (cloze test) for ${level} students in Taiwan.
+${topicLine(topic)} Length: ${a}-${b} words, with exactly ${n} blanks.
+Mark the blanks as [[1]], [[2]], ... [[${n}]] in order, each exactly once.
+Each blank tests ONE of: a connector or transition, a phrase or idiom, a grammar point, or a vocabulary word. Use a mix. At least ${k} blanks must have answers taken from these target words/phrases (in any needed form): ${listOf(words)}.
+For each blank give four options of the same type and form. Exactly one fits grammatically and logically; the other three must clearly not fit.
+${COMMON}
+Format: {"passage":"...[[1]]...","blanks":[{"options":["...","...","...","..."],"answer":0}]}  ("answer" = index 0-3 of the correct option)`;
+    },
+    fill(words, level, topic){
+      const [a,b]=LEN(level), n=words.length;
+      return `Write ONE passage for a GSAT-style 文意選填 for ${level} students in Taiwan.
+${topicLine(topic)} Length: ${a+40}-${b+40} words.
+The passage has exactly ${n} blanks marked [[1]], [[2]], ... [[${n}]] in order.
+Each of these ${n} target words fills exactly one blank (one word per blank, each used once): ${words.map(w=>w.en).join(', ')}.
+Use each word in the grammatical form its sentence needs and report that exact form.
+Only ONE of the ${n} words may fit each blank, judged by grammar and meaning. Spread the blanks evenly; never put two blanks in the same short clause.
+${COMMON}
+Format: {"passage":"...[[1]]...","blanks":[{"word":"<target word as given>","form":"<exact form used in the blank>"}]}`;
+    },
+    struct(words, level, topic){
+      const [a,b]=LEN(level);
+      return `Write ONE passage for a GSAT-style 篇章結構 (discourse structure) item for ${level} students in Taiwan.
+${topicLine(topic)} Length: ${a+40}-${b+60} words in 3-4 paragraphs separated by a blank line.
+Remove exactly FOUR complete sentences and mark where each was as [[1]], [[2]], [[3]], [[4]] in order. Return the removed sentences in the same order.
+Each removed sentence must fit ONLY its own position, using clear links such as pronouns, examples, contrasts, or cause and effect. Removed sentences must not begin with "And" or "But".
+Use some of these target words naturally: ${listOf(words)}.
+${COMMON}
+Format: {"passage":"...[[1]]...","sentences":["...","...","...","..."]}`;
+    },
+    read(n, words, level, topic){
+      const [a,b]=LEN(level);
+      return `Write ONE reading passage for a GSAT-style 閱讀測驗 for ${level} students in Taiwan.
+${topicLine(topic)} Length: ${a+40}-${b+80} words in 2-4 paragraphs separated by a blank line. Use some of these target words naturally: ${listOf(words)}.
+Then write ${n} multiple-choice questions about it, in this order as far as the number allows: main idea, detail, vocabulary-in-context or reference, inference.
+Each question has four options; exactly one is correct and the others are plausible but clearly wrong according to the passage. Do not use "All of the above", "None of the above", or options that refer to other options. Keep the options similar in length.
+${COMMON}
+Format: {"passage":"...","questions":[{"q":"...","options":["...","...","...","..."],"answer":0}]}`;
+    },
+    mixed(words, level, topic){
+      const [a,b]=LEN(level);
+      return `Write material for a GSAT-style 混合題 (mixed question set) for ${level} students in Taiwan.
+${topicLine(topic)}
+First write a short text of ${a}-${b} words with a short title: a short article, a school notice, a blog post, or written feedback. Use some of these target words: ${listOf(words)}.
+Then write three questions about the text:
+1) "multi": a multiple-select question with five options, of which exactly TWO are correct according to the text.
+2) "fill": three sentences, each with one blank written as ______. Each blank is answered with ONE word copied exactly from the text.
+3) "short": one question answerable in English in no more than 15 words, with a model answer.
+${COMMON}
+Format: {"title":"...","text":"...","multi":{"q":"...","options":["...","...","...","...","..."],"answers":[0,2]},"fill":{"items":[{"sentence":"...______...","answer":"word"}]},"short":{"q":"...","answer":"..."}}`;
+    },
+    trans(n, words, level){
+      return `Write ${n} Chinese-to-English translation items in the style of the GSAT 中譯英 for ${level} students in Taiwan.
+Each item is ONE natural sentence in Traditional Chinese as used in Taiwan (15-35 characters) whose most natural translation needs 1-3 of these target words/phrases: ${listOf(words)}. Use different target words in different items.
+Give a correct, natural reference English translation and list the target words used.
+${COMMON}
+Format: [{"zh":"...","en":"...","keys":["..."]}]`;
+    },
+  };
+
+  /* ---------- 解析與驗證（不合格就丟錯，由呼叫端重試） ---------- */
+  function parseJson(text){
+    let t = String(text||'').replace(/```json|```/g,'').trim();
+    const s = t.search(/[\[{]/), e = Math.max(t.lastIndexOf(']'), t.lastIndexOf('}'));
+    if(s>=0 && e>s) t = t.slice(s, e+1);
+    return JSON.parse(t);
+  }
+  const fail = m => { throw new Error(m); };
+  const str = x => typeof x==='string' && x.trim().length>0;
+  const distinct = arr => new Set(arr.map(x=>String(x).trim().toLowerCase())).size===arr.length;
+  // AI 常見格式偏差：答案寫成 "B" 或 "2"；空格寫成 [ 1 ] 或 [1]
+  function ansIdx(x){
+    if(Number.isInteger(x)) return x;
+    const s=String(x==null?'':x).trim();
+    if(/^[A-J]$/i.test(s)) return s.toUpperCase().charCodeAt(0)-65;
+    if(/^\d+$/.test(s)) return parseInt(s,10);
+    return -1;
+  }
+  function normMarkers(p){
+    p = String(p).replace(/\[\[\s*(\d+)\s*\]\]/g,'[[$1]]');
+    if(!/\[\[\d+\]\]/.test(p)) p = p.replace(/\[\s*(\d+)\s*\]/g,'[[$1]]');
+    return p.trim();
+  }
+  function markers(passage, n){
+    for(let i=1;i<=n;i++){ const c=passage.split(`[[${i}]]`).length-1; if(c!==1) fail(`空格 [[${i}]] 出現 ${c} 次`); }
+    if(new RegExp(`\\[\\[${n+1}\\]\\]`).test(passage)) fail('空格數量多於要求');
+  }
+  function opts4(o, ans, label){
+    if(!Array.isArray(o) || o.length!==4 || !o.every(str)) fail(label+'：選項不是 4 個');
+    if(!distinct(o)) fail(label+'：選項重複');
+    if(!(ans>=0 && ans<4)) fail(label+'：答案索引錯誤');
+    if(o.some(x=>/all of the above|none of the above/i.test(x))) fail(label+'：不可用 all/none of the above');
+  }
+  // 文意選填：AI 有時在 word 欄回報變化後的詞形（observed），對回原本的目標字
+  function matchTarget(reported, form, words, used){
+    const r=String(reported||'').trim().toLowerCase(), f=String(form||'').trim().toLowerCase();
+    const stem = w => w.replace(/(e|y)$/,'');
+    return words.findIndex((w,i)=>{
+      if(used.has(i)) return false;
+      const t=w.en.toLowerCase();
+      return r===t || f===t || (stem(t).length>=3 && (r.startsWith(stem(t)) || f.startsWith(stem(t))));
+    });
+  }
+  const validate = {
+    vocab(d, targets){
+      if(!Array.isArray(d)) fail('詞彙題格式錯誤');
+      const items=[];
+      d.forEach(x=>{
+        if(!x || !str(x.stem) || !str(x.answer) || !Array.isArray(x.distractors)) return;
+        const blanks=(x.stem.match(/_{3,}/g)||[]).length, ds=x.distractors.filter(str).map(s=>s.trim());
+        if(blanks!==1 || ds.length!==3 || !distinct([x.answer].concat(ds))) return;
+        items.push(toItem(x.stem.replace(/_{3,}/,'______'), x.answer.trim(), ds));
+      });
+      if(items.length < Math.ceil(targets.length*0.7)) fail(`詞彙題可用題數不足（${items.length}/${targets.length}）`);
+      return items.slice(0, targets.length);
+    },
+    cloze(d, n){
+      if(!d || !str(d.passage) || !Array.isArray(d.blanks)) fail('綜合測驗格式錯誤');
+      const passage=normMarkers(d.passage);
+      markers(passage, n);
+      if(d.blanks.length!==n) fail('綜合測驗選項組數不符');
+      const blanks=d.blanks.map(b=>({options:(b&&b.options||[]).map(s=>String(s).trim()), ans:ansIdx(b&&b.answer)}));
+      blanks.forEach((b,i)=>opts4(b.options, b.ans, `綜合測驗第 ${i+1} 格`));
+      return {passage, blanks};
+    },
+    fill(d, words){
+      const n=words.length;
+      if(!d || !str(d.passage) || !Array.isArray(d.blanks)) fail('文意選填格式錯誤');
+      const passage=normMarkers(d.passage);
+      markers(passage, n);
+      if(d.blanks.length!==n) fail('文意選填答案數不符');
+      const used=new Set();
+      d.blanks.forEach(b=>{ const i=matchTarget(b&&b.word, b&&b.form, words, used); if(i<0) fail('文意選填沒有剛好用到每個指定單字一次'); used.add(i); });
+      const forms=d.blanks.map(b=>String(b.form||b.word).trim());
+      if(!forms.every(str) || !distinct(forms)) fail('文意選填選項重複');
+      return {passage, forms};
+    },
+    struct(d){
+      if(!d || !str(d.passage) || !Array.isArray(d.sentences)) fail('篇章結構格式錯誤');
+      const passage=normMarkers(d.passage);
+      markers(passage, 4);
+      if(d.sentences.length!==4 || !d.sentences.every(str) || !distinct(d.sentences)) fail('篇章結構句子不是 4 句');
+      return {passage, sentences:d.sentences.map(s=>s.trim())};
+    },
+    read(d, n){
+      if(!d || !str(d.passage) || !Array.isArray(d.questions)) fail('閱讀測驗格式錯誤');
+      if(d.questions.length!==n) fail('閱讀測驗題數不符');
+      const questions=d.questions.map((q,i)=>{
+        if(!q || !str(q.q)) fail(`閱讀第 ${i+1} 題沒有題幹`);
+        const o={q:q.q.trim(), options:(q.options||[]).map(s=>String(s).trim()), ans:ansIdx(q.answer)};
+        opts4(o.options, o.ans, `閱讀第 ${i+1} 題`); return o;
+      });
+      return {passage:d.passage.trim(), questions};
+    },
+    mixed(d){
+      if(!d || !str(d.text) || !d.multi || !d.fill || !d.short) fail('混合題格式錯誤');
+      const m=Object.assign({}, d.multi, {answers:(d.multi.answers||[]).map(ansIdx)});
+      if(!Array.isArray(m.options) || m.options.length!==5 || !m.options.every(str) || !distinct(m.options)) fail('混合題多選不是 5 個選項');
+      if(m.answers.length!==2 || !m.answers.every(i=>i>=0&&i<5) || m.answers[0]===m.answers[1]) fail('混合題多選答案不是兩項');
+      const items=(d.fill.items||[]).filter(it=>it && str(it.sentence) && /_{3,}/.test(it.sentence) && str(it.answer) && !/\s/.test(it.answer.trim()));
+      if(items.length<3) fail('混合題填充不足 3 格');
+      const low=d.text.toLowerCase();
+      if(!items.slice(0,3).every(it=>low.includes(it.answer.trim().toLowerCase()))) fail('混合題填充答案不在文章中');
+      if(!str(d.short.q) || !str(d.short.answer)) fail('混合題簡答缺題目或答案');
+      return {title:str(d.title)?d.title.trim():'', text:d.text.trim(),
+        multi:{q:m.q||'', options:m.options.map(s=>s.trim()), answers:m.answers.slice().sort((a,b)=>a-b)},
+        fill:{items:items.slice(0,3).map(it=>({sentence:it.sentence.replace(/_{3,}/,'______').trim(), answer:it.answer.trim()}))},
+        short:{q:d.short.q.trim(), answer:d.short.answer.trim()}};
+    },
+    trans(d, n){
+      if(!Array.isArray(d)) fail('中譯英格式錯誤');
+      const items=d.filter(x=>x && str(x.zh) && /[一-鿿]/.test(x.zh) && str(x.en));
+      if(items.length<n) fail('中譯英題數不足');
+      return items.slice(0,n).map(x=>({zh:x.zh.trim(), en:x.en.trim(), keys:Array.isArray(x.keys)?x.keys.filter(str):[]}));
+    },
+  };
+
+  /* ---------- 多卷：文章共用，選項順序每卷重排 ---------- */
+  function shuffleOpts(options, ans){ const idx=shuffle(options.map((_,i)=>i)); return {options:idx.map(i=>options[i]), ans:idx.indexOf(ans)}; }
+  function buildVersion(c){
+    const v={};
+    if(c.vocab)  v.vocab = shuffle(c.vocab).map(it=>Object.assign({stem:it.stem}, shuffleOpts(it.options, it.ans)));
+    if(c.cloze)  v.cloze = {passage:c.cloze.passage, blanks:c.cloze.blanks.map(b=>shuffleOpts(b.options, b.ans))};
+    if(c.fill){  const o=shuffle(c.fill.forms); v.fill={passage:c.fill.passage, options:o, ans:c.fill.forms.map(f=>o.indexOf(f))}; }
+    if(c.struct){const o=shuffle([0,1,2,3]); v.struct={passage:c.struct.passage, options:o.map(i=>c.struct.sentences[i]), ans:[0,1,2,3].map(i=>o.indexOf(i))}; }
+    if(c.read)   v.read = {passage:c.read.passage, questions:c.read.questions.map(q=>Object.assign({q:q.q}, shuffleOpts(q.options, q.ans)))};
+    if(c.mixed){ const m=c.mixed, o=shuffle([0,1,2,3,4]);
+      v.mixed={title:m.title, text:m.text, fill:m.fill, short:m.short,
+        multi:{q:m.multi.q, options:o.map(i=>m.multi.options[i]), ans:m.multi.answers.map(i=>o.indexOf(i)).sort((a,b)=>a-b)}}; }
+    if(c.trans)  v.trans = c.trans;
+    return v;
+  }
+
+  /* ---------- 配分：各題權重換算到總分（整數，總和恰為總分） ---------- */
+  function itemWeights(v){
+    const out=[], add=(sec,w,n)=>{ for(let i=0;i<n;i++) out.push({sec,w}); };
+    if(v.vocab)  add('vocab', 2, v.vocab.length);
+    if(v.cloze)  add('cloze', 2, v.cloze.blanks.length);
+    if(v.fill)   add('fill', 2, v.fill.ans.length);
+    if(v.struct) add('struct', 3, 4);
+    if(v.read)   add('read', 3, v.read.questions.length);
+    if(v.mixed){ add('mixed', 4, 1); add('mixed', 1, v.mixed.fill.items.length); add('mixed', 3, 1); }
+    if(v.trans)  add('trans', 8, v.trans.length);
+    return out;
+  }
+  function allocWeighted(total, ws){
+    const sum=ws.reduce((s,x)=>s+x,0)||1;
+    const exact=ws.map(w=>total*w/sum), fl=exact.map(Math.floor);
+    const r=total-fl.reduce((s,x)=>s+x,0);
+    const order=exact.map((x,i)=>[x-fl[i],i]).sort((a,b)=>b[0]-a[0]);
+    for(let k=0;k<r;k++) fl[order[k%order.length][1]]++;
+    return fl;
+  }
+
+  return {SECTIONS, SECTION, LETTERS, shuffle, posMain, guessPos, formOf, inflect, pickDistractors,
+          vocabFromBank, toItem, prompts, parseJson, validate, buildVersion, itemWeights, allocWeighted};
+})();
+</script>
+
 <script>
 (function(){
   "use strict";
@@ -444,7 +839,10 @@ ready 準備好的`;
     bank:{},           // 例句庫：wordLower -> {sentence, sentenceRaw?, answer, _manual?}
     words:[],          // 目前解析出的單字
     total:100,
-    includeFill:true
+    includeFill:true,
+    mode:'basic',      // basic | gsat（學測題型卷）
+    posMap:{},         // wordLower -> 詞性標籤（課程匯入時帶入，學測詞彙題挑同詞性誘答用）
+    gsat:null          // 學測：AI 生成的內容（重新抽題時重用，不重打 AI）
   };
 
   /* ---------- 解析單字表 ---------- */
@@ -513,7 +911,56 @@ ready 準備好的`;
     $('manualBox').style.display = state.sentSource==='manual' ? '' : 'none';
     $('photoSrcBox').style.display = state.sentSource==='photo' ? '' : 'none';
     if(state.sentSource==='manual') buildManualInputs();
+    updateModeUI();
   });
+
+  /* ---------- 考卷類型：基礎單字卷／學測題型卷 ---------- */
+  function updateModeUI(){
+    const g = state.mode==='gsat';
+    $('basicOpts').style.display = g ? 'none' : '';
+    $('gsatOpts').style.display  = g ? '' : 'none';
+    $('levelBox').style.display  = (g || state.sentSource==='ai') ? '' : 'none';
+    $('srcLabel').textContent    = g ? '詞彙題出題來源' : '第二大題句子來源';
+    [...$('modeSeg').children].forEach(c=>c.classList.toggle('on', c.dataset.mode===state.mode));
+  }
+  $('modeSeg').addEventListener('click', e=>{
+    const b=e.target.closest('button'); if(!b) return;
+    state.mode=b.dataset.mode;
+    try{ localStorage.setItem('vq_mode', state.mode); }catch(_){}
+    updateModeUI();
+  });
+
+  // 學測題型勾選與題數（記在本機）
+  function renderGsatCfg(){
+    let saved={}; try{ saved=JSON.parse(localStorage.getItem('vq_gsat_cfg')||'{}'); }catch(_){}
+    const partName={1:'第壹部分　選擇題',2:'第貳部分　混合題',3:'第參部分　非選擇題'};
+    let html='', last=0;
+    GSAT.SECTIONS.forEach(s=>{
+      if(s.part!==last){ html+=`<div class="part">${partName[s.part]}</div>`; last=s.part; }
+      const c=saved[s.key]||{}, on=c.on!==undefined?c.on:true, n=c.n||s.def;
+      html+=`<div class="row"><label><input type="checkbox" data-k="${s.key}" ${on?'checked':''}> ${s.name}${s.ai?' <span class="ai">★AI</span>':''}</label>`+
+        (s.fixed?`<span class="unit" style="width:auto">${s.def} ${s.unit}</span>`
+                :`<input type="text" inputmode="numeric" data-n="${s.key}" value="${n}" title="${s.min}–${s.max}"><span class="unit">${s.unit}</span>`)+`</div>`;
+    });
+    $('gsatCfg').innerHTML=html;
+  }
+  function readGsatCfg(save){
+    const cfg={}, store={};
+    GSAT.SECTIONS.forEach(s=>{
+      const on=$('gsatCfg').querySelector(`[data-k="${s.key}"]`).checked;
+      const inp=$('gsatCfg').querySelector(`[data-n="${s.key}"]`);
+      const n=s.fixed ? s.def : Math.min(s.max, Math.max(s.min, parseInt(inp.value)||s.def));
+      if(inp) inp.value=n;
+      store[s.key]={on, n};
+      if(on) cfg[s.key]=n;
+    });
+    if(save!==false){ try{ localStorage.setItem('vq_gsat_cfg', JSON.stringify(store)); }catch(_){} }
+    return cfg;
+  }
+  renderGsatCfg();
+  $('gsatCfg').addEventListener('change', ()=>readGsatCfg());
+  try{ const m=localStorage.getItem('vq_mode'); if(m==='gsat'||m==='basic') state.mode=m; }catch(_){}
+  updateModeUI();
 
   // 手動例句：每個單字一欄（可跨卷、跨重新抽題重用）
   function buildManualInputs(){
@@ -561,6 +1008,8 @@ ready 準備好的`;
       let msg='API '+res.status;
       try{ const e=await res.json(); if(e.error&&e.error.message) msg=e.error.message; }catch(_){}
       if(res.status===429) msg='已達免費額度上限，請稍後再試或換 Flash-Lite 模型';
+      if(/prepayment credits|billing/i.test(msg)) msg='這把金鑰所屬的 Google 專案「預付額度已用完」，請到 Google AI Studio 檢查計費，或換一把未開啟計費的免費金鑰';
+      if(/API key not valid|API_KEY_INVALID/i.test(msg)) msg='金鑰無效，請重新複製貼上';
       throw new Error(msg);
     }
     const d = await res.json();
@@ -647,8 +1096,103 @@ Return ONLY a JSON array, no markdown, no extra text:
     return `本大題 ${p} 分・每格 ${mn===mx?mn:mn+'～'+mx} 分`;
   }
 
+  /* ---------- 學測題型卷：產生 ---------- */
+  function setVersionMenu(n){
+    const verSel=$('verSel');
+    if(n>1){
+      verSel.innerHTML=Array.from({length:n},(_,i)=>`<option value="${i}">${ordName(i)}</option>`).join('');
+      verSel.style.display=''; $('printAllBtn').style.display='';
+    }else{ verSel.style.display='none'; $('printAllBtn').style.display='none'; }
+  }
+
+  // 呼叫 AI 並驗證；格式不合格重試一次，金鑰／額度問題不重試
+  async function runAi(makePrompt, check){
+    let last;
+    for(let attempt=1; attempt<=2; attempt++){
+      try{ return check(GSAT.parseJson(await geminiGenerate([{text:makePrompt()}], {json:true, maxTokens:16384, temperature:0.7}))); }
+      catch(err){ last=err; if(/金鑰|額度|API \d/.test(err.message)) break; }
+    }
+    throw last;
+  }
+
+  async function generateGsat(reshuffleOnly){
+    const status=$('status');
+    const say=(cls,html)=>{ status.className='status'+(cls?' '+cls:''); status.innerHTML=html; };
+    const copies=Math.min(6, Math.max(1, parseInt($('copies').value)||1));
+    state.total=Math.max(1, parseInt($('total').value)||100);
+
+    // 重新抽題：沿用已生成的文章，只重排選項
+    if(reshuffleOnly && state.gsat){
+      state.versions=Array.from({length:copies},()=>({gsat:GSAT.buildVersion(state.gsat)}));
+      state.curVer=0; setVersionMenu(copies); render();
+      say('ok', `已重排${copies>1?` ${copies} 卷的`:''}選項順序（文章相同，未重新呼叫 AI）。`);
+      return;
+    }
+
+    const cfg=readGsatCfg(), keys=Object.keys(cfg);
+    if(!keys.length){ say('err','請至少勾選一種學測題型。'); return; }
+    const words=parseWords($('words').value).map(w=>Object.assign({}, w, {pos:GSAT.guessPos(w.en, w.zh, state.posMap[w.en.toLowerCase()])}));
+    state.words=words;
+    if(words.length<4){ say('err',`單字不足：學測題型至少需要 4 個單字，目前只解析出 ${words.length} 個。`); return; }
+    const single=words.filter(w=>w.pos!=='phr');
+    if(cfg.fill){
+      cfg.fill=Math.min(cfg.fill, single.length);
+      if(cfg.fill<5){ say('err','文意選填至少需要 5 個單字（不含片語）：請取消勾選或補單字。'); return; }
+    }
+    const aiVocab = !!cfg.vocab && state.sentSource==='ai';
+    const aiKeys = keys.filter(k=>GSAT.SECTION[k].ai).concat(aiVocab?['vocab']:[]);
+    if(aiKeys.length && !getKey()){
+      say('err', `「${aiKeys.map(k=>GSAT.SECTION[k].name).join('、')}」需要 Gemini 金鑰：請在上方填入金鑰。只考詞彙題的話，可把「詞彙題出題來源」改成「課本例句」或「自己輸入」。`);
+      return;
+    }
+
+    const level=$('level').value, topic=$('gsatTopic').value.trim();
+    const pick=(arr,n)=>GSAT.shuffle(arr).slice(0, Math.min(n, arr.length));
+    const content={}, notes=[], fails=[];
+
+    // 詞彙題不用 AI：例句庫＋同詞性誘答
+    if(cfg.vocab && !aiVocab){
+      const items=GSAT.vocabFromBank(GSAT.shuffle(words), words, state.bank).slice(0, cfg.vocab);
+      if(items.length) content.vocab=items;
+      if(items.length<cfg.vocab) notes.push(`詞彙題只有 ${items.length} 個字有例句（設定 ${cfg.vocab} 題），可補例句後重新產生`);
+    }
+
+    const jobs={};
+    if(aiVocab){ const t=pick(words, cfg.vocab); jobs.vocab=[()=>GSAT.prompts.vocab(t, words, level), d=>GSAT.validate.vocab(d, t)]; }
+    if(cfg.cloze)  jobs.cloze =[()=>GSAT.prompts.cloze(cfg.cloze, words, level, topic), d=>GSAT.validate.cloze(d, cfg.cloze)];
+    if(cfg.fill){  const t=pick(single, cfg.fill); jobs.fill=[()=>GSAT.prompts.fill(t, level, topic), d=>GSAT.validate.fill(d, t)]; }
+    if(cfg.struct) jobs.struct=[()=>GSAT.prompts.struct(words, level, topic), d=>GSAT.validate.struct(d)];
+    if(cfg.read)   jobs.read  =[()=>GSAT.prompts.read(cfg.read, words, level, topic), d=>GSAT.validate.read(d, cfg.read)];
+    if(cfg.mixed)  jobs.mixed =[()=>GSAT.prompts.mixed(words, level, topic), d=>GSAT.validate.mixed(d)];
+    if(cfg.trans)  jobs.trans =[()=>GSAT.prompts.trans(cfg.trans, words, level), d=>GSAT.validate.trans(d, cfg.trans)];
+
+    const jk=Object.keys(jobs);
+    if(jk.length){
+      const prog=Object.fromEntries(jk.map(k=>[k,'…']));
+      const show=()=>say('', '<span class="spinner"></span>AI 撰寫中（約 20–60 秒）：'+jk.map(k=>`${GSAT.SECTION[k].name} ${prog[k]}`).join('、'));
+      show();
+      $('genBtn').disabled=true; $('reshuffleBtn').disabled=true;
+      await Promise.all(jk.map(async k=>{
+        try{ content[k]=await runAi(jobs[k][0], jobs[k][1]); prog[k]='✓'; }
+        catch(err){ prog[k]='✗'; fails.push(`${GSAT.SECTION[k].name}（${err.message}）`); }
+        show();
+      }));
+      $('genBtn').disabled=false; $('reshuffleBtn').disabled=false;
+      if(aiVocab && content.vocab && content.vocab.length<cfg.vocab) notes.push(`詞彙題有 ${cfg.vocab-content.vocab.length} 題格式不合格已略過`);
+    }
+
+    if(!Object.keys(content).length){ say('err', esc('沒有產生任何題目：'+fails.concat(notes).join('；'))); return; }
+    state.gsat=content;
+    state.versions=Array.from({length:copies},()=>({gsat:GSAT.buildVersion(content)}));
+    state.curVer=0; setVersionMenu(copies); render();
+    const msg=(copies>1?`已產生 ${copies} 卷（甲／乙…，文章相同、選項順序不同）。`:'學測題型卷完成！')+'可切換「題目卷／答案卷」並列印。';
+    const warn=(fails.length?['下列題型生成失敗，可再按「產生考卷」重試：'+fails.join('；')]:[]).concat(notes);
+    say(warn.length?'err':'ok', esc(msg+(warn.length?'　'+warn.join('；'):'')));
+  }
+
   /* ---------- 產生 ---------- */
   async function generate(reshuffleOnly){
+    if(state.mode==='gsat') return generateGsat(reshuffleOnly);
     const status = $('status');
     const words = parseWords($('words').value);
     state.words = words;
@@ -742,25 +1286,28 @@ Return ONLY a JSON array, no markdown, no extra text:
     return out;
   }
 
-  // 產生一份考卷的 HTML（verIdx 用於顯示卷別；單卷時傳 -1 不顯示）
-  function buildPaper(ver, showAns, verIdx){
-    const q = {
-      title: $('qTitle').value.trim() || '英文單字小考',
-      info:  $('qInfo').value.trim()
-    };
-    const n1=ver.sec1.length, n3=ver.sec3.length;
-    const alloc = allocate(state.total, [n1, state.includeFill?n1:0, n3]);
-
-    let html = `
+  // 卷頭（基礎卷與學測卷共用）
+  function paperHead(showAns, verIdx){
+    const title=$('qTitle').value.trim() || '英文單字小考', info=$('qInfo').value.trim();
+    return `
       <div class="ph-head">
         <div class="cell"><b>班級</b> <span class="ln"></span></div>
         <div class="cell"><b>座號</b> <span class="ln"></span></div>
         <div class="cell"><b>姓名</b> <span class="ln"></span></div>
         <div class="cell score"><b>分數</b> <span class="ln"></span></div>
       </div>
-      <div class="ph-title">${esc(q.title)}${verIdx>=0?`<span class="ver">（${ordName(verIdx)}）</span>`:''}${showAns?'　（答案卷）':''}</div>
-      ${q.info?`<div class="ph-sub">${esc(q.info)}</div>`:''}
+      <div class="ph-title">${esc(title)}${verIdx>=0?`<span class="ver">（${ordName(verIdx)}）</span>`:''}${showAns?'　（答案卷）':''}</div>
+      ${info?`<div class="ph-sub">${esc(info)}</div>`:''}
     `;
+  }
+
+  // 產生一份考卷的 HTML（verIdx 用於顯示卷別；單卷時傳 -1 不顯示）
+  function buildPaper(ver, showAns, verIdx){
+    if(ver.gsat) return buildGsatPaper(ver, showAns, verIdx);
+    const n1=ver.sec1.length, n3=ver.sec3.length;
+    const alloc = allocate(state.total, [n1, state.includeFill?n1:0, n3]);
+
+    let html = paperHead(showAns, verIdx);
 
     // 第一大題
     html += `
@@ -801,6 +1348,113 @@ Return ONLY a JSON array, no markdown, no extra text:
     }
 
     html += `<div class="foot-note">— 試題結束，請檢查作答 —</div>`;
+    return html;
+  }
+
+  /* ---------- 學測題型卷：版面 ---------- */
+  const CN='一二三四五六七八九十';
+  // 選項依最長選項長度排 5／4／2／1 欄
+  function optsHTML(options, ans, showAns, extra){
+    const max=Math.max(...options.map(o=>o.length));
+    const cols = options.length>=5 && max<=11 ? 'c5' : options.length<=4 && max<=15 ? 'c4' : max<=36 ? 'c2' : 'c1';
+    const hit = i => showAns && (Array.isArray(ans) ? ans.includes(i) : ans===i);
+    return `<div class="gopts ${cols} ${extra||''}">`+options.map((o,i)=>`<div class="${hit(i)?'hit':''}">(${GSAT.LETTERS[i]}) ${esc(o)}</div>`).join('')+`</div>`;
+  }
+  // 文章：空段落分段，[[n]] 換成帶題號的空格
+  function passHTML(text, blankFn, title){
+    const paras=String(text).split(/\n\s*\n|\n/).map(p=>p.trim()).filter(Boolean);
+    return `<div class="gpass">${title?`<p class="gtitle">${esc(title)}</p>`:''}`+
+      paras.map(p=>`<p>${esc(p).replace(/\[\[(\d+)\]\]/g,(_,k)=>blankFn(parseInt(k,10)))}</p>`).join('')+`</div>`;
+  }
+  const abox = (txt, showAns) => `<span class="abox">(${showAns?`<span class="ans">${txt}</span>`:'&emsp;&ensp;'})</span>`;
+  const gb = (num, ansTxt, showAns) => `<span class="gb">${num}${showAns?` <span class="ans">${esc(ansTxt)}</span>`:''}</span>`;
+  const stemHTML = (stem, fillTxt, showAns) => esc(stem).replace(/_{3,}/, `<span class="gblank">${showAns&&fillTxt?`<span class="ans">${esc(fillTxt)}</span>`:'&nbsp;'}</span>`);
+  const ptsDesc = arr => { const mn=Math.min(...arr), mx=Math.max(...arr); return mn===mx?`每題 ${mn} 分`:`每題 ${mn}～${mx} 分`; };
+  const sumOf = a => (a||[]).reduce((s,x)=>s+x,0);
+  const secHTML = (title, pts, desc, body) => `<div class="gsec"><div class="q-h">${title} <span class="pts">（占 ${pts} 分）</span></div><div class="q-desc">${desc}</div>${body}</div>`;
+  // 答案總表：每 5 題一組
+  const keyGroups = (letters, start) => {
+    const out=[]; for(let i=0;i<letters.length;i+=5){ const a=start+i, b=Math.min(start+i+4, start+letters.length-1); out.push(`${a}–${b}：${letters.slice(i,i+5).join(' ')}`); }
+    return out.join('　');
+  };
+
+  function buildGsatPaper(ver, showAns, verIdx){
+    const v=ver.gsat, L=GSAT.LETTERS;
+    const W=GSAT.itemWeights(v), P=GSAT.allocWeighted(state.total, W.map(x=>x.w));
+    const sp={}; W.forEach((x,i)=>{ (sp[x.sec]=sp[x.sec]||[]).push(P[i]); });
+    const partPts=p=>GSAT.SECTIONS.filter(s=>s.part===p && v[s.key]).reduce((t,s)=>t+sumOf(sp[s.key]),0);
+    const range=(a,n)=>`第 ${a} 題至第 ${a+n-1} 題`;
+    let html=paperHead(showAns, verIdx), no=1, secNo=0;
+    const key=[];
+
+    if(partPts(1)>0 || v.vocab || v.cloze || v.fill || v.struct || v.read)
+      html+=`<div class="gpart">第壹部分、選擇題（占 ${partPts(1)} 分）</div>`;
+
+    if(v.vocab){
+      const n=v.vocab.length, a=no;
+      const body=v.vocab.map(it=>{ const q=no++;
+        return `<div class="gitem"><div class="gstem">${abox(L[it.ans],showAns)}<span class="gnum">${q}.</span><span>${stemHTML(it.stem, it.options[it.ans], showAns)}</span></div>${optsHTML(it.options, it.ans, showAns)}</div>`; }).join('');
+      html+=secHTML(`${CN[secNo++]}、詞彙題`, sumOf(sp.vocab), `說明：${range(a,n)}，每題有 4 個選項，請選出最適當的一個選項。${ptsDesc(sp.vocab)}。`, body);
+      key.push(['詞彙題', keyGroups(v.vocab.map(it=>L[it.ans]), a)]);
+    }
+    if(v.cloze){
+      const bl=v.cloze.blanks, n=bl.length, a=no;
+      const pass=passHTML(v.cloze.passage, k=>gb(a+k-1, bl[k-1].options[bl[k-1].ans], showAns));
+      const body=pass+bl.map(b=>{ const q=no++;
+        return `<div class="gitem"><div class="gstem">${abox(L[b.ans],showAns)}<span class="gnum">${q}.</span>${optsHTML(b.options, b.ans, showAns, 'inl')}</div></div>`; }).join('');
+      html+=secHTML(`${CN[secNo++]}、綜合測驗`, sumOf(sp.cloze), `說明：${range(a,n)}，每題一個空格，請依文意選出最適當的一個選項。${ptsDesc(sp.cloze)}。`, body);
+      key.push(['綜合測驗', keyGroups(bl.map(b=>L[b.ans]), a)]);
+    }
+    if(v.fill){
+      const f=v.fill, n=f.ans.length, a=no; no+=n;
+      const pass=passHTML(f.passage, k=>gb(a+k-1, `(${L[f.ans[k-1]]}) ${f.options[f.ans[k-1]]}`, showAns));
+      html+=secHTML(`${CN[secNo++]}、文意選填`, sumOf(sp.fill),
+        `說明：${range(a,n)}，每題一個空格，請依文意在文章後所提供的 (A) 到 (${L[n-1]}) 選項中分別選出最適當者。${ptsDesc(sp.fill)}。`,
+        pass+optsHTML(f.options, -1, false, 'bank'));
+      key.push(['文意選填', keyGroups(f.ans.map(i=>L[i]), a)]);
+    }
+    if(v.struct){
+      const s=v.struct, a=no; no+=4;
+      const pass=passHTML(s.passage, k=>gb(a+k-1, `(${L[s.ans[k-1]]})`, showAns));
+      html+=secHTML(`${CN[secNo++]}、篇章結構`, sumOf(sp.struct),
+        `說明：${range(a,4)}，每題一個空格，請依文意在文章後所提供的 (A) 到 (D) 選項中分別選出最適當者，填入空格中，使篇章結構清晰有條理。${ptsDesc(sp.struct)}。`,
+        pass+optsHTML(s.options, -1, false, 'c1'));
+      key.push(['篇章結構', keyGroups(s.ans.map(i=>L[i]), a)]);
+    }
+    if(v.read){
+      const qs=v.read.questions, n=qs.length, a=no;
+      const body=passHTML(v.read.passage, ()=>'')+qs.map(q=>{ const k=no++;
+        return `<div class="gitem"><div class="gstem">${abox(L[q.ans],showAns)}<span class="gnum">${k}.</span><span>${stemHTML(q.q, q.options[q.ans], false)}</span></div>${optsHTML(q.options, q.ans, showAns)}</div>`; }).join('');
+      html+=secHTML(`${CN[secNo++]}、閱讀測驗`, sumOf(sp.read), `說明：${range(a,n)}，請根據文章之文意選出最適當的一個選項。${ptsDesc(sp.read)}。`, body);
+      key.push(['閱讀測驗', keyGroups(qs.map(q=>L[q.ans]), a)]);
+    }
+
+    if(v.mixed){
+      const m=v.mixed, p=sp.mixed, nf=m.fill.items.length, q1=no++, q2=no++, q3=no++;
+      const multiTxt=m.multi.ans.map(i=>L[i]).join('、');
+      let body=passHTML(m.text, ()=>'', m.title);
+      body+=`<div class="gitem"><div class="gstem">${abox(multiTxt,showAns)}<span class="gnum">${q1}.</span><span>${esc(m.multi.q)}（多選題，選出兩項，${p[0]} 分；全對給滿分，對一項給一半）</span></div>${optsHTML(m.multi.options, m.multi.ans, showAns)}</div>`;
+      const fp=p.slice(1,1+nf);
+      body+=`<div class="gitem"><div class="gstem"><span class="abox"></span><span class="gnum">${q2}.</span><span>填充題：請從文章中找出最適當的一個英文單字填入空格（${sumOf(fp)} 分，${ptsDesc(fp).replace('每題','每格')}）。</span></div>`+
+        m.fill.items.map((it,i)=>`<div class="gstem" style="margin-left:4.5em">(${String.fromCharCode(97+i)})&nbsp;<span>${stemHTML(it.sentence, it.answer, showAns)}</span></div>`).join('')+`</div>`;
+      body+=`<div class="gitem"><div class="gstem"><span class="abox"></span><span class="gnum">${q3}.</span><span>簡答題：${esc(m.short.q)}（${p[1+nf]} 分）</span></div>`+
+        (showAns?`<div class="gref">${esc(m.short.answer)}</div>`:'<div class="gline"></div>')+`</div>`;
+      html+=`<div class="gpart">第貳部分、混合題（占 ${partPts(2)} 分）</div>`+
+        secHTML('混合題', sumOf(p), `說明：第 ${q1} 題至第 ${q3} 題，請依各題指示作答。`, body);
+      key.push(['混合題', `${q1}：${multiTxt}　${q2}：${m.fill.items.map((it,i)=>`(${String.fromCharCode(97+i)}) ${esc(it.answer)}`).join(' ')}　${q3}：${esc(m.short.answer)}`]);
+    }
+
+    if(v.trans){
+      const body=v.trans.map((t,i)=>`<div class="gitem"><div class="gstem"><span class="abox"></span><span class="gnum">${i+1}.</span><span>${esc(t.zh)}</span></div>`+
+        (showAns?`<div class="gref">${esc(t.en)}${t.keys.length?`<br>評分重點：${esc(t.keys.join('、'))}`:''}</div>`:'<div class="gline"></div><div class="gline"></div>')+`</div>`).join('');
+      html+=`<div class="gpart">第參部分、非選擇題（占 ${partPts(3)} 分）</div>`+
+        secHTML('一、中譯英', sumOf(sp.trans), `說明：請將以下中文句子譯成正確而通順達意的英文，並將答案寫在橫線上。${ptsDesc(sp.trans)}。`, body);
+    }
+
+    if(showAns && key.length){
+      html+=`<div class="gkey"><div class="q-h">答案總表</div><table>${key.map(([k,t])=>`<tr><td>${k}</td><td>${t}</td></tr>`).join('')}</table></div>`;
+    }
+    html+=`<div class="foot-note">— 試題結束，請檢查作答 —</div>`;
     return html;
   }
 
@@ -948,9 +1602,12 @@ Return ONLY a JSON array, no markdown, no extra text:
   }
 
   // 把一份課程灌入單字表
-  function applyImport({title, info, text}){
+  function applyImport({title, info, text, pairs, topic}){
     if(title) $('qTitle').value=title;
     if(info)  $('qInfo').value=info;
+    if(topic) $('gsatTopic').value=topic;
+    // [en, pos, zh] 帶詞性：學測詞彙題挑同詞性誘答用
+    (pairs||[]).forEach(p=>{ if(Array.isArray(p) && p.length>=3 && p[0] && p[1]) state.posMap[String(p[0]).trim().toLowerCase()]=String(p[1]); });
     $('words').value=text;
     saveLastWords();
     const mb=[...$('wordSrcSeg').children].find(b=>b.dataset.wsrc==='manual');
@@ -1023,12 +1680,12 @@ Return ONLY a JSON array, no markdown, no extra text:
     [...$('catLevel').children].forEach(c=>c.classList.toggle('on',c===b));
     updatePreview();
   });
-  function catGlossText(a, lv){
+  function catGlossPairs(a, lv){
     const levels=a.levels||{};
     let pairs=[];
     if(lv==='all'){ ['a','b','c'].forEach(x=>{ (levels[x]&&levels[x].gloss||[]).forEach(g=>pairs.push(g)); }); }
     else pairs=(levels[lv]&&levels[lv].gloss)||[];
-    return pairsToText(pairs);
+    return pairs;
   }
 
   // 龍騰：lessons/lungteng.json（尚未提供時為空，顯示提示）
@@ -1070,10 +1727,12 @@ Return ONLY a JSON array, no markdown, no extra text:
     if(tab==='cat'){
       const a=(catData||[]).find(x=>x.id===$('catLesson').value); if(!a) return null;
       const lvName={a:'初級A',b:'中級B',c:'高級C',all:'全部'}[catLevel];
-      return { title:(a.zh||a.topic)+'　單字小考', info:(a.day||a.date||'')+'（'+lvName+'）', text:catGlossText(a,catLevel) };
+      const pairs=catGlossPairs(a,catLevel);
+      return { title:(a.zh||a.topic)+'　單字小考', info:(a.day||a.date||'')+'（'+lvName+'）', text:pairsToText(pairs), pairs, topic:a.topic||'' };
     }
     const s=ltSelected(); if(!s) return null;
-    return { title:(s.les.name||'龍騰')+'　單字小考', info:((ltData.publisher||'龍騰')+' '+(s.book.name||'')).trim(), text:s.text };
+    return { title:(s.les.name||'龍騰')+'　單字小考', info:((ltData.publisher||'龍騰')+' '+(s.book.name||'')).trim(), text:s.text,
+             pairs:s.les.words||[], topic:String(s.les.name||'').replace(/^[LR]\d+\s+/,'') };
   }
   function updatePreview(){
     const s=currentSelection(), p=$('importPreview');
