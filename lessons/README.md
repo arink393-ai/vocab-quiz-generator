@@ -6,26 +6,11 @@
 直接讀取同站 grammarpath 的 `readings/<YYYY-MM>.json`，把每篇每個程度（A/B/C）的 `gloss` 當單字表。
 不需要在本專案放任何檔案；只要 grammarpath 有新文章，這裡自動就有，**但需連網路**。
 
-## 2. 龍騰課本 — 需要你提供單字資料
-龍騰是出版社課本內容，資料不會自動出現。把各課單字填進 `lungteng.json`：
+## 2. 龍騰課本 B1–B5（54 課、1,841 字）
+- `lungteng-raw.json`：原始資料（英文 + 課本原文詞性與中文）。**要改單字就改這份。**
+- `node tools/build-lungteng.mjs`：去掉開頭詞性、處理全形括號，並用生成器同款規則驗證每個字都能正確解析，產生 `lungteng.json`。
+- 資料來源：各課課本 PDF 的 Vocabulary & Phrases（Words for Production + Idioms and Phrases；R 單元為頁邊字表與片語），
+  不含 Words for Recognition。B1 L1–L2 已與龍騰官方 Quizlet 逐字比對一致。
+- `lungteng-quizlet-links.md`：54 課官方 Quizlet 連結（對照與學生自學用）。
 
-```json
-{
-  "publisher": "龍騰",
-  "books": [
-    {
-      "name": "第三冊 (B3)",
-      "lessons": [
-        { "name": "L1 Welcome Aboard", "words": [["aboard","在（船、飛機）上"], ["crew","全體船員"]] },
-        { "name": "L2 ...", "words": [["...","..."]] }
-      ]
-    }
-  ]
-}
-```
-
-- `words` 每筆是 `[英文, 中文]`。
-- 填好後 `./update.sh` 推上去即生效，所有裝置共用（不像瀏覽器存檔只在單一裝置）。
-- 最省事的做法：把各課單字（一行一個「英文 中文」）貼給 Claude，請它幫你填進這個檔。
-
-> 單字表（英文＋中文對照）屬功能性清單，老師依自己任教課本出題為合理課堂用途；請使用你自己課本的單字，不要散布出版社完整教材。
+新增或修正某課：改 `lungteng-raw.json` → 跑 builder → `./update.sh`。

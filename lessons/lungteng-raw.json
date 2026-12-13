@@ -1,54 +1,7665 @@
 {
-  "_note": "原始擷取資料（term, 龍騰官方 Quizlet 定義原文含詞性）。改這份後跑 node tools/build-lungteng.mjs 產生 lungteng.json。",
-  "source": "龍騰官方 Quizlet（lungtengenglish）",
-  "books": [
+ "_note": "原始擷取資料（term + 龍騰課本 Vocabulary & Phrases 原文含詞性）。改這份後跑 node tools/build-lungteng.mjs 產生 lungteng.json。",
+ "source": "龍騰普高英文 B1–B5 課本 Vocabulary & Phrases（B1 L1–L2 已與龍騰官方 Quizlet 逐字比對一致）",
+ "books": [
+  {
+   "name": "B1 第一冊",
+   "lessons": [
     {
-      "name": "B1 第一冊",
-      "lessons": [
-        {
-          "name": "L1 Firsts in Life",
-          "pairs": [
-            ["memorable", "(adj.) 難忘的"],
-            ["memorize", "(vt.) 記憶；記住"],
-            ["memory", "(n. [C]) 回憶；記憶；(n. [C, U]) 記憶力；記性"],
-            ["reply", "(n. [C, U]) 回答；回覆；(vi. vt.) 回答；回覆"],
-            ["yell", "(vi.) 大喊；大吼"],
-            ["perfect", "(adj.) 完美的"],
-            ["accidentally", "(adv.) 意外地；不小心地"],
-            ["accident", "(n. [C]) 意外；事故"],
-            ["accidental", "(adj.) 意外的"],
-            ["failure", "(n. [C, U]) 失敗"],
-            ["recall", "(vt.) 記起；回想起"],
-            ["presentation", "(n. [C]) 報告；介紹"],
-            ["present", "(vt.) 提交；(vt.) 授予；贈送"],
-            ["skip", "(vt.) 故意不參加；不做（該做的事）；(vt. vi.) 略過；跳過"],
-            ["ruin", "(vt.) 破壞；毀壞；(n. [U]) 破壞；毀壞"],
-            ["embarrassed", "(adj.) 尷尬的；難堪的"],
-            ["embarrassing", "(adj.) 令人尷尬的；令人難堪的"],
-            ["embarrass", "(vt.) 使尷尬；使難堪"],
-            ["embarrassment", "(n. [U]) 尷尬；難堪"],
-            ["depressed", "(adj.) 沮喪的；消沉的"],
-            ["depress", "(vt.) 使沮喪；使消沉"],
-            ["depression", "(n. [U]) 沮喪；消沉"],
-            ["upset", "(vt.) 使難過；使沮喪；(adj.) 難過的；沮喪的"],
-            ["reflect", "(vi.) 認真思考；沉思；(vt.) 映出（影像等）"],
-            ["reflection", "(n. [C]) 映出的影像"],
-            ["remind", "(vt.) 提醒；使想起"],
-            ["realize", "(vt.) 了解；領悟；(vt.) 實現"],
-            ["traditional", "(adj.) 傳統的"],
-            ["tradition", "(n. [C, U]) 傳統"],
-            ["fortunately", "(adv.) 幸運地"],
-            ["fortunate", "(adj.) 幸運的"],
-            ["the rest (of)", "其餘（的......）"],
-            ["in person", "親自"],
-            ["take...seriously", "認真看待......"],
-            ["let...down", "讓......失望"],
-            ["make sure", "確保；確定"],
-            ["put...first", "認為......最重要"],
-            ["dress up", "裝扮"]
-          ]
-        }
+     "name": "L1 Firsts in Life",
+     "pairs": [
+      [
+       "memorable",
+       "(adj.) 難忘的"
+      ],
+      [
+       "memorize",
+       "(vt.) 記憶；記住"
+      ],
+      [
+       "memory",
+       "(n. [C]) 回憶；記憶；(n. [C, U]) 記憶力；記性"
+      ],
+      [
+       "reply",
+       "(n. [C, U]) 回答；回覆；(vi. vt.) 回答；回覆"
+      ],
+      [
+       "yell",
+       "(vi.) 大喊；大吼"
+      ],
+      [
+       "perfect",
+       "(adj.) 完美的"
+      ],
+      [
+       "accidentally",
+       "(adv.) 意外地；不小心地"
+      ],
+      [
+       "accident",
+       "(n. [C]) 意外；事故"
+      ],
+      [
+       "accidental",
+       "(adj.) 意外的"
+      ],
+      [
+       "failure",
+       "(n. [C, U]) 失敗"
+      ],
+      [
+       "recall",
+       "(vt.) 記起；回想起"
+      ],
+      [
+       "presentation",
+       "(n. [C]) 報告；介紹"
+      ],
+      [
+       "present",
+       "(vt.) 提交；授予；贈送"
+      ],
+      [
+       "skip",
+       "(vt.) 故意不參加；不做（該做的事）；(vt. vi.) 略過；跳過"
+      ],
+      [
+       "ruin",
+       "(vt.) 破壞；毀壞；(n. [U]) 破壞；毀壞"
+      ],
+      [
+       "embarrassed",
+       "(adj.) 尷尬的；難堪的"
+      ],
+      [
+       "embarrassing",
+       "(adj.) 令人尷尬的；令人難堪的"
+      ],
+      [
+       "embarrass",
+       "(vt.) 使尷尬；使難堪"
+      ],
+      [
+       "embarrassment",
+       "(n. [U]) 尷尬；難堪"
+      ],
+      [
+       "depressed",
+       "(adj.) 沮喪的；消沉的"
+      ],
+      [
+       "depress",
+       "(vt.) 使沮喪；使消沉"
+      ],
+      [
+       "depression",
+       "(n. [U]) 沮喪；消沉"
+      ],
+      [
+       "upset",
+       "(vt.) 使難過；使沮喪；(adj.) 難過的；沮喪的"
+      ],
+      [
+       "reflect",
+       "(vi.) 認真思考；沉思；(vt.) 映出（影像等）"
+      ],
+      [
+       "reflection",
+       "(n. [C]) 映出的影像"
+      ],
+      [
+       "remind",
+       "(vt.) 提醒；使想起"
+      ],
+      [
+       "realize",
+       "(vt.) 了解；領悟；實現"
+      ],
+      [
+       "traditional",
+       "(adj.) 傳統的"
+      ],
+      [
+       "tradition",
+       "(n. [C, U]) 傳統"
+      ],
+      [
+       "fortunately",
+       "(adv.) 幸運地"
+      ],
+      [
+       "fortunate",
+       "(adj.) 幸運的"
+      ],
+      [
+       "the rest (of)",
+       "其餘（的……）"
+      ],
+      [
+       "in person",
+       "親自"
+      ],
+      [
+       "take...seriously",
+       "認真看待……"
+      ],
+      [
+       "let...down",
+       "讓……失望"
+      ],
+      [
+       "make sure",
+       "確保；確定"
+      ],
+      [
+       "put...first",
+       "認為……最重要"
+      ],
+      [
+       "dress up",
+       "裝扮"
       ]
+     ]
+    },
+    {
+     "name": "L2 Goodbye, John",
+     "pairs": [
+      [
+       "relationship",
+       "(n. [C]) 戀愛關係；關係"
+      ],
+      [
+       "relation",
+       "(n. [U, C]) 關係"
+      ],
+      [
+       "relate",
+       "(vt.) 使兩者有聯繫"
+      ],
+      [
+       "satisfying",
+       "(adj.) 令人滿意的"
+      ],
+      [
+       "satisfy",
+       "(vt.) 使……滿意"
+      ],
+      [
+       "satisfaction",
+       "(n. [U]) 滿意"
+      ],
+      [
+       "inspire",
+       "(vt.) 激勵；激發靈感"
+      ],
+      [
+       "inspiration",
+       "(n. [U]) 靈感"
+      ],
+      [
+       "connect",
+       "(vi.) 與他人建立良好關係；(vt.) 連接"
+      ],
+      [
+       "connection",
+       "(n. [C]) 關聯；關係"
+      ],
+      [
+       "communicate",
+       "(vi.) 溝通"
+      ],
+      [
+       "communication",
+       "(n. [U]) 溝通"
+      ],
+      [
+       "introduce",
+       "(vt.) 使某人初次體驗；介紹"
+      ],
+      [
+       "introduction",
+       "(n. [C]) 介紹"
+      ],
+      [
+       "throughout",
+       "(prep.) 自始至終"
+      ],
+      [
+       "message",
+       "(n. [C]) （電郵或手機等的）訊息"
+      ],
+      [
+       "refresh",
+       "(vt. vi.) 刷新；(vt.) 使某人恢復精神"
+      ],
+      [
+       "romantic",
+       "(adj.) 浪漫的；愛情的"
+      ],
+      [
+       "romance",
+       "(n. [C]) 浪漫愛情故事"
+      ],
+      [
+       "focus",
+       "(vi. vt.) 專注；專心；(n. [C] usually sing.) 關注的人或事物"
+      ],
+      [
+       "ignore",
+       "(vt.) 忽略"
+      ],
+      [
+       "ignorance",
+       "(n. [U]) 無知"
+      ],
+      [
+       "attention",
+       "(n. [U]) 注意力"
+      ],
+      [
+       "deny",
+       "(vt.) 否認"
+      ],
+      [
+       "respond",
+       "(vi. vt.) 回應"
+      ],
+      [
+       "response",
+       "(n. [C, U]) 回應"
+      ],
+      [
+       "disappointed",
+       "(adj.) 感到失望的"
+      ],
+      [
+       "disappoint",
+       "(vt.) 使……失望"
+      ],
+      [
+       "disappointment",
+       "(n. [U]) 失望"
+      ],
+      [
+       "personally",
+       "(adv.) 針對某人地"
+      ],
+      [
+       "personal",
+       "(adj.) 個人的"
+      ],
+      [
+       "in fact",
+       "事實上"
+      ],
+      [
+       "go through",
+       "徹底讀過"
+      ],
+      [
+       "in case",
+       "以防萬一"
+      ],
+      [
+       "in addition",
+       "除此之外"
+      ],
+      [
+       "hang out",
+       "（與某人）一起出去、廝混"
+      ],
+      [
+       "turn to",
+       "轉向（某人）；求助於（某人）"
+      ],
+      [
+       "take…personally",
+       "認為……是針對個人；對……感到不悅"
+      ]
+     ]
+    },
+    {
+     "name": "L3 Do Animals Sleep like You and Me?",
+     "pairs": [
+      [
+       "wonder",
+       "(vt. vi.) 想知道"
+      ],
+      [
+       "amazing",
+       "(adj.) 令人大感驚奇的"
+      ],
+      [
+       "amaze",
+       "(vt.) 使人驚奇"
+      ],
+      [
+       "amazement",
+       "(n. [U]) 驚奇"
+      ],
+      [
+       "average",
+       "(n. [U, C]) 平均；(n. [C]) 平均數；(adj.) 平均的；一般的；普通的"
+      ],
+      [
+       "therefore",
+       "(adv.) 因此"
+      ],
+      [
+       "nap",
+       "(vi.) 小睡；(n. [C]) 小睡"
+      ],
+      [
+       "float",
+       "(vi.) 漂浮；漂流；飄動"
+      ],
+      [
+       "avoid",
+       "(vt.) 避免"
+      ],
+      [
+       "surface",
+       "(n. [C]) （水、地板等）表面"
+      ],
+      [
+       "breathe",
+       "(vi. vt.) 呼吸"
+      ],
+      [
+       "breath",
+       "(n. [U]) 呼吸的氣息"
+      ],
+      [
+       "awake",
+       "(adj.) 醒著的；(vi. vt.) 醒來；喚醒"
+      ],
+      [
+       "impressive",
+       "(adj.) 令人印象深刻的"
+      ],
+      [
+       "impress",
+       "(vt.) 使人留下深刻印象"
+      ],
+      [
+       "impression",
+       "(n. [C]) 印象"
+      ],
+      [
+       "distance",
+       "(n. [C, U]) 距離"
+      ],
+      [
+       "distant",
+       "(adj.) 遙遠的"
+      ],
+      [
+       "journey",
+       "(n. [C]) 旅行"
+      ],
+      [
+       "flight",
+       "(n. [U]) 飛行；(n. [C]) 航班"
+      ],
+      [
+       "variety",
+       "(n. sing.) 多種樣式、變化"
+      ],
+      [
+       "vary",
+       "(vi.) 有所不同"
+      ],
+      [
+       "various",
+       "(adj.) 各式各樣的"
+      ],
+      [
+       "creature",
+       "(n. [C]) 生物"
+      ],
+      [
+       "expert",
+       "(n.[C]) 專家；行家"
+      ],
+      [
+       "survive",
+       "(vi. vt.) 生存；倖存"
+      ],
+      [
+       "survival",
+       "(n. [U]) 生存；倖存"
+      ],
+      [
+       "hold on to",
+       "緊緊抓住"
+      ],
+      [
+       "look out for",
+       "當心……出現"
+      ],
+      [
+       "be on the lookout for",
+       "保持警戒；當心……出現"
+      ],
+      [
+       "for example",
+       "舉例來說"
+      ],
+      [
+       "according to",
+       "根據"
+      ],
+      [
+       "up to",
+       "高達"
+      ]
+     ]
+    },
+    {
+     "name": "R1 When Shocked in Rome",
+     "pairs": [
+      [
+       "custom",
+       "(n. [C]) 習俗"
+      ],
+      [
+       "astonish",
+       "(vt.) 使驚訝"
+      ],
+      [
+       "culture",
+       "(n. [U]) 文化"
+      ],
+      [
+       "greeting",
+       "(n. [C]) 招呼；迎接"
+      ],
+      [
+       "grab",
+       "(vt.) 抓住"
+      ],
+      [
+       "valuable",
+       "(adj.) 寶貴的"
+      ],
+      [
+       "disappear",
+       "(vi.) 消失"
+      ],
+      [
+       "afterward",
+       "(adv.) 以後；後來"
+      ],
+      [
+       "sacred",
+       "(adj.) 神聖的"
+      ],
+      [
+       "daily",
+       "(adj.) 日常的"
+      ],
+      [
+       "schedule",
+       "(n. [C]) 行程"
+      ],
+      [
+       "forever",
+       "(adv.) 永遠；永久地"
+      ],
+      [
+       "include",
+       "(vt.) 包括"
+      ],
+      [
+       "difference",
+       "(n. [C]) 差異；不同之處"
+      ],
+      [
+       "embrace",
+       "(vt.) 欣然接受"
+      ],
+      [
+       "except for",
+       "除了……之外"
+      ],
+      [
+       "hand...over (...)",
+       "將……交給（……）"
+      ],
+      [
+       "for a start",
+       "首先"
+      ],
+      [
+       "on the other hand",
+       "另一方面"
+      ]
+     ]
+    },
+    {
+     "name": "L4 Sniffing Out More Than Just Bones",
+     "pairs": [
+      [
+       "sensitive",
+       "(adj.) 敏感的"
+      ],
+      [
+       "keen",
+       "(adj.) 敏銳的；渴望的；熱衷的"
+      ],
+      [
+       "detect",
+       "(vt.) 偵測到；察覺"
+      ],
+      [
+       "item",
+       "(n. [C]) 一項物品"
+      ],
+      [
+       "accomplish",
+       "(vt.) 達成"
+      ],
+      [
+       "accomplishment",
+       "(n. [C]) 成就"
+      ],
+      [
+       "disease",
+       "(n.[U,C]) 疾病"
+      ],
+      [
+       "infected",
+       "(adj.) 遭感染的"
+      ],
+      [
+       "infect",
+       "(vt.) 感染"
+      ],
+      [
+       "infection",
+       "(n. [C, U]) 感染"
+      ],
+      [
+       "locate",
+       "(vt.) 找到……（的位置）"
+      ],
+      [
+       "location",
+       "(n. [C]) 地點"
+      ],
+      [
+       "reward",
+       "(n. [C, U]) 獎勵；報酬；(vt.) 獎賞；提供報酬"
+      ],
+      [
+       "ability",
+       "(n.sing.) 能力"
+      ],
+      [
+       "predict",
+       "(vt.) 預測"
+      ],
+      [
+       "manage",
+       "(vt. vi.) 設法成功做到；能夠應付；(vt.) 明智地使用、管理（金錢、時間等）"
+      ],
+      [
+       "management",
+       "(n. [U]) 管理"
+      ],
+      [
+       "create",
+       "(vt.) 創造；產生出"
+      ],
+      [
+       "creation",
+       "(n. [U]) 創造；創建"
+      ],
+      [
+       "creative",
+       "(adj.) 有創意的"
+      ],
+      [
+       "creativity",
+       "(n. [U]) 創意"
+      ],
+      [
+       "expose",
+       "(vt.) 使接觸；使體驗；使暴露於；使遭受（危險或不快）"
+      ],
+      [
+       "exposure",
+       "(n. [U]) 暴露"
+      ],
+      [
+       "perform",
+       "(vt.) 做某事；做某種行為；(vt. vi.) 表演"
+      ],
+      [
+       "performance",
+       "(n. [C]) 表演"
+      ],
+      [
+       "behavior",
+       "(n. [U]) 行為"
+      ],
+      [
+       "behave",
+       "(vi.) 表現"
+      ],
+      [
+       "alert",
+       "(n. [C]) 警示；(adj.) 警覺的"
+      ],
+      [
+       "complete",
+       "(adj.) 已完成的；已結束的；完整的；(vt.) 完成"
+      ],
+      [
+       "assign",
+       "(vt.) 指派"
+      ],
+      [
+       "assignment",
+       "(n. [C]) （分派的）作業；工作"
+      ],
+      [
+       "specific",
+       "(adj.) 特定的"
+      ],
+      [
+       "due to",
+       "因為"
+      ],
+      [
+       "all of a sudden",
+       "突然間"
+      ],
+      [
+       "turn out",
+       "結果是"
+      ],
+      [
+       "come across",
+       "遇到；偶然碰見"
+      ],
+      [
+       "carry out",
+       "執行；進行"
+      ]
+     ]
+    },
+    {
+     "name": "L5 The Life of a Plastic Bag",
+     "pairs": [
+      [
+       "plastic",
+       "(adj.) 塑膠（製）的；(n. [U]) 塑膠"
+      ],
+      [
+       "convenience",
+       "(n. [U]) 便利"
+      ],
+      [
+       "eagerly",
+       "(adv.) 渴望地"
+      ],
+      [
+       "eager",
+       "(adj.) 渴望的"
+      ],
+      [
+       "surround",
+       "(vt.) 圍繞"
+      ],
+      [
+       "surroundings",
+       "(n. pl.) 環境"
+      ],
+      [
+       "drift",
+       "(vi.) 漂流"
+      ],
+      [
+       "envy",
+       "(vt.) 羨慕；(n. [U]) 羨慕"
+      ],
+      [
+       "crowded",
+       "(adj.) 擠滿的；擁擠的"
+      ],
+      [
+       "crowd",
+       "(n. [C]) 人群"
+      ],
+      [
+       "obviously",
+       "(adv.) 顯然"
+      ],
+      [
+       "obvious",
+       "(adj.) 明顯的"
+      ],
+      [
+       "product",
+       "(n. [C]) 產品"
+      ],
+      [
+       "produce",
+       "(vt.) 製造；生產"
+      ],
+      [
+       "production",
+       "(n. [U]) 製造"
+      ],
+      [
+       "consume",
+       "(vt.) 吃喝；消耗"
+      ],
+      [
+       "consumer",
+       "(n. [C]) 消費者"
+      ],
+      [
+       "poisonous",
+       "(adj.) 有毒的"
+      ],
+      [
+       "poison",
+       "(vt.) 毒害；(n. [C, U]) 毒藥；毒素"
+      ],
+      [
+       "substance",
+       "(n. [C]) 物質"
+      ],
+      [
+       "recycling",
+       "(n. [U]) 回收"
+      ],
+      [
+       "recycle",
+       "(vt.) 回收"
+      ],
+      [
+       "harm",
+       "(n. [U]) 傷害；(vt.) 傷害"
+      ],
+      [
+       "harmful",
+       "(adj.) 有害的"
+      ],
+      [
+       "environment",
+       "(n. sing.) 自然環境；(n. [C, U]) 環境"
+      ],
+      [
+       "environmental",
+       "(adj.) 自然環境的"
+      ],
+      [
+       "properly",
+       "(adv.) 適當地"
+      ],
+      [
+       "proper",
+       "(adj.) 適當的"
+      ],
+      [
+       "come along",
+       "到達；出現"
+      ],
+      [
+       "pack...up",
+       "收拾；打包"
+      ],
+      [
+       "on one’s own",
+       "獨自；靠自己"
+      ],
+      [
+       "for a while",
+       "一陣子"
+      ],
+      [
+       "end up",
+       "最後結果是"
+      ]
+     ]
+    },
+    {
+     "name": "L6 Built for Freedom: The Statue of Liberty",
+     "pairs": [
+      [
+       "freedom",
+       "(n. [U]) 自由"
+      ],
+      [
+       "statue",
+       "(n.[C]) 雕像"
+      ],
+      [
+       "remove",
+       "(vt.) 移除"
+      ],
+      [
+       "celebration",
+       "(n. [U]) 慶祝；(n. [C]) 慶祝活動"
+      ],
+      [
+       "celebrate",
+       "(vi. vt.) 慶祝"
+      ],
+      [
+       "independence",
+       "(n. [U]) 獨立"
+      ],
+      [
+       "independent",
+       "(adj.) 獨立的"
+      ],
+      [
+       "monument",
+       "(n. [C]) 紀念碑"
+      ],
+      [
+       "symbolize",
+       "(vt.) 象徵；代表"
+      ],
+      [
+       "symbol",
+       "(n. [C]) 象徵"
+      ],
+      [
+       "symbolic",
+       "(adj.) 作為象徵的；象徵性的"
+      ],
+      [
+       "firmly",
+       "(adv.) 牢固地；堅定地"
+      ],
+      [
+       "firm",
+       "(adj.) 堅硬的；結實的"
+      ],
+      [
+       "represent",
+       "(vt.) 作為……的象徵；代表；代表"
+      ],
+      [
+       "representation",
+       "(n. [U, C]) 表現（形式）；塑像"
+      ],
+      [
+       "ancient",
+       "(adj.) 古代的；古老的"
+      ],
+      [
+       "slavery",
+       "(n. [U]) 蓄奴制；奴隸身分"
+      ],
+      [
+       "slave",
+       "(n. [C]) 奴隸"
+      ],
+      [
+       "unfair",
+       "(adj.) 不公正的；不公平的"
+      ],
+      [
+       "treatment",
+       "(n. [U]) 對待；待遇"
+      ],
+      [
+       "tourist",
+       "(n. [C]) 遊客"
+      ],
+      [
+       "tourism",
+       "(n. [U]) 旅遊業；觀光業"
+      ],
+      [
+       "attraction",
+       "(n. [C]) 有吸引力的事物或地點"
+      ],
+      [
+       "attract",
+       "(vt.) 招引；吸引"
+      ],
+      [
+       "attractive",
+       "(adj.) 吸引人的"
+      ],
+      [
+       "landmark",
+       "(n. [C]) 地標"
+      ],
+      [
+       "globe",
+       "(n. sing.) 地球；世界"
+      ],
+      [
+       "global",
+       "(adj.) 全球的；全世界的"
+      ],
+      [
+       "even though",
+       "儘管"
+      ],
+      [
+       "close to",
+       "將近"
+      ],
+      [
+       "over time",
+       "隨著時間過去"
+      ],
+      [
+       "pay a visit to",
+       "拜訪；參觀"
+      ],
+      [
+       "as always",
+       "一直如此"
+      ]
+     ]
+    },
+    {
+     "name": "R2 Having Fun with Change",
+     "pairs": [
+      [
+       "positive",
+       "(adj.) 正面的"
+      ],
+      [
+       "signal",
+       "(n. [C]) 指示燈號"
+      ],
+      [
+       "improve",
+       "(vt.) 改善"
+      ],
+      [
+       "intersection",
+       "(n. [C]) 十字路口"
+      ],
+      [
+       "actually",
+       "(adv.) 事實上"
+      ],
+      [
+       "booth",
+       "(n. [C]) 小隔間；電話亭"
+      ],
+      [
+       "pedestrian",
+       "(n. [C]) 行人"
+      ],
+      [
+       "routine",
+       "(n. [C]) 日常事務；例行公事"
+      ],
+      [
+       "experiment",
+       "(n. [C]) 嘗試"
+      ],
+      [
+       "twist",
+       "(n. [C]) 轉折；轉變"
+      ],
+      [
+       "conduct",
+       "(vt.) 做（實驗、研究、調查等）"
+      ],
+      [
+       "goal",
+       "(n. [C]) 目標"
+      ],
+      [
+       "escalator",
+       "(n. [C]) 電扶梯"
+      ],
+      [
+       "ordinary",
+       "(adj.) 普通的"
+      ],
+      [
+       "motivate",
+       "(vt.) 激勵；鼓勵"
+      ],
+      [
+       "spark",
+       "(n. [C]) 火花"
+      ],
+      [
+       "activity",
+       "(n. [C]) 活動"
+      ],
+      [
+       "promote",
+       "(vt.) 促進"
+      ],
+      [
+       "for the better",
+       "好轉"
+      ],
+      [
+       "take action",
+       "採取行動"
+      ],
+      [
+       "put up",
+       "設立；設置"
+      ],
+      [
+       "thanks to",
+       "幸虧"
+      ],
+      [
+       "rather than",
+       "而非"
+      ]
+     ]
+    },
+    {
+     "name": "L7 From Trash to Triumph",
+     "pairs": [
+      [
+       "triumph",
+       "(n. [U, C]) 勝利；成就；(n. [U]) （因勝利而產生的）喜悅；得意"
+      ],
+      [
+       "apply",
+       "(vi.) 申請；報名"
+      ],
+      [
+       "application",
+       "(n. [U, C]) 申請；申請書"
+      ],
+      [
+       "applicant",
+       "(n. [C]) 申請人"
+      ],
+      [
+       "instrument",
+       "(n. [C]) 樂器；儀器；器具"
+      ],
+      [
+       "somehow",
+       "(adv.) 以某種方式；不知怎麼地"
+      ],
+      [
+       "barely",
+       "(adv.) 幾乎不"
+      ],
+      [
+       "bare",
+       "(adj.) 赤裸的"
+      ],
+      [
+       "invaluable",
+       "(adj.) 非常寶貴的"
+      ],
+      [
+       "encouragement",
+       "(n. [U]) 鼓勵；鼓舞"
+      ],
+      [
+       "encourage",
+       "(vt.) 鼓勵"
+      ],
+      [
+       "discourage",
+       "(vt.) 阻止；勸阻"
+      ],
+      [
+       "concert",
+       "(n. [C]) 音樂會"
+      ],
+      [
+       "receive",
+       "(vt.) 收到；獲得"
+      ],
+      [
+       "dazzle",
+       "(vt.) 使讚嘆；使傾倒；（強光）使目眩；使眼花"
+      ],
+      [
+       "potential",
+       "(n.[U]) 潛力；(n. [U]) 可能性；(adj.) 潛在的；可能的"
+      ],
+      [
+       "scream",
+       "(n.[C]) 尖叫；(vi.) 尖叫"
+      ],
+      [
+       "dizzy",
+       "(adj.) 頭暈目眩的"
+      ],
+      [
+       "overseas",
+       "(adv.) 在海外；到海外；(adj.) 海外的"
+      ],
+      [
+       "determination",
+       "(n. [U]) 決心"
+      ],
+      [
+       "determine",
+       "(vt.) 決定；影響"
+      ],
+      [
+       "faith",
+       "(n. [U]) 信心；信任"
+      ],
+      [
+       "faithful",
+       "(adj.) 忠誠的；忠實的"
+      ],
+      [
+       "pursue",
+       "(vt.) 追求；從事；追逐；追捕"
+      ],
+      [
+       "pursuit",
+       "(n. [U]) 追求"
+      ],
+      [
+       "tons of",
+       "大量；許多"
+      ],
+      [
+       "look for",
+       "尋找"
+      ],
+      [
+       "make a living",
+       "謀生"
+      ],
+      [
+       "look forward to",
+       "期待"
+      ],
+      [
+       "come out of",
+       "由……產生"
+      ],
+      [
+       "as soon as",
+       "一……就……"
+      ]
+     ]
+    },
+    {
+     "name": "L8 Convenience Stores: Where Our Wallets Are Always Open",
+     "pairs": [
+      [
+       "familiar",
+       "(adj.) 熟悉的"
+      ],
+      [
+       "urge",
+       "(n. [C]) 衝動；(vt.) 催促"
+      ],
+      [
+       "strategy",
+       "(n. [C]) 策略"
+      ],
+      [
+       "visible",
+       "(adj.) 看得見的"
+      ],
+      [
+       "purchase",
+       "(vt.) 購買；(n. [C]) 購買"
+      ],
+      [
+       "profitable",
+       "(adj.) 有利潤的"
+      ],
+      [
+       "profit",
+       "(vi.) 獲得好處；(n. [C]) 利潤"
+      ],
+      [
+       "similarly",
+       "(adv.) 同樣地；相似地"
+      ],
+      [
+       "similar",
+       "(adj.) 相似的"
+      ],
+      [
+       "similarity",
+       "(n. [U, C]) 相似性；相似處"
+      ],
+      [
+       "aim",
+       "(vt.) 針對；對象是；(n. [C]) 目的；目標"
+      ],
+      [
+       "impulse",
+       "(n. [U, C]) 衝動"
+      ],
+      [
+       "display",
+       "(vt.) 展示；陳列；(n. [U, C]) 展覽；陳列"
+      ],
+      [
+       "offer",
+       "(n. [C]) 特價；(vt.) 提供"
+      ],
+      [
+       "customer",
+       "(n. [C]) 顧客；客戶"
+      ],
+      [
+       "advantage",
+       "(n. [U, C]) 優勢；有利條件"
+      ],
+      [
+       "eventually",
+       "(adv.) 最後"
+      ],
+      [
+       "eventual",
+       "(adj.) 最後的"
+      ],
+      [
+       "trap",
+       "(n. [C]) 圈套；(vt.) 困住"
+      ],
+      [
+       "aware",
+       "(adj.) 知道；意識到"
+      ],
+      [
+       "awareness",
+       "(n. [U], sing.) 意識；認識"
+      ],
+      [
+       "clever",
+       "(adj.) 聰明的"
+      ],
+      [
+       "be likely to",
+       "有可能會"
+      ],
+      [
+       "within (...) reach",
+       "在（……）伸手可及的範圍內"
+      ],
+      [
+       "line up",
+       "排隊"
+      ],
+      [
+       "take advantage of",
+       "利用"
+      ],
+      [
+       "set up",
+       "設立；設置"
+      ],
+      [
+       "start off",
+       "開始"
+      ]
+     ]
+    },
+    {
+     "name": "L9 Fighting for or against Graffiti",
+     "pairs": [
+      [
+       "detailed",
+       "(adj.) 詳細的；細緻的"
+      ],
+      [
+       "detail",
+       "(n. [C, U]) 細節"
+      ],
+      [
+       "mess",
+       "(n. sing.) 凌亂；髒亂"
+      ],
+      [
+       "messy",
+       "(adj.) 凌亂的；髒亂的"
+      ],
+      [
+       "express",
+       "(vt.) 表達"
+      ],
+      [
+       "expression",
+       "(n. [U, C]) 表達"
+      ],
+      [
+       "opinion",
+       "(n. [C]) 想法；意見"
+      ],
+      [
+       "contrast",
+       "(vt.) 對比；對照；(n. [C, U]) 對比；對照"
+      ],
+      [
+       "horror",
+       "(n. [U]) 可怕；恐怖；恐懼"
+      ],
+      [
+       "horrible",
+       "(adj.) 可怕的；令人害怕的"
+      ],
+      [
+       "horrify",
+       "(vt.) 使人恐懼；驚嚇"
+      ],
+      [
+       "innocence",
+       "(n. [U]) 無辜；純真"
+      ],
+      [
+       "innocent",
+       "(adj.) 無辜的；純真的"
+      ],
+      [
+       "violence",
+       "(n. [U]) 暴力"
+      ],
+      [
+       "violent",
+       "(adj.) 暴力的"
+      ],
+      [
+       "visual",
+       "(adj.) 視覺的"
+      ],
+      [
+       "pollution",
+       "(n.[U]) 汙染"
+      ],
+      [
+       "pollute",
+       "(vt.) 汙染"
+      ],
+      [
+       "permission",
+       "(n. [U]) 許可；准許"
+      ],
+      [
+       "permit",
+       "(vt.) 許可；准許"
+      ],
+      [
+       "effort",
+       "(n. [U, C]) 努力"
+      ],
+      [
+       "community",
+       "(n. [C]) 社區"
+      ],
+      [
+       "associate",
+       "(vt.) 聯想"
+      ],
+      [
+       "association",
+       "(n. [C]) 聯想"
+      ],
+      [
+       "criminal",
+       "(adj.) 犯罪的；(n. [C]) 罪犯"
+      ],
+      [
+       "crime",
+       "(n. [U, C]) 犯罪行為"
+      ],
+      [
+       "destructive",
+       "(adj.) 破壞性的；毀滅性的"
+      ],
+      [
+       "destroy",
+       "(vt.) 破壞；毀滅"
+      ],
+      [
+       "destruction",
+       "(n. [U]) 破壞；毀滅"
+      ],
+      [
+       "come in",
+       "具有（形狀、尺寸等）"
+      ],
+      [
+       "stand for",
+       "代表"
+      ],
+      [
+       "nothing but",
+       "只不過是；僅僅"
+      ],
+      [
+       "get rid of",
+       "去除；擺脫"
+      ],
+      [
+       "when it comes to...",
+       "當談到……時"
+      ]
+     ]
+    },
+    {
+     "name": "R3 An Island's Beauty, an Islander's Duty",
+     "pairs": [
+      [
+       "director",
+       "(n. [C]) 導演"
+      ],
+      [
+       "documentary",
+       "(n. [C]) 紀錄片"
+      ],
+      [
+       "industry",
+       "(n. [C]) 產業"
+      ],
+      [
+       "photographer",
+       "(n. [C]) 攝影師"
+      ],
+      [
+       "capture",
+       "(vt.) 拍攝"
+      ],
+      [
+       "proof",
+       "(n. [U]) 證據"
+      ],
+      [
+       "damage",
+       "(n. [U]) 損害；傷害"
+      ],
+      [
+       "effect",
+       "(n. [C]) 影響"
+      ],
+      [
+       "conservation",
+       "(n. [U]) 保護"
+      ],
+      [
+       "record",
+       "(vt.) 記錄"
+      ],
+      [
+       "disaster",
+       "(n. [C]) 災難"
+      ],
+      [
+       "bury",
+       "(vt.) 掩埋"
+      ],
+      [
+       "shed",
+       "(vt.) 流下"
+      ],
+      [
+       "prevent",
+       "(vt.) 預防；阻止"
+      ],
+      [
+       "tragedy",
+       "(n. [C]) 悲劇"
+      ],
+      [
+       "masterpiece",
+       "(n. [C]) 傑作"
+      ],
+      [
+       "scenery",
+       "(n. [U]) 風景；景色"
+      ],
+      [
+       "impact",
+       "(n. usually sing.) 影響"
+      ],
+      [
+       "grateful",
+       "(adj.) 感激的"
+      ],
+      [
+       "start out",
+       "開始"
+      ],
+      [
+       "no longer",
+       "不再"
+      ],
+      [
+       "on the contrary",
+       "相反地"
+      ],
+      [
+       "tear at one’s heart",
+       "使某人傷心欲絕"
+      ],
+      [
+       "pay off",
+       "得到回報"
+      ]
+     ]
     }
-  ]
+   ]
+  },
+  {
+   "name": "B2 第二冊",
+   "lessons": [
+    {
+     "name": "L1 The Heart of a Champion",
+     "pairs": [
+      [
+       "champion",
+       "(n. [C]) 冠軍"
+      ],
+      [
+       "dedication",
+       "(n. [U]) 奉獻；投入"
+      ],
+      [
+       "dedicate",
+       "(vt.) 把……奉獻於；將……投入於"
+      ],
+      [
+       "medal",
+       "(n. [C]) 獎牌"
+      ],
+      [
+       "injury",
+       "(n. [C, U]) 受傷"
+      ],
+      [
+       "injure",
+       "(vt.) 使……受傷"
+      ],
+      [
+       "success",
+       "(n. [U]) 成功；(n. [C]) 成功的人、事物"
+      ],
+      [
+       "succeed",
+       "(vi.) 成功辦到"
+      ],
+      [
+       "successful",
+       "(adj.) 成功的"
+      ],
+      [
+       "pain",
+       "(n. [C, U]) 疼痛"
+      ],
+      [
+       "painfully",
+       "(adv.) 痛苦地"
+      ],
+      [
+       "painful",
+       "(adj.) 疼痛的；令人痛苦的"
+      ],
+      [
+       "immediately",
+       "(adv.) 立即；馬上"
+      ],
+      [
+       "immediate",
+       "(adj.) 立即的"
+      ],
+      [
+       "collapse",
+       "(vi.) 倒下；倒塌；(n. [U]) 倒塌"
+      ],
+      [
+       "medical",
+       "(adj.) 醫療的"
+      ],
+      [
+       "staff",
+       "(n. [U, C]) 全體員工"
+      ],
+      [
+       "courage",
+       "(n. [U]) 勇氣"
+      ],
+      [
+       "strength",
+       "(n. [U]) 意志力；體力；力量"
+      ],
+      [
+       "strengthen",
+       "(vt.) 強化"
+      ],
+      [
+       "support",
+       "(n. [U]) 支持；(vt.) 支持；支撐"
+      ],
+      [
+       "struggle",
+       "(vi.) 艱難地前進；奮力；爭取；(n. [C]) 奮鬥；努力"
+      ],
+      [
+       "pride",
+       "(n. [U]) 驕傲；得意"
+      ],
+      [
+       "proud",
+       "(adj.) 驕傲的；得意的"
+      ],
+      [
+       "emotional",
+       "(adj.) 情緒激動的；(adj. only before noun) 情緒的；情感的"
+      ],
+      [
+       "emotion",
+       "(n. [C, U]) 情緒；情感"
+      ],
+      [
+       "admiration",
+       "(n. [U]) 欽佩"
+      ],
+      [
+       "admire",
+       "(vt.) 欽佩"
+      ],
+      [
+       "respect",
+       "(n.[U]) 尊敬；尊重；(vt.) 尊敬；尊重"
+      ],
+      [
+       "have one’s heart set on",
+       "一心一意想要做某事"
+      ],
+      [
+       "speed (...) up",
+       "加速"
+      ],
+      [
+       "rise to one’s feet",
+       "（重新）站起來"
+      ],
+      [
+       "carry...through",
+       "幫助……渡過難關"
+      ]
+     ]
+    },
+    {
+     "name": "L2 My Mouth's in Airplane Mode!",
+     "pairs": [
+      [
+       "warn",
+       "(vt.) 警告；提醒"
+      ],
+      [
+       "warning",
+       "(n. [C]) 警告"
+      ],
+      [
+       "announcement",
+       "(n. [C]) 公告；廣播通知"
+      ],
+      [
+       "announce",
+       "(vt.) 宣布"
+      ],
+      [
+       "research",
+       "(n. [U]) 研究；(vt.) 研究"
+      ],
+      [
+       "flavor",
+       "(n. [U, C]) 味道"
+      ],
+      [
+       "flavoring",
+       "(n. [U, C]) 調味料"
+      ],
+      [
+       "pressure",
+       "(n. [U]) （液體、氣體等）壓力；心理壓力"
+      ],
+      [
+       "normally",
+       "(adv.) 通常"
+      ],
+      [
+       "normal",
+       "(adj.) 正常的"
+      ],
+      [
+       "distinguish",
+       "(vi. vt.) 分辨"
+      ],
+      [
+       "accurately",
+       "(adv.) 精確地；準確地"
+      ],
+      [
+       "accurate",
+       "(adj.) 精確的；準確的"
+      ],
+      [
+       "function",
+       "(vi.) 運作；起作用；(n. [C]) 功能"
+      ],
+      [
+       "blame",
+       "(vt.) 歸咎於；責怪"
+      ],
+      [
+       "affect",
+       "(vt.) 影響"
+      ],
+      [
+       "passenger",
+       "(n. [C]) 乘客"
+      ],
+      [
+       "distract",
+       "(vt.) 使分心；使轉移注意力"
+      ],
+      [
+       "distraction",
+       "(n. [C]) 使人分心的事物"
+      ],
+      [
+       "indicate",
+       "(vt.) 指出"
+      ],
+      [
+       "indication",
+       "(n. [C, U]) 跡象"
+      ],
+      [
+       "conditions",
+       "(n. pl.) 情況；環境"
+      ],
+      [
+       "condition",
+       "(n. [U]) 狀況"
+      ],
+      [
+       "solution",
+       "(n. [C]) 解決方法"
+      ],
+      [
+       "solve",
+       "(vt.) 解決"
+      ],
+      [
+       "ingredient",
+       "(n. [C]) （食物的）材料；成分"
+      ],
+      [
+       "recipe",
+       "(n. [C]) 食譜"
+      ],
+      [
+       "comparison",
+       "(n. [U, C]) 比較"
+      ],
+      [
+       "compare",
+       "(vt.) 比較"
+      ],
+      [
+       "remain",
+       "(vi.) 保持"
+      ],
+      [
+       "provide",
+       "(vt.) 提供"
+      ],
+      [
+       "pleasant",
+       "(adj.) 令人愉快的"
+      ],
+      [
+       "be used to",
+       "習慣"
+      ],
+      [
+       "needless to say",
+       "不用說"
+      ],
+      [
+       "believe it or not",
+       "信不信由你"
+      ],
+      [
+       "come up with",
+       "想出"
+      ],
+      [
+       "in comparison with",
+       "和……相較之下"
+      ],
+      [
+       "regardless of",
+       "不管"
+      ]
+     ]
+    },
+    {
+     "name": "L3 The Birthmark",
+     "pairs": [
+      [
+       "grace",
+       "(n. [U]) 優美；優雅"
+      ],
+      [
+       "graceful",
+       "(adj.) 優美的；優雅的"
+      ],
+      [
+       "desperately",
+       "(adv.) 拚命地"
+      ],
+      [
+       "desperate",
+       "(adj.) 非常需要的；渴望的"
+      ],
+      [
+       "reluctantly",
+       "(adv.) 勉強地；不情願地"
+      ],
+      [
+       "reluctant",
+       "(adj.) 勉強的；不情願的"
+      ],
+      [
+       "describe",
+       "(vt.) 描述"
+      ],
+      [
+       "description",
+       "(n. [C, U]) 描述"
+      ],
+      [
+       "shiver",
+       "(vi.) 顫抖"
+      ],
+      [
+       "faint",
+       "(vi.) 昏厥；暈倒"
+      ],
+      [
+       "scientific",
+       "(adj.) 科學的"
+      ],
+      [
+       "frustration",
+       "(n. [U]) 懊惱；沮喪；(n. usually pl.) 令人沮喪的事物"
+      ],
+      [
+       "frustrate",
+       "(vt.) 使懊惱；使沮喪"
+      ],
+      [
+       "stubborn",
+       "(adj.) 頑固的；倔強的"
+      ],
+      [
+       "rage",
+       "(n. [C, U]) 暴怒；狂怒"
+      ],
+      [
+       "concentration",
+       "(n. [U]) 專注"
+      ],
+      [
+       "concentrate",
+       "(vi. vt.) 專注；集中（注意力）"
+      ],
+      [
+       "explain",
+       "(vt. vi.) 解釋"
+      ],
+      [
+       "explanation",
+       "(n. [C, U]) 解釋"
+      ],
+      [
+       "sincerity",
+       "(n. [U]) 真誠"
+      ],
+      [
+       "sincere",
+       "(adj.) 真誠的；坦率的"
+      ],
+      [
+       "confess",
+       "(vt. vi.) 坦白；認罪"
+      ],
+      [
+       "confession",
+       "(n. [C]) 坦白；承認"
+      ],
+      [
+       "restore",
+       "(vt.) 使恢復；使復原"
+      ],
+      [
+       "fade",
+       "(vi.) 逐漸消失"
+      ],
+      [
+       "hardly",
+       "(adv.) 幾乎不"
+      ],
+      [
+       "trace",
+       "(n. [C, U]) 痕跡"
+      ],
+      [
+       "depart",
+       "(vt.) 去世；(vi.) 離開；出發"
+      ],
+      [
+       "departure",
+       "(n. [C]) 離開"
+      ],
+      [
+       "regret",
+       "(n. [U, C]) 懊悔；遺憾；(vt.) 懊悔；遺憾"
+      ],
+      [
+       "put aside",
+       "擱置"
+      ],
+      [
+       "from then on",
+       "從那時起"
+      ],
+      [
+       "all the more",
+       "更加；格外"
+      ],
+      [
+       "fly into a rage",
+       "勃然大怒"
+      ],
+      [
+       "for one thing",
+       "首先；一方面"
+      ],
+      [
+       "be/become filled with",
+       "充滿"
+      ],
+      [
+       "slip away",
+       "消逝；死去"
+      ]
+     ]
+    },
+    {
+     "name": "R1 How Do You Take Your Tea, High or Low?",
+     "pairs": [
+      [
+       "disagree",
+       "(vi.) 不同意"
+      ],
+      [
+       "delightful",
+       "(adj.) 令人愉快的"
+      ],
+      [
+       "typically",
+       "(adv.) 一般而言"
+      ],
+      [
+       "affair",
+       "(n. [C]) 活動"
+      ],
+      [
+       "spread",
+       "(vi.) 傳播"
+      ],
+      [
+       "host",
+       "(n. [C]) 主人"
+      ],
+      [
+       "engagement",
+       "(n. [C]) 約會"
+      ],
+      [
+       "quality",
+       "(n. [U]) 品質"
+      ],
+      [
+       "exquisite",
+       "(adj.) 精緻的"
+      ],
+      [
+       "luxurious",
+       "(adj.) 奢華的"
+      ],
+      [
+       "characteristic",
+       "(adj.) 獨特的"
+      ],
+      [
+       "agriculture",
+       "(n. [U]) 農業"
+      ],
+      [
+       "starving",
+       "(adj.) 非常飢餓的"
+      ],
+      [
+       "energy",
+       "(n. [U]) 能量"
+      ],
+      [
+       "fundamental",
+       "(adj.) 重要的；基礎的"
+      ],
+      [
+       "restricted",
+       "(adj.) 受限的"
+      ],
+      [
+       "hear of",
+       "聽說過"
+      ],
+      [
+       "make it to",
+       "成功（做到或抵達……）"
+      ],
+      [
+       "ask for",
+       "要求；請求"
+      ],
+      [
+       "invite someone over",
+       "邀請某人到家裡"
+      ],
+      [
+       "refer to",
+       "稱呼"
+      ],
+      [
+       "as…as possible",
+       "儘可能"
+      ]
+     ]
+    },
+    {
+     "name": "L4 Malala: Stronger Than Violence",
+     "pairs": [
+      [
+       "female",
+       "(adj.) 女性的；(n. [C]) 女性"
+      ],
+      [
+       "region",
+       "(n.[C]) 地區"
+      ],
+      [
+       "regional",
+       "(adj.) 地區的"
+      ],
+      [
+       "forbid",
+       "(vt.) 禁止"
+      ],
+      [
+       "continue",
+       "(vt.) 繼續"
+      ],
+      [
+       "continuous",
+       "(adj.) 持續不斷的"
+      ],
+      [
+       "education",
+       "(n. [U]) 教育"
+      ],
+      [
+       "educational",
+       "(adj.) 教育的"
+      ],
+      [
+       "educate",
+       "(vt.) 教育"
+      ],
+      [
+       "principal",
+       "(n. [C]) 校長；(adj. only before noun) 主要的"
+      ],
+      [
+       "equal",
+       "(adj.) 相等的；同樣的；(vt.) 等於"
+      ],
+      [
+       "equality",
+       "(n. [U]) 平等"
+      ],
+      [
+       "control",
+       "(vt.) 控制；(n. [U]) 控制"
+      ],
+      [
+       "annoy",
+       "(vt.) 惱怒；使人生氣"
+      ],
+      [
+       "threaten",
+       "(vt.) 威脅；恐嚇"
+      ],
+      [
+       "threat",
+       "(n. [C]) 威脅；恐嚇"
+      ],
+      [
+       "surgery",
+       "(n. [U]) 外科手術"
+      ],
+      [
+       "recover",
+       "(vi.) 康復"
+      ],
+      [
+       "recovery",
+       "(n. [C]) 恢復；復甦"
+      ],
+      [
+       "sign",
+       "(vt.) 簽名；簽署"
+      ],
+      [
+       "persuade",
+       "(vt.) 說服；勸說"
+      ],
+      [
+       "persuasion",
+       "(n. [U]) 說服；勸說"
+      ],
+      [
+       "persuasive",
+       "(adj.) 有說服力的"
+      ],
+      [
+       "adopt",
+       "(vt.) 採納；採用；收養；領養"
+      ],
+      [
+       "policy",
+       "(n. [C]) 政策"
+      ],
+      [
+       "ensure",
+       "(vt.) 保證；確保"
+      ],
+      [
+       "establish",
+       "(vt.) 建立；創設"
+      ],
+      [
+       "establishment",
+       "(n. [U]) 建立；創設"
+      ],
+      [
+       "honor",
+       "(n. [C]) 榮譽；獎項；(n. sing.) 榮幸；(vt.) 向……致敬；表揚"
+      ],
+      [
+       "honorable",
+       "(adj.) 值得敬佩的"
+      ],
+      [
+       "weapon",
+       "(n. [C]) 手段；武器"
+      ],
+      [
+       "take notice (of...)",
+       "注意；在意"
+      ],
+      [
+       "blow up",
+       "炸毀"
+      ],
+      [
+       "take away",
+       "拿走"
+      ],
+      [
+       "speak out",
+       "發聲；公開發表意見"
+      ],
+      [
+       "call for",
+       "呼籲"
+      ]
+     ]
+    },
+    {
+     "name": "L5 Walt Disney's Inspirational Message: Dare to Dream",
+     "pairs": [
+      [
+       "dare",
+       "(vi.) 敢"
+      ],
+      [
+       "entertain",
+       "(vt.) 娛樂"
+      ],
+      [
+       "entertainment",
+       "(n. [U]) 娛樂"
+      ],
+      [
+       "imaginative",
+       "(adj.) 有想像力的"
+      ],
+      [
+       "imagine",
+       "(vt.) 想像"
+      ],
+      [
+       "imagination",
+       "(n. [C, U]) 想像力；想像"
+      ],
+      [
+       "imaginary",
+       "(adj.) 想像的"
+      ],
+      [
+       "consistently",
+       "(adv.) 持續地"
+      ],
+      [
+       "consistent",
+       "(adj.) （態度、行為、品質等）始終如一的；持續的"
+      ],
+      [
+       "convey",
+       "(vt.) 傳達"
+      ],
+      [
+       "parade",
+       "(n. [C]) 遊行"
+      ],
+      [
+       "request",
+       "(n.[C]) 要求；(vt.) 要求"
+      ],
+      [
+       "extreme",
+       "(adj.) 極端的"
+      ],
+      [
+       "achieve",
+       "(vt.) 達成"
+      ],
+      [
+       "achievement",
+       "(n. [C, U]) 成就"
+      ],
+      [
+       "passion",
+       "(n. [C, U]) 熱愛；熱情"
+      ],
+      [
+       "passionate",
+       "(adj.) 熱情的"
+      ],
+      [
+       "hardship",
+       "(n.[C,U]) 艱難"
+      ],
+      [
+       "poverty",
+       "(n. [U]) 貧窮"
+      ],
+      [
+       "rescue",
+       "(vt.) 解救；(n. [U]) 救援"
+      ],
+      [
+       "career",
+       "(n.[C]) 事業"
+      ],
+      [
+       "weave",
+       "(vt. vi.) 編織"
+      ],
+      [
+       "deliver",
+       "(vt.) 傳達；表達；遞送"
+      ],
+      [
+       "delivery",
+       "(n. [U, C]) 遞送"
+      ],
+      [
+       "disadvantage",
+       "(n. [C]) 劣勢；不利條件"
+      ],
+      [
+       "overcome",
+       "(vt.) 克服"
+      ],
+      [
+       "attitude",
+       "(n. [C]) 態度"
+      ],
+      [
+       "challenge",
+       "(n. [C]) 挑戰；(vt.) 質疑"
+      ],
+      [
+       "obstacle",
+       "(n. [C]) 障礙"
+      ],
+      [
+       "fulfill",
+       "(vt.) 實現"
+      ],
+      [
+       "in addition to",
+       "除……之外"
+      ],
+      [
+       "for instance",
+       "例如"
+      ],
+      [
+       "ever since",
+       "從那時起"
+      ],
+      [
+       "in other words",
+       "換句話說"
+      ],
+      [
+       "meet with",
+       "遭遇到"
+      ],
+      [
+       "spring into action",
+       "立即行動"
+      ]
+     ]
+    },
+    {
+     "name": "L6 No Wonder He's Special",
+     "pairs": [
+      [
+       "awful",
+       "(adj.) 糟糕的"
+      ],
+      [
+       "stare",
+       "(n. [C]) 盯著看；(vi.) 盯著看"
+      ],
+      [
+       "whisper",
+       "(n. [C]) 耳語；(vt. vi.) 小聲說話"
+      ],
+      [
+       "rude",
+       "(adj.) 無禮的"
+      ],
+      [
+       "tease",
+       "(vt.) 嘲弄；取笑"
+      ],
+      [
+       "purposely",
+       "(adv.) 故意地；蓄意地"
+      ],
+      [
+       "purpose",
+       "(n. [C]) 目的"
+      ],
+      [
+       "scary",
+       "(adj.) 可怕的"
+      ],
+      [
+       "scare",
+       "(vt.) 使人害怕"
+      ],
+      [
+       "overhear",
+       "(vt.) 無意中聽到"
+      ],
+      [
+       "incident",
+       "(n. [C]) 事件"
+      ],
+      [
+       "cruel",
+       "(adj.) 殘忍的"
+      ],
+      [
+       "cruelty",
+       "(n. [U]) 殘忍"
+      ],
+      [
+       "pretend",
+       "(vt. vi.) 假裝"
+      ],
+      [
+       "genuinely",
+       "(adv.) 真誠地；真正地"
+      ],
+      [
+       "genuine",
+       "(adj.) 真正的"
+      ],
+      [
+       "apologize",
+       "(vi.) 道歉"
+      ],
+      [
+       "apology",
+       "(n. [C, U]) 道歉"
+      ],
+      [
+       "gradually",
+       "(adv.) 逐漸地"
+      ],
+      [
+       "gradual",
+       "(adj.) 逐漸的"
+      ],
+      [
+       "approach",
+       "(vi. vt.) 接近；(n. sing.) 接近"
+      ],
+      [
+       "absolutely",
+       "(adv.) 非常地；完全地"
+      ],
+      [
+       "absolute",
+       "(adj.) 明確的；無疑的"
+      ],
+      [
+       "defend",
+       "(vt.) 保護；防禦"
+      ],
+      [
+       "defense",
+       "(n. [U]) 防禦；辯護"
+      ],
+      [
+       "bully",
+       "(n. [C]) 霸凌者；(vt.) 霸凌"
+      ],
+      [
+       "ceremony",
+       "(n. [C]) 典禮"
+      ],
+      [
+       "fit in",
+       "融入（環境、團體等）"
+      ],
+      [
+       "around the corner",
+       "即將到來"
+      ],
+      [
+       "sick to one’s stomach",
+       "非常難過"
+      ],
+      [
+       "make peace",
+       "和好"
+      ],
+      [
+       "make fun of",
+       "嘲笑；揶揄"
+      ],
+      [
+       "at least",
+       "至少"
+      ],
+      [
+       "apart from",
+       "除了……之外"
+      ]
+     ]
+    },
+    {
+     "name": "R2 Note How to Really Learn",
+     "pairs": [
+      [
+       "gain",
+       "(vt.) 獲得"
+      ],
+      [
+       "system",
+       "(n. [C]) 方法；制度"
+      ],
+      [
+       "technique",
+       "(n. [C]) 技術"
+      ],
+      [
+       "propose",
+       "(vt.) 提議"
+      ],
+      [
+       "professor",
+       "(n. [C]) 教授"
+      ],
+      [
+       "require",
+       "(vt.) 需要"
+      ],
+      [
+       "summary",
+       "(n. [C]) 摘要"
+      ],
+      [
+       "column",
+       "(n. [C]) （頁面上的）欄"
+      ],
+      [
+       "information",
+       "(n. [U]) 資訊"
+      ],
+      [
+       "abbreviation",
+       "(n. [C]) 縮寫"
+      ],
+      [
+       "blank",
+       "(adj.) 空白的"
+      ],
+      [
+       "reserve",
+       "(vt.) 保留"
+      ],
+      [
+       "recite",
+       "(vt.) 背誦"
+      ],
+      [
+       "guide",
+       "(n. [C]) 指引的事物"
+      ],
+      [
+       "involve",
+       "(vt.) 包含"
+      ],
+      [
+       "review",
+       "(vt.) 複習"
+      ],
+      [
+       "frequent",
+       "(adj.) 頻繁的"
+      ],
+      [
+       "process",
+       "(vt.) 處理（資訊、資料等）"
+      ],
+      [
+       "break…up",
+       "分開……"
+      ],
+      [
+       "fill in",
+       "填寫"
+      ],
+      [
+       "on a/an…basis",
+       "每……（日、週、年等）"
+      ],
+      [
+       "make use of",
+       "利用"
+      ]
+     ]
+    },
+    {
+     "name": "L7 TED Talks: Spreading Ideas for a Better World",
+     "pairs": [
+      [
+       "seek",
+       "(vt.) 尋求；尋找"
+      ],
+      [
+       "audience",
+       "(n. [C]) 觀眾；聽眾"
+      ],
+      [
+       "series",
+       "(n. [C]) 系列"
+      ],
+      [
+       "technology",
+       "(n. [U, C]) 科技"
+      ],
+      [
+       "technological",
+       "(adj.) 科技的"
+      ],
+      [
+       "worth",
+       "(adj.) 值得……的；價值……的；(n. [U]) 價值；意義"
+      ],
+      [
+       "worthy",
+       "(adj.) 值得……的"
+      ],
+      [
+       "foundation",
+       "(n. [C]) 基金會；基礎"
+      ],
+      [
+       "found",
+       "(vt.) 創立；建設"
+      ],
+      [
+       "conference",
+       "(n. [C]) 會議；研討會"
+      ],
+      [
+       "increasingly",
+       "(adv.) 愈來愈……"
+      ],
+      [
+       "increase",
+       "(vt. vi.) 增加；(n. [C, U]) 增加"
+      ],
+      [
+       "organizer",
+       "(n. [C]) 組織者；籌辦者"
+      ],
+      [
+       "organize",
+       "(vt.) 組織；籌辦"
+      ],
+      [
+       "organization",
+       "(n. [C]) 組織；機構"
+      ],
+      [
+       "broad",
+       "(adj.) 廣泛的；寬闊的"
+      ],
+      [
+       "broaden",
+       "(vt.) 拓展"
+      ],
+      [
+       "range",
+       "(n. [C]) 種類；系列；範圍；(vi.) 範圍包括……"
+      ],
+      [
+       "field",
+       "(n. [C]) 領域"
+      ],
+      [
+       "philosophy",
+       "(n. [U]) 哲學"
+      ],
+      [
+       "launch",
+       "(vt.) 發行；發起；開始從事"
+      ],
+      [
+       "collection",
+       "(n. [C]) 一堆、群、批……等；收"
+      ],
+      [
+       "collect",
+       "(vt.) 收集；收取"
+      ],
+      [
+       "numerous",
+       "(adj.) 許多的"
+      ],
+      [
+       "celebrity",
+       "(n. [C]) 名人"
+      ],
+      [
+       "fascination",
+       "(n. [U]) 著迷；(n. usually sing.) 吸引力"
+      ],
+      [
+       "fascinate",
+       "(vt.) 使人著迷；吸引"
+      ],
+      [
+       "fiction",
+       "(n. [U]) 小說"
+      ],
+      [
+       "discuss",
+       "(vt.) 探討；闡述；討論"
+      ],
+      [
+       "discussion",
+       "(n. [C, U]) 討論"
+      ],
+      [
+       "method",
+       "(n. [C]) 方式"
+      ],
+      [
+       "as well as",
+       "和；除了……以外"
+      ],
+      [
+       "for free",
+       "免費"
+      ],
+      [
+       "at present",
+       "目前；現在"
+      ],
+      [
+       "give...a try",
+       "嘗試……"
+      ],
+      [
+       "broaden one’s horizons",
+       "拓展（某人的）視野"
+      ]
+     ]
+    },
+    {
+     "name": "L8 Ban-Doh: The Most Authentic Taiwanese Eating Experience",
+     "pairs": [
+      [
+       "exchange",
+       "(n. [C]) （不同國家人民的）交流，交換（計畫）；(n. [C, U]) 交換；(vt.) 交換"
+      ],
+      [
+       "expect",
+       "(vt.) 預期"
+      ],
+      [
+       "expectation",
+       "(n. [C, U]) 期望；預期"
+      ],
+      [
+       "shelter",
+       "(vt.) 遮蔽；(n. [C]) 庇護處；(n. [U]) 遮蔽"
+      ],
+      [
+       "fierce",
+       "(adj.) （天氣狀況）強烈的；（動作或情感）激烈的"
+      ],
+      [
+       "occupy",
+       "(vt.) 占據（時間或空間）；占領"
+      ],
+      [
+       "occupation",
+       "(n. [C]) 職業"
+      ],
+      [
+       "vehicle",
+       "(n. [C]) 車輛；交通工具"
+      ],
+      [
+       "temporary",
+       "(adj.) 臨時的；暫時的"
+      ],
+      [
+       "assistant",
+       "(n. [C]) 助手；助理"
+      ],
+      [
+       "assist",
+       "(vt. vi.) 幫助"
+      ],
+      [
+       "assistance",
+       "(n. [U]) 幫助"
+      ],
+      [
+       "curious",
+       "(adj.) 好奇的"
+      ],
+      [
+       "curiosity",
+       "(n. [U]) 好奇心"
+      ],
+      [
+       "originate",
+       "(vi.) 起源"
+      ],
+      [
+       "origin",
+       "(n. [C, U]) 起源"
+      ],
+      [
+       "original",
+       "(adj.) 原本的"
+      ],
+      [
+       "event",
+       "(n. [C]) 事件"
+      ],
+      [
+       "elder",
+       "(n. [C]) 長輩；(adj.) （家庭成員）較為年長的"
+      ],
+      [
+       "elderly",
+       "(adj.) 年紀大的"
+      ],
+      [
+       "neighborhood",
+       "(n. [C]) 鄰近地區"
+      ],
+      [
+       "cooperate",
+       "(vi.) 合作"
+      ],
+      [
+       "cooperation",
+       "(n. [U]) 合作"
+      ],
+      [
+       "arrange",
+       "(vt. vi.) 安排"
+      ],
+      [
+       "arrangement",
+       "(n. [C]) 安排"
+      ],
+      [
+       "relax",
+       "(vi.) 放鬆"
+      ],
+      [
+       "container",
+       "(n. [C]) 容器"
+      ],
+      [
+       "contain",
+       "(vt.) 包含"
+      ],
+      [
+       "stroll",
+       "(vi.) 散步；(n. [C]) 散步"
+      ],
+      [
+       "aspect",
+       "(n. [C]) 方面"
+      ],
+      [
+       "spirit",
+       "(n. sing.) 基本精神；本質；(n. [U]) 精神；心靈"
+      ],
+      [
+       "spiritual",
+       "(adj.) 精神上的"
+      ],
+      [
+       "take part in",
+       "參加"
+      ],
+      [
+       "take place",
+       "舉行；發生"
+      ],
+      [
+       "come about",
+       "發生"
+      ],
+      [
+       "help (...) out",
+       "幫忙"
+      ],
+      [
+       "hand out",
+       "發放"
+      ]
+     ]
+    },
+    {
+     "name": "L9 The Story behind Eponyms",
+     "pairs": [
+      [
+       "general",
+       "(adj.) 一般的；非專門的；普遍的；一般的"
+      ],
+      [
+       "derive",
+       "(vt.) 起源於；得到；獲得"
+      ],
+      [
+       "feature",
+       "(vt.) 以……為特色；(n. [C]) 特色；特點"
+      ],
+      [
+       "gossip",
+       "(n. [U]) 流言；八卦；(vi.) 散播流言；說八卦"
+      ],
+      [
+       "reveal",
+       "(vt.) 洩漏；透露"
+      ],
+      [
+       "release",
+       "(vt.) 公開發行；釋放；(n. [U]) 公開發行；釋放；排放"
+      ],
+      [
+       "chase",
+       "(vt. vi.) 追逐；(n. [C]) 追逐"
+      ],
+      [
+       "brand",
+       "(n. [C]) 品牌"
+      ],
+      [
+       "image",
+       "(n. [C]) 影像；形象"
+      ],
+      [
+       "edit",
+       "(vt.) 編輯"
+      ],
+      [
+       "edition",
+       "(n. [C]) 版本"
+      ],
+      [
+       "modify",
+       "(vt.) 修改"
+      ],
+      [
+       "modification",
+       "(n. [C, U]) 修改"
+      ],
+      [
+       "digitally",
+       "(adv.) 數位地"
+      ],
+      [
+       "digital",
+       "(adj.) 數位的"
+      ],
+      [
+       "combine",
+       "(vt. vi.) 結合"
+      ],
+      [
+       "combination",
+       "(n. [C, U]) 結合"
+      ],
+      [
+       "standard",
+       "(adj.) 標準的；(n. [C, U]) 標準"
+      ],
+      [
+       "widespread",
+       "(adj.) 廣泛的"
+      ],
+      [
+       "usage",
+       "(n. [U]) （語彙的）用法"
+      ],
+      [
+       "constantly",
+       "(adv.) 持續地"
+      ],
+      [
+       "constant",
+       "(adj.) 持續的；不斷的"
+      ],
+      [
+       "alternative",
+       "(adj.) 另類的；非傳統的；替代的；(n. [C]) 選擇；替代方案"
+      ],
+      [
+       "existing",
+       "(adj.) 現有的；現存的"
+      ],
+      [
+       "exist",
+       "(vi.) 存在"
+      ],
+      [
+       "existence",
+       "(n. [U]) 存在"
+      ],
+      [
+       "take on",
+       "開始具有"
+      ],
+      [
+       "later on",
+       "之後"
+      ],
+      [
+       "in the beginning",
+       "起初"
+      ],
+      [
+       "too...to...",
+       "太……而無法……"
+      ],
+      [
+       "play a/an...role (in)",
+       "扮演……的角色"
+      ],
+      [
+       "think up",
+       "想出"
+      ]
+     ]
+    },
+    {
+     "name": "R3 Living above the Earth—and Beyond",
+     "pairs": [
+      [
+       "astronaut",
+       "(n. [C]) 太空人"
+      ],
+      [
+       "gravity",
+       "(n. [U]) 重力"
+      ],
+      [
+       "powdered",
+       "(adj.) 製成粉的；粉狀的"
+      ],
+      [
+       "liquid",
+       "(adj.) 液體的"
+      ],
+      [
+       "regularly",
+       "(adv.) 規律地"
+      ],
+      [
+       "tend",
+       "(vi.) 往往會"
+      ],
+      [
+       "gather",
+       "(vi.) 聚集"
+      ],
+      [
+       "vision",
+       "(n. [U]) 視力"
+      ],
+      [
+       "decrease",
+       "(vi.) 減少"
+      ],
+      [
+       "limit",
+       "(vt.) 限制"
+      ],
+      [
+       "physical",
+       "(adj.) 生理上的"
+      ],
+      [
+       "circulation",
+       "(n. [U]) 血液循環"
+      ],
+      [
+       "maintain",
+       "(vt.) 維持"
+      ],
+      [
+       "sweat",
+       "(n. [U]) 汗水"
+      ],
+      [
+       "otherwise",
+       "(adv.) 否則"
+      ],
+      [
+       "bump",
+       "(vi.) 碰撞"
+      ],
+      [
+       "furthermore",
+       "(adv.) 除此之外"
+      ],
+      [
+       "sacrifice",
+       "(n. [C]) 犧牲"
+      ],
+      [
+       "out of this world",
+       "極好的"
+      ],
+      [
+       "work out",
+       "體能訓練"
+      ],
+      [
+       "work up a sweat",
+       "流汗"
+      ],
+      [
+       "have a lie-down",
+       "躺下休息"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "B3 第三冊",
+   "lessons": [
+    {
+     "name": "L1 The Day I Broke the Rules",
+     "pairs": [
+      [
+       "employ",
+       "(vt.) 僱用"
+      ],
+      [
+       "employer",
+       "(n. [C]) 雇主"
+      ],
+      [
+       "employee",
+       "(n. [C]) 員工；受僱者"
+      ],
+      [
+       "employment",
+       "(n. [U]) 工作；受僱"
+      ],
+      [
+       "corporation",
+       "(n. [C]) （大）公司；集團公司"
+      ],
+      [
+       "corporate",
+       "(adj.) （大）公司的"
+      ],
+      [
+       "suffer",
+       "(vi.) 受苦"
+      ],
+      [
+       "terminal",
+       "(adj.) 末期的；(n. [C]) 航廈；總站；起訖站"
+      ],
+      [
+       "illness",
+       "(n. [C, U]) 疾病；生病"
+      ],
+      [
+       "ill",
+       "(adj.) 生病的"
+      ],
+      [
+       "tremendously",
+       "(adv.) 相當大地"
+      ],
+      [
+       "tremendous",
+       "(adj.) 相當大的"
+      ],
+      [
+       "laughter",
+       "(n. [U]) 笑；笑聲"
+      ],
+      [
+       "frighten",
+       "(vt.) 使驚嚇"
+      ],
+      [
+       "fright",
+       "(n. [U]) 驚嚇"
+      ],
+      [
+       "contact",
+       "(n. [U]) 接觸；聯絡；(vt.) 聯絡"
+      ],
+      [
+       "germ",
+       "(n. [C] usu. pl.) 細菌"
+      ],
+      [
+       "warmth",
+       "(n. [U]) 熱情；溫暖"
+      ],
+      [
+       "frail",
+       "(adj.) 虛弱的"
+      ],
+      [
+       "prompt",
+       "(vt.) 促使；(adj.) 立即的"
+      ],
+      [
+       "confine",
+       "(vt.) 使離不開（床、輪椅等）；侷限；限定"
+      ],
+      [
+       "sparkle",
+       "(n. [C]) 神采；閃耀；(vi.) 閃耀"
+      ],
+      [
+       "hug",
+       "(n. [C]) 擁抱；(vt.) 擁抱"
+      ],
+      [
+       "drowsy",
+       "(adj.) 昏昏欲睡的"
+      ],
+      [
+       "stretch",
+       "(vt.) 伸出（手臂或腿）；伸長；拉長"
+      ],
+      [
+       "refuse",
+       "(vi. vt.) 拒絕"
+      ],
+      [
+       "refusal",
+       "(n. [U]) 拒絕"
+      ],
+      [
+       "hesitate",
+       "(vi.) 猶豫"
+      ],
+      [
+       "hesitation",
+       "(n. [U]) 猶豫"
+      ],
+      [
+       "pass on...to...",
+       "將……傳給、轉交給……"
+      ],
+      [
+       "cheer...up",
+       "使……振奮、高興"
+      ],
+      [
+       "turn...down",
+       "拒絕……"
+      ],
+      [
+       "be about to",
+       "即將；正要"
+      ],
+      [
+       "after all",
+       "畢竟"
+      ],
+      [
+       "pass away",
+       "過世"
+      ],
+      [
+       "make a difference",
+       "有所影響"
+      ]
+     ]
+    },
+    {
+     "name": "L2 The Marshmallow Challenge: A Lesson in Keeping It Simple",
+     "pairs": [
+      [
+       "innovative",
+       "(adj.) 創新的"
+      ],
+      [
+       "innovate",
+       "(vi.) 創新"
+      ],
+      [
+       "innovation",
+       "(n. [C]) 新方法"
+      ],
+      [
+       "promise",
+       "(vt.) 可望……；預示……；(vi. vt.) 承諾；保證；(n. [C]) 承諾"
+      ],
+      [
+       "material",
+       "(n.[C]) （活動所需的）材料"
+      ],
+      [
+       "mention",
+       "(vt.) 提到"
+      ],
+      [
+       "structure",
+       "(n. [C]) 結構體；建築物"
+      ],
+      [
+       "capable",
+       "(adj.) 有能力的；能夠……的"
+      ],
+      [
+       "capability",
+       "(n. [C]) 能力"
+      ],
+      [
+       "collaborate",
+       "(vi.) 合作"
+      ],
+      [
+       "collaboration",
+       "(n. [C, U]) 合作"
+      ],
+      [
+       "architect",
+       "(n. [C]) 建築師"
+      ],
+      [
+       "architecture",
+       "(n. [U]) 建築"
+      ],
+      [
+       "graduate",
+       "(n. [C]) （大學）畢業生；(vi.) 畢業"
+      ],
+      [
+       "graduation",
+       "(n. [U]) 畢業"
+      ],
+      [
+       "construct",
+       "(vt.) 建造"
+      ],
+      [
+       "construction",
+       "(n. [C]) 建築物；(n. [U]) 建造"
+      ],
+      [
+       "constructive",
+       "(adj.) 有建設性的"
+      ],
+      [
+       "slightly",
+       "(adv.) 稍微"
+      ],
+      [
+       "slight",
+       "(adj.) 細微的"
+      ],
+      [
+       "rank",
+       "(vi. vt.) 排序為……"
+      ],
+      [
+       "ranking",
+       "(n. [C]) 排名"
+      ],
+      [
+       "unique",
+       "(adj.) 獨特的"
+      ],
+      [
+       "adjust",
+       "(vt.) 調整"
+      ],
+      [
+       "adjustment",
+       "(n. [C]) 調整"
+      ],
+      [
+       "rely",
+       "(vi.) 依賴；信任"
+      ],
+      [
+       "reliable",
+       "(adj.) 可信賴的"
+      ],
+      [
+       "feedback",
+       "(n. [U]) 回饋意見"
+      ],
+      [
+       "element",
+       "(n. [C]) 要素"
+      ],
+      [
+       "elementary",
+       "(adj.) 初級的；基礎的"
+      ],
+      [
+       "stability",
+       "(n. [U]) 穩定"
+      ],
+      [
+       "stable",
+       "(adj.) 穩定的；穩固的"
+      ],
+      [
+       "route",
+       "(n. [C]) 途徑；路線"
+      ],
+      [
+       "explore",
+       "(vt.) 探索"
+      ],
+      [
+       "exploration",
+       "(n. [U]) 探索；探究"
+      ],
+      [
+       "trial and error",
+       "反覆試驗"
+      ],
+      [
+       "in charge",
+       "主控；負責"
+      ],
+      [
+       "figure out",
+       "想出"
+      ],
+      [
+       "roll up one’s sleeves",
+       "挽起袖子（表示開始行動）"
+      ],
+      [
+       "get down to...",
+       "開始做某事"
+      ]
+     ]
+    },
+    {
+     "name": "L3 Prometheus: The Champion of Humankind",
+     "pairs": [
+      [
+       "humankind",
+       "(n. [U]) 人類"
+      ],
+      [
+       "universe",
+       "(n. sing.) 宇宙"
+      ],
+      [
+       "universal",
+       "(adj.) 普遍的"
+      ],
+      [
+       "fur",
+       "(n. [U]) （動物的）毛；毛皮"
+      ],
+      [
+       "enable",
+       "(vt.) 使……能夠……"
+      ],
+      [
+       "upright",
+       "(adv.) 直立地；(adj.) 直立的"
+      ],
+      [
+       "generous",
+       "(adj.) 慷慨的"
+      ],
+      [
+       "generosity",
+       "(n. [U]) 慷慨"
+      ],
+      [
+       "conflict",
+       "(n. [U, C]) 衝突；(vi.) （兩種想法等）抵觸"
+      ],
+      [
+       "distribution",
+       "(n. [U]) 分配；分布"
+      ],
+      [
+       "distribute",
+       "(vt.) 分發；分配"
+      ],
+      [
+       "benefit",
+       "(n. [U, C]) 益處；(vt.) 對……有益；(vi.) 得益於……"
+      ],
+      [
+       "beneficial",
+       "(adj.) 有利的；有幫助的"
+      ],
+      [
+       "slaughter",
+       "(vt.) 宰殺；屠殺；(n. [U]) 屠殺"
+      ],
+      [
+       "underneath",
+       "(prep.) 在……下"
+      ],
+      [
+       "freeze",
+       "(vi.) 受凍；(vt. vi.) 冷凍；凍結"
+      ],
+      [
+       "victim",
+       "(n. [C]) 受害者；罹難者；罹病者"
+      ],
+      [
+       "miserable",
+       "(adj.) 悲慘的"
+      ],
+      [
+       "misery",
+       "(n. [U, C]) 慘況"
+      ],
+      [
+       "hollow",
+       "(adj.) 中空的"
+      ],
+      [
+       "furious",
+       "(adj.) 暴怒的"
+      ],
+      [
+       "fury",
+       "(n. [U]) 狂怒"
+      ],
+      [
+       "theft",
+       "(n.[C,U]) 偷竊；偷竊罪"
+      ],
+      [
+       "punish",
+       "(vt.) 懲罰"
+      ],
+      [
+       "punishment",
+       "(n. [U, C]) 懲罰"
+      ],
+      [
+       "banish",
+       "(vt.) 放逐"
+      ],
+      [
+       "banishment",
+       "(n. [U]) 放逐"
+      ],
+      [
+       "torture",
+       "(vt.) 折磨；(n. [U, C]) 折磨；折磨人的事物"
+      ],
+      [
+       "civilization",
+       "(n. [U, C]) 文明"
+      ],
+      [
+       "run out (of...)",
+       "用完"
+      ],
+      [
+       "make up for",
+       "彌補"
+      ],
+      [
+       "as a result",
+       "因此"
+      ],
+      [
+       "fall victim to",
+       "成為……的受害者；受……所害"
+      ],
+      [
+       "feed on",
+       "靠……為食"
+      ],
+      [
+       "set the stage for",
+       "為……作好準備"
+      ]
+     ]
+    },
+    {
+     "name": "R1 3D Printing: Imagination Is the Only Limit",
+     "pairs": [
+      [
+       "artificial",
+       "(adj.) 人造的"
+      ],
+      [
+       "coral reef",
+       "(n. [C]) 珊瑚礁"
+      ],
+      [
+       "ridiculous",
+       "(adj.) 荒唐的"
+      ],
+      [
+       "layer",
+       "(n. [C]) 層"
+      ],
+      [
+       "electronic",
+       "(adj.) （尤指設備）電子的"
+      ],
+      [
+       "equip",
+       "(vt.) 配備"
+      ],
+      [
+       "flex",
+       "(vt.) 活動（四肢或肌肉）"
+      ],
+      [
+       "relatively",
+       "(adv.) 相對地"
+      ],
+      [
+       "temperature",
+       "(n. [C]) 溫度"
+      ],
+      [
+       "precious",
+       "(adj.) 珍貴的"
+      ],
+      [
+       "balance",
+       "(n. [U]) 平衡"
+      ],
+      [
+       "protect",
+       "(vt.) 保護"
+      ],
+      [
+       "habitat",
+       "(n. [C]) 棲息地"
+      ],
+      [
+       "texture",
+       "(n. [U]) 質地"
+      ],
+      [
+       "erect",
+       "(vt.) 建造"
+      ],
+      [
+       "reduce",
+       "(vt.) 減少"
+      ],
+      [
+       "assemble",
+       "(vt.) 組裝"
+      ],
+      [
+       "individual",
+       "(adj.) 個別的"
+      ],
+      [
+       "cost an arm and a leg",
+       "非常昂貴"
+      ],
+      [
+       "give...a hand",
+       "幫助……"
+      ],
+      [
+       "build on",
+       "以……為基礎"
+      ],
+      [
+       "map out",
+       "詳細規劃"
+      ]
+     ]
+    },
+    {
+     "name": "L4 Day of the Dead: A Joyous Celebration of Death",
+     "pairs": [
+      [
+       "joyous",
+       "(adj.) 令人愉快的"
+      ],
+      [
+       "accompany",
+       "(vt.) 陪伴"
+      ],
+      [
+       "company",
+       "(n. [U]) 陪伴"
+      ],
+      [
+       "essential",
+       "(adj.) 本質的；基本的；必要的；極其重要的"
+      ],
+      [
+       "concept",
+       "(n. [C]) 概念"
+      ],
+      [
+       "mourn",
+       "(vt. vi.) 哀悼"
+      ],
+      [
+       "mournful",
+       "(adj.) 悲慟的"
+      ],
+      [
+       "sorrow",
+       "(n. [U]) 悲傷"
+      ],
+      [
+       "sorrowful",
+       "(adj.) 悲傷的"
+      ],
+      [
+       "occasion",
+       "(n. [C]) 場合"
+      ],
+      [
+       "occasional",
+       "(adj.) 偶爾的"
+      ],
+      [
+       "reunion",
+       "(n. [C]) 重逢；團聚"
+      ],
+      [
+       "reunite",
+       "(vt. usually passive) 重逢；重聚"
+      ],
+      [
+       "anticipate",
+       "(vt.) 期盼"
+      ],
+      [
+       "anticipation",
+       "(n. [U]) 預料"
+      ],
+      [
+       "arrival",
+       "(n. [U]) 到達；到來"
+      ],
+      [
+       "decorate",
+       "(vt.) 裝飾"
+      ],
+      [
+       "decoration",
+       "(n. [C]) 裝飾（品）"
+      ],
+      [
+       "preference",
+       "(n.sing.) 偏愛"
+      ],
+      [
+       "prefer",
+       "(vt.) 偏愛"
+      ],
+      [
+       "reception",
+       "(n. sing.) 歡迎；接待"
+      ],
+      [
+       "receptionist",
+       "(n. [C]) 接待員"
+      ],
+      [
+       "feast",
+       "(vi.) 盡情享用；(n. [C]) 宴會"
+      ],
+      [
+       "dawn",
+       "(n.[U]) 黎明；破曉"
+      ],
+      [
+       "transform",
+       "(vt.) 使改變形態"
+      ],
+      [
+       "transformation",
+       "(n. [C]) 轉變"
+      ],
+      [
+       "resemble",
+       "(vt.) 看起來像；像"
+      ],
+      [
+       "resemblance",
+       "(n. [C]) 相似；相像"
+      ],
+      [
+       "participate",
+       "(vi.) 參加"
+      ],
+      [
+       "participation",
+       "(n. [U]) 參加；參與"
+      ],
+      [
+       "mock",
+       "(vt.) 嘲弄；不尊重；(adj.) 虛假的；不誠實的"
+      ],
+      [
+       "recognize",
+       "(vt.) 承認；意識到；體認到；認出；辨識出"
+      ],
+      [
+       "recognition",
+       "(n. [U]) 承認"
+      ],
+      [
+       "inevitable",
+       "(adj.) 不可避免的"
+      ],
+      [
+       "cycle",
+       "(n. [C]) 循環"
+      ],
+      [
+       "annual",
+       "(adj.) 每年的"
+      ],
+      [
+       "await",
+       "(vt.) 等待"
+      ],
+      [
+       "escape",
+       "(vt.) 避免；(vi.) 逃跑；逃走；(n. [C]) 逃跑"
+      ],
+      [
+       "scare...to death",
+       "把……嚇得要命"
+      ],
+      [
+       "make one’s hair stand on end",
+       "使人毛骨悚然"
+      ],
+      [
+       "in honor of",
+       "紀念"
+      ],
+      [
+       "in advance (of...)",
+       "提前；事先；在……之前"
+      ],
+      [
+       "die out",
+       "逐漸消失"
+      ]
+     ]
+    },
+    {
+     "name": "L5 Kyoto: The Heart of Japan",
+     "pairs": [
+      [
+       "blossom",
+       "(n. [C, U]) 花朵；開花；(vi.) 開花"
+      ],
+      [
+       "rustle",
+       "(vi.) 沙沙作響"
+      ],
+      [
+       "landscape",
+       "(n. [C] usually sing.) 景色；風景"
+      ],
+      [
+       "splendor",
+       "(n. [U]) 壯麗；雄偉"
+      ],
+      [
+       "splendid",
+       "(adj.) 壯麗的；雄偉的；非常好的"
+      ],
+      [
+       "previously",
+       "(adv.) 先前地"
+      ],
+      [
+       "previous",
+       "(adj.) 先前的"
+      ],
+      [
+       "capital",
+       "(n. [C]) 首都；(n. [U]) 資本；資金"
+      ],
+      [
+       "boast",
+       "(vt.) 以……為傲；擁有"
+      ],
+      [
+       "historic",
+       "(adj.) 歷史悠久的；歷史上著名的"
+      ],
+      [
+       "historical",
+       "(adj.) 歷史的"
+      ],
+      [
+       "historian",
+       "(n. [C]) 歷史學家"
+      ],
+      [
+       "entrance",
+       "(n. [C]) 大門；入口"
+      ],
+      [
+       "magnificent",
+       "(adj.) 壯麗的；雄偉的"
+      ],
+      [
+       "breathtaking",
+       "(adj.) 驚人的；極為美麗的"
+      ],
+      [
+       "leisurely",
+       "(adj.) 悠閒的"
+      ],
+      [
+       "leisure",
+       "(n. [U]) 閒暇"
+      ],
+      [
+       "stunning",
+       "(adj.) 撼動人心的；令人驚訝的"
+      ],
+      [
+       "stun",
+       "(vt.) 使……驚訝；使……印象深刻"
+      ],
+      [
+       "delicate",
+       "(adj.) 精美的"
+      ],
+      [
+       "delicacy",
+       "(n. [U]) 纖細；精美；(n. [C]) 佳餚；美食"
+      ],
+      [
+       "distinctive",
+       "(adj.) 獨特的"
+      ],
+      [
+       "distinction",
+       "(n. [C]) 差別"
+      ],
+      [
+       "distinct",
+       "(adj.) 顯著的；明顯的"
+      ],
+      [
+       "elegant",
+       "(adj.) 雅致的；舉止優雅的"
+      ],
+      [
+       "elegance",
+       "(n. [U]) 優雅"
+      ],
+      [
+       "appearance",
+       "(n. [C]) 外表"
+      ],
+      [
+       "appear",
+       "(vi.) 出現"
+      ],
+      [
+       "literature",
+       "(n.[U]) 文學；文學作品"
+      ],
+      [
+       "literary",
+       "(adj.) 文學的；文藝的"
+      ],
+      [
+       "deliberate",
+       "(adj.) （動作等）小心翼翼的；有意的；故意的"
+      ],
+      [
+       "destination",
+       "(n. [C]) 目的地"
+      ],
+      [
+       "turn...into...",
+       "（把……）變為……"
+      ],
+      [
+       "feast one’s eyes on",
+       "使人目不暇給；盡情欣賞"
+      ],
+      [
+       "face to face",
+       "面對面"
+      ],
+      [
+       "stand out",
+       "顯眼"
+      ],
+      [
+       "fall in love with",
+       "愛上"
+      ]
+     ]
+    },
+    {
+     "name": "L6 The Country of the Blind",
+     "pairs": [
+      [
+       "slope",
+       "(n. [C]) 斜坡；坡地"
+      ],
+      [
+       "tumble",
+       "(vi.) 滾落"
+      ],
+      [
+       "bruised",
+       "(adj.) 瘀傷的；碰傷的"
+      ],
+      [
+       "bruise",
+       "(vt.) 使出現瘀傷；撞傷；(n. [C]) 瘀傷；碰傷"
+      ],
+      [
+       "superior",
+       "(adj.) 優於；更好的；(n. [C]) 上司；上級"
+      ],
+      [
+       "superiority",
+       "(n. [U]) 優越（性）；優勢"
+      ],
+      [
+       "intimately",
+       "(adv.) 了如指掌地；密切地"
+      ],
+      [
+       "intimate",
+       "(adj.) 密切的；親密的"
+      ],
+      [
+       "intimacy",
+       "(n. [U]) 密切；親密"
+      ],
+      [
+       "skillfully",
+       "(adv.) 熟練地"
+      ],
+      [
+       "skillful",
+       "(adj.) 熟練的"
+      ],
+      [
+       "crop",
+       "(n. [C]) 作物；莊稼"
+      ],
+      [
+       "path",
+       "(n. [C]) 小路；小徑；（達到某個結果的）途徑"
+      ],
+      [
+       "navigate",
+       "(vi.) （人）行走、確認方向；（船隻、車輛或飛機等）航行"
+      ],
+      [
+       "navigation",
+       "(n. [U]) 航行；導航"
+      ],
+      [
+       "outsider",
+       "(n. [C]) 外人；外來者"
+      ],
+      [
+       "adapt",
+       "(vi. vt.) （使）適應；（使）適合；(vt.) 改編；改寫"
+      ],
+      [
+       "adaptation",
+       "(n. [U]) 適應；(n. [C]) 改編"
+      ],
+      [
+       "cling",
+       "(vi.) 抓緊；緊握"
+      ],
+      [
+       "twinkle",
+       "(vi.) 閃耀；閃爍；(n. sing.) 閃耀；閃亮"
+      ],
+      [
+       "pity",
+       "(vt.) 憐憫；同情；(n. [U]) 憐憫；同情"
+      ],
+      [
+       "awe",
+       "(n. [U]) 敬畏"
+      ],
+      [
+       "smoothness",
+       "(n. [U]) 平滑；細緻"
+      ],
+      [
+       "smooth",
+       "(adj.) 平滑的；平整的"
+      ],
+      [
+       "opposition",
+       "(n. [U]) 反對；反抗"
+      ],
+      [
+       "oppose",
+       "(vt.) 反對；抵制"
+      ],
+      [
+       "peculiar",
+       "(adj.) 奇怪的；不尋常的"
+      ],
+      [
+       "confront",
+       "(vt.) 面臨；面對；克服；解決"
+      ],
+      [
+       "confrontation",
+       "(n. [U, C]) 衝突；對抗"
+      ],
+      [
+       "dilemma",
+       "(n. [C]) 進退兩難的困境"
+      ],
+      [
+       "nevertheless",
+       "(adv.) 儘管如此；然而"
+      ],
+      [
+       "gaze",
+       "(vi.) 凝視；注視；(n. sing.) 凝視；注視"
+      ],
+      [
+       "envision",
+       "(vt.) 想像；嚮往"
+      ],
+      [
+       "flee",
+       "(vt.) 逃離；逃跑"
+      ],
+      [
+       "set off",
+       "出發；啟程"
+      ],
+      [
+       "come upon",
+       "偶然遇到；偶然發現"
+      ],
+      [
+       "care for",
+       "照顧；照料"
+      ],
+      [
+       "cling to",
+       "堅持；堅信"
+      ],
+      [
+       "lay eyes on",
+       "看見；注意到"
+      ],
+      [
+       "worst of all",
+       "最糟的是"
+      ],
+      [
+       "in return (for)",
+       "作為（對……的）回報、交換"
+      ],
+      [
+       "for sb.’s sake/for the sake of sb.",
+       "為了某人；看在某人份上"
+      ]
+     ]
+    },
+    {
+     "name": "R2 The Mystery of the Disappearing Bees",
+     "pairs": [
+      [
+       "mystery",
+       "(n. [C]) 謎團"
+      ],
+      [
+       "evidence",
+       "(n. [U]) 證據"
+      ],
+      [
+       "harsh",
+       "(adj.) 殘酷的"
+      ],
+      [
+       "phenomenon",
+       "(n. [C]) 現象"
+      ],
+      [
+       "factor",
+       "(n. [C]) 因素"
+      ],
+      [
+       "shrink",
+       "(vi.) 縮減"
+      ],
+      [
+       "resource",
+       "(n. usually pl.) 資源"
+      ],
+      [
+       "contribute",
+       "(vi.) 促成"
+      ],
+      [
+       "pesticide",
+       "(n. [C]) 殺蟲劑"
+      ],
+      [
+       "supply",
+       "(n. [C]) 供應量"
+      ],
+      [
+       "reproduce",
+       "(vi.) 繁殖"
+      ],
+      [
+       "dairy",
+       "(n. [U]) 乳製品"
+      ],
+      [
+       "pollinate",
+       "(vt.) 授粉"
+      ],
+      [
+       "deserve",
+       "(vt.) 應得"
+      ],
+      [
+       "credit",
+       "(n. [U]) 讚揚"
+      ],
+      [
+       "thrive",
+       "(vi.) 蓬勃發展"
+      ],
+      [
+       "nowhere to be found",
+       "到處都找不到"
+      ],
+      [
+       "leave...behind",
+       "丟下……；拋下……"
+      ],
+      [
+       "result from",
+       "起因於"
+      ],
+      [
+       "in no time",
+       "很快；馬上"
+      ],
+      [
+       "on top of",
+       "除……之外"
+      ],
+      [
+       "in the long run",
+       "從長遠來看"
+      ]
+     ]
+    },
+    {
+     "name": "L7 Bodies Speak Louder Than Words",
+     "pairs": [
+      [
+       "theory",
+       "(n. [C, U]) 學說；理論"
+      ],
+      [
+       "theoretical",
+       "(adj.) 理論上的"
+      ],
+      [
+       "psychology",
+       "(n. [U]) 心理學"
+      ],
+      [
+       "psychological",
+       "(adj.) 心理上的"
+      ],
+      [
+       "demonstrate",
+       "(vt.) 表達；展示"
+      ],
+      [
+       "demonstration",
+       "(n. [C]) 表達；示範"
+      ],
+      [
+       "interpret",
+       "(vt.) 理解；詮釋"
+      ],
+      [
+       "interpretation",
+       "(n. [C, U]) 解釋；詮釋"
+      ],
+      [
+       "stiff",
+       "(adj.) 僵硬的"
+      ],
+      [
+       "scratch",
+       "(vt.) 搔抓；(n. [C]) 刮痕；抓傷"
+      ],
+      [
+       "exhibit",
+       "(vt.) 表現；表露；展覽"
+      ],
+      [
+       "exhibition",
+       "(n. sing.) 表現；表露；(n. [C, U]) 展覽"
+      ],
+      [
+       "gesture",
+       "(n. [C]) 手勢；姿勢；(vi.) 用動作示意"
+      ],
+      [
+       "moreover",
+       "(adv.) 此外"
+      ],
+      [
+       "conscious",
+       "(adj.) 意識到；注意到"
+      ],
+      [
+       "consciousness",
+       "(n. [U]) 意識"
+      ],
+      [
+       "observe",
+       "(vt.) 觀察"
+      ],
+      [
+       "observation",
+       "(n. [U, C]) 觀察"
+      ],
+      [
+       "reverse",
+       "(n. sing.) 相反的情況或事物；(vt.) 反轉；(adj.) 相反的"
+      ],
+      [
+       "significant",
+       "(adj.) 重要的；顯著的"
+      ],
+      [
+       "significance",
+       "(n. [U]) 重要性；意義"
+      ],
+      [
+       "circumstance",
+       "(n. [C]) 條件；狀況"
+      ],
+      [
+       "initially",
+       "(adv.) 起初"
+      ],
+      [
+       "initial",
+       "(adj.) 最初的"
+      ],
+      [
+       "glance",
+       "(vi.) 匆匆一瞥；(n. [C]) 匆匆一瞥"
+      ],
+      [
+       "automatically",
+       "(adv.) 無意識地；不假思索地"
+      ],
+      [
+       "automatic",
+       "(adj.) 自動的"
+      ],
+      [
+       "track",
+       "(vt.) 追蹤"
+      ],
+      [
+       "adore",
+       "(vt.) 愛慕；熱愛"
+      ],
+      [
+       "affection",
+       "(n. [U, sing.]) 喜愛"
+      ],
+      [
+       "interact",
+       "(vi.) 互動；交流"
+      ],
+      [
+       "interaction",
+       "(n. [U, C]) 互動"
+      ],
+      [
+       "meaningful",
+       "(adj.) 有意義的；重要的"
+      ],
+      [
+       "fellow",
+       "(adj.) 同伴的；同事的；(n. [C]) 同事；同輩"
+      ],
+      [
+       "account for",
+       "（數量上）佔……"
+      ],
+      [
+       "as well",
+       "此外；也"
+      ],
+      [
+       "in the case of...",
+       "關於；在……的情況下"
+      ],
+      [
+       "under the circumstances",
+       "在這種情況下"
+      ],
+      [
+       "follow suit",
+       "照著做"
+      ],
+      [
+       "aside from",
+       "除了……之外"
+      ],
+      [
+       "best of all",
+       "最棒地"
+      ]
+     ]
+    },
+    {
+     "name": "L8 Elephant Abuse: The Thai Tourism Industry's Dark Secret",
+     "pairs": [
+      [
+       "abuse",
+       "(n. [U]) 虐待；(vt.) 虐待"
+      ],
+      [
+       "highlight",
+       "(n.[C]) 最精彩的部分；(vt.) 強調"
+      ],
+      [
+       "economy",
+       "(n. [C]) 經濟"
+      ],
+      [
+       "economic",
+       "(adj.) 經濟上的；經濟學的"
+      ],
+      [
+       "economical",
+       "(adj.) 節約的；經濟實惠的"
+      ],
+      [
+       "demand",
+       "(n. [U]) 需求；要求；(vt.) 要求"
+      ],
+      [
+       "illegally",
+       "(adv.) 非法地"
+      ],
+      [
+       "illegal",
+       "(adj.) 非法的"
+      ],
+      [
+       "legal",
+       "(adj.) 合法的；法律的"
+      ],
+      [
+       "lure",
+       "(vt.) 引誘；(n. usually sing.) 誘惑；吸引力"
+      ],
+      [
+       "herd",
+       "(n.[C]) 獸群"
+      ],
+      [
+       "brutal",
+       "(adj.) 殘暴的"
+      ],
+      [
+       "operator",
+       "(n.[C]) 經營者"
+      ],
+      [
+       "operate",
+       "(vi.) 經營；營運"
+      ],
+      [
+       "operation",
+       "(n. [C]) 營運；業務"
+      ],
+      [
+       "mercilessly",
+       "(adv.) 冷酷無情地；殘忍地"
+      ],
+      [
+       "merciless",
+       "(adj.) 冷酷無情的；殘忍的"
+      ],
+      [
+       "mercy",
+       "(n. [U]) 仁慈；慈悲"
+      ],
+      [
+       "strike",
+       "(vt.) 打；擊；(n. [U]) 罷工"
+      ],
+      [
+       "commit",
+       "(vt.) 做出（錯事）；犯（罪）；承諾；保證"
+      ],
+      [
+       "commitment",
+       "(n. [C]) 承諾；保證"
+      ],
+      [
+       "obedient",
+       "(adj.) 服從的；順從的"
+      ],
+      [
+       "obedience",
+       "(n. [U]) 服從"
+      ],
+      [
+       "tame",
+       "(vt.) 馴服；(adj.) 馴服的"
+      ],
+      [
+       "vulnerable",
+       "(adj.) 脆弱的；容易受傷害的"
+      ],
+      [
+       "permanent",
+       "(adj.) 永久的"
+      ],
+      [
+       "adequate",
+       "(adj.) 充足的；足夠的"
+      ],
+      [
+       "exhaustion",
+       "(n. [U]) 筋疲力盡"
+      ],
+      [
+       "exhaust",
+       "(vt.) 使筋疲力盡"
+      ],
+      [
+       "complex",
+       "(adj.) 複雜的"
+      ],
+      [
+       "intelligent",
+       "(adj.) 聰明的；有才智的"
+      ],
+      [
+       "intelligence",
+       "(n. [U]) 智力；才智"
+      ],
+      [
+       "lead to",
+       "導致；造成"
+      ],
+      [
+       "what’s more",
+       "此外"
+      ],
+      [
+       "worse still",
+       "更糟的是"
+      ],
+      [
+       "deal with",
+       "解決；處理"
+      ],
+      [
+       "take pleasure in",
+       "以……為樂；喜歡做……"
+      ],
+      [
+       "go about",
+       "做……；忙碌於……"
+      ]
+     ]
+    },
+    {
+     "name": "L9 Mazu Mania: A Great Pilgrimage That Unifies the People",
+     "pairs": [
+      [
+       "pilgrimage",
+       "(n. [C]) 朝聖之旅"
+      ],
+      [
+       "pilgrim",
+       "(n. [C]) 朝聖者；香客"
+      ],
+      [
+       "unify",
+       "(vt.) 使……成為一體；凝聚"
+      ],
+      [
+       "exaggeration",
+       "(n.[U,C]) 誇張；誇大"
+      ],
+      [
+       "exaggerate",
+       "(vi.) 誇張；誇大"
+      ],
+      [
+       "undoubtedly",
+       "(adv.) 無疑地"
+      ],
+      [
+       "exact",
+       "(adj.) 精確的"
+      ],
+      [
+       "authorities",
+       "(n. pl.) 當局；掌權者"
+      ],
+      [
+       "authority",
+       "(n. [U]) 權力"
+      ],
+      [
+       "cast",
+       "(vt.) 擲；拋；(n. [C]) 擲；拋；（一齣戲劇或一部電影的）全體演員"
+      ],
+      [
+       "devotion",
+       "(n. [U]) 虔誠；致力；投入"
+      ],
+      [
+       "devote",
+       "(vt.) 致力；投入"
+      ],
+      [
+       "throng",
+       "(n. [C]) 聚集的人群；一大群人"
+      ],
+      [
+       "explosive",
+       "(adj.) 震耳欲聾的"
+      ],
+      [
+       "explode",
+       "(vi. vt.) 爆炸；引爆"
+      ],
+      [
+       "explosion",
+       "(n. [C]) 爆炸；爆裂"
+      ],
+      [
+       "pierce",
+       "(vt. vi.) （光線、聲音等）穿過；(vt.) 扎；刺穿"
+      ],
+      [
+       "emerge",
+       "(vi.) 出現"
+      ],
+      [
+       "blessing",
+       "(n. sing.) 神的祝福"
+      ],
+      [
+       "bless",
+       "(vt.) 祝福"
+      ],
+      [
+       "kneel",
+       "(vi.) 跪"
+      ],
+      [
+       "pavement",
+       "(n. [U]) （鋪過的）路面"
+      ],
+      [
+       "hospitality",
+       "(n. [U]) 好客"
+      ],
+      [
+       "hospitable",
+       "(adj.) 好客的"
+      ],
+      [
+       "enthusiastically",
+       "(adv.) 熱情地"
+      ],
+      [
+       "enthusiastic",
+       "(adj.) 熱情的"
+      ],
+      [
+       "enthusiasm",
+       "(n. [U]) 熱情；熱忱"
+      ],
+      [
+       "facilities",
+       "(n. pl.) 設施"
+      ],
+      [
+       "facility",
+       "(n. [C]) 場所"
+      ],
+      [
+       "accommodations",
+       "(n. pl.) 住宿"
+      ],
+      [
+       "accommodate",
+       "(vt.) 容納"
+      ],
+      [
+       "religious",
+       "(adj.) 宗教的"
+      ],
+      [
+       "religion",
+       "(n. [C]) 宗教"
+      ],
+      [
+       "humanity",
+       "(n. [U]) 人道；仁慈"
+      ],
+      [
+       "ritual",
+       "(n. [C]) 宗教儀式"
+      ],
+      [
+       "designate",
+       "(vt.) 指定；認定"
+      ],
+      [
+       "heritage",
+       "(n.usuallysing.) （一國家或社會所形成的）遺產"
+      ],
+      [
+       "set out",
+       "出發"
+      ],
+      [
+       "send...off",
+       "送行"
+      ],
+      [
+       "in the meantime",
+       "期間；同時"
+      ],
+      [
+       "all manner of",
+       "各式各樣的"
+      ],
+      [
+       "be looking to...",
+       "試圖……"
+      ]
+     ]
+    },
+    {
+     "name": "R3 Fast Fashion, but at What Cost?",
+     "pairs": [
+      [
+       "fashion",
+       "(n. [U]) 時尚"
+      ],
+      [
+       "decade",
+       "(n. [C]) 十年"
+      ],
+      [
+       "affordable",
+       "(adj.) 負擔得起的"
+      ],
+      [
+       "dominate",
+       "(vt.) 支配"
+      ],
+      [
+       "trend",
+       "(n. [C]) 趨勢"
+      ],
+      [
+       "access",
+       "(n. [U]) 途徑"
+      ],
+      [
+       "stylish",
+       "(adj.) 時髦的"
+      ],
+      [
+       "devastating",
+       "(adj.) 令人震驚的"
+      ],
+      [
+       "manufacture",
+       "(vt.) 製造"
+      ],
+      [
+       "regulation",
+       "(n. [C]) 法規"
+      ],
+      [
+       "exploit",
+       "(vt.) 剝削"
+      ],
+      [
+       "minimal",
+       "(adj.) 極少的"
+      ],
+      [
+       "toxic",
+       "(adj.) 有毒的"
+      ],
+      [
+       "dye",
+       "(vt.) 給……染色"
+      ],
+      [
+       "responsible",
+       "(adj.) 負責任的"
+      ],
+      [
+       "discard",
+       "(vt.) 丟棄"
+      ],
+      [
+       "situation",
+       "(n. [C]) 情況"
+      ],
+      [
+       "sustainably",
+       "(adv.) 不破壞生態平衡地"
+      ],
+      [
+       "wage",
+       "(n. [C]) 工資"
+      ],
+      [
+       "make one’s way to",
+       "前往"
+      ],
+      [
+       "at the drop of a hat",
+       "毫不猶豫地"
+      ],
+      [
+       "have one’s roots in",
+       "根源在於……"
+      ],
+      [
+       "so as to",
+       "為了……"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "B4 第四冊",
+   "lessons": [
+    {
+     "name": "L1 The Bet",
+     "pairs": [
+      [
+       "debate",
+       "(vt. vi.) 辯論；(n. [C]) 辯論"
+      ],
+      [
+       "penalty",
+       "(n. [C]) 懲罰；刑罰"
+      ],
+      [
+       "imprisonment",
+       "(n. [U]) 監禁"
+      ],
+      [
+       "imprison",
+       "(vt.) 監禁；關押"
+      ],
+      [
+       "prison",
+       "(n. [U, C]) 監獄"
+      ],
+      [
+       "prisoner",
+       "(n. [C]) 囚犯；犯人"
+      ],
+      [
+       "claim",
+       "(n. [C]) 說法；宣稱；（對某事物的）所有權；(vt.) 宣稱；聲稱擁有"
+      ],
+      [
+       "insist",
+       "(vt. vi.) 堅持"
+      ],
+      [
+       "property",
+       "(n. [U, C]) 地產；房地產；(n. [U]) 所有物；財產"
+      ],
+      [
+       "companion",
+       "(n. [C]) 同伴；夥伴"
+      ],
+      [
+       "mental",
+       "(adj.) 心理的；精神上的"
+      ],
+      [
+       "devour",
+       "(vt.) 熱切地讀；狼吞虎嚥；吞食"
+      ],
+      [
+       "volume",
+       "(n. [C]) 書籍；(n. [C, U]) 總額；總量"
+      ],
+      [
+       "acquire",
+       "(vt.) 學到（知識）；習得（技能）；取得；獲得"
+      ],
+      [
+       "acquisition",
+       "(n. [U]) 取得；獲得"
+      ],
+      [
+       "profound",
+       "(adj.) 深厚的；見解深遠的；重大的；深切的"
+      ],
+      [
+       "wealthy",
+       "(adj.) 富有的；富裕的"
+      ],
+      [
+       "wealth",
+       "(n. [U]) 財富"
+      ],
+      [
+       "murder",
+       "(vt.) 謀殺；(n. [C, U]) 謀殺（案）"
+      ],
+      [
+       "murderer",
+       "(n. [C]) 謀殺犯；兇手"
+      ],
+      [
+       "disgust",
+       "(n. [U]) 厭惡；反感；(vt.) 使厭惡；使反感"
+      ],
+      [
+       "vain",
+       "(adj.) 無用的；枉然的"
+      ],
+      [
+       "worship",
+       "(vt.) 崇拜；(n. [U]) 崇拜；愛慕"
+      ],
+      [
+       "intention",
+       "(n. [C]) 打算；意圖"
+      ],
+      [
+       "intend",
+       "(vt.) 打算；想要"
+      ],
+      [
+       "intentional",
+       "(adj.) 故意的；有意的"
+      ],
+      [
+       "abandon",
+       "(vt.) 中止；放棄；拋棄；遺棄"
+      ],
+      [
+       "surrender",
+       "(vt.) 交出；放棄；(vi.) 投降；(n. sing.) 交出；放棄；投降"
+      ],
+      [
+       "guilt",
+       "(n. [U]) 內疚；犯罪；罪行"
+      ],
+      [
+       "guilty",
+       "(adj.) 有罪的"
+      ],
+      [
+       "rumor",
+       "(n. [C, U]) 謠言；傳聞；(vt.) 謠傳"
+      ],
+      [
+       "back and forth",
+       "來回地"
+      ],
+      [
+       "wear on",
+       "（時間）慢慢過去；荏苒"
+      ],
+      [
+       "around the clock",
+       "日夜不停；夜以繼日"
+      ],
+      [
+       "the fruit(s) of...",
+       "（辛勤工作的）成果"
+      ],
+      [
+       "by no means",
+       "絕非；一點也不"
+      ],
+      [
+       "cross one’s mind",
+       "出現在腦海；想到"
+      ],
+      [
+       "make clear",
+       "闡明……；解釋……"
+      ]
+     ]
+    },
+    {
+     "name": "L2 Boat Schools: Making Waves in Education",
+     "pairs": [
+      [
+       "flood",
+       "(vt.vi.) 淹沒；淹水；(n. [C, U]) 洪水；水災"
+      ],
+      [
+       "flooding",
+       "(n. [U]) 洪水；水災"
+      ],
+      [
+       "appropriate",
+       "(adj.) 合適的；恰當的"
+      ],
+      [
+       "promising",
+       "(adj.) 有希望的；大有可為的"
+      ],
+      [
+       "arched",
+       "(adj.) 拱形的"
+      ],
+      [
+       "arch",
+       "(n. [C]) （建築物的）拱形結構"
+      ],
+      [
+       "solar",
+       "(adj.) 太陽（能）的"
+      ],
+      [
+       "panel",
+       "(n. [C]) 方格板塊；嵌板；專門小組"
+      ],
+      [
+       "install",
+       "(vt.) 安裝"
+      ],
+      [
+       "muddy",
+       "(adj.) 泥濘的"
+      ],
+      [
+       "mud",
+       "(n. [U]) 泥漿；淤泥"
+      ],
+      [
+       "session",
+       "(n. [C]) （從事某項活動的）一段時間"
+      ],
+      [
+       "project",
+       "(vt.) 投射；投影；(n. [C]) 專案；計畫；（學生的）專題研究"
+      ],
+      [
+       "practical",
+       "(adj.) 實際的；實用的"
+      ],
+      [
+       "issue",
+       "(n. [C]) 議題；(vt.) 發布"
+      ],
+      [
+       "nutrition",
+       "(n. [U]) 營養（學）；營養（物質）"
+      ],
+      [
+       "nutritious",
+       "(adj.) 營養豐富的"
+      ],
+      [
+       "hygiene",
+       "(n. [U]) 衛生"
+      ],
+      [
+       "resistant",
+       "(adj.) 抵抗的；有抵抗力的；抵制的；抗拒的"
+      ],
+      [
+       "resist",
+       "(vt. vi.) 抵抗；反抗；(vt.) 抵制；抗拒"
+      ],
+      [
+       "resistance",
+       "(n. [U]) 反對；抗拒"
+      ],
+      [
+       "productivity",
+       "(n. [U]) 生產率"
+      ],
+      [
+       "productive",
+       "(adj.) 多產的；豐饒的"
+      ],
+      [
+       "sufficient",
+       "(adj.) 充足的；足夠的"
+      ],
+      [
+       "income",
+       "(n. [U, C]) 收入；收益"
+      ],
+      [
+       "financial",
+       "(adj.) 財務的；金融的"
+      ],
+      [
+       "finance",
+       "(n. [U]) 財務；金融"
+      ],
+      [
+       "risk",
+       "(n. [U, C]) 風險；危險；(vt.) 冒……的風險"
+      ],
+      [
+       "geographical",
+       "(adj.) 地理（學）的"
+      ],
+      [
+       "geography",
+       "(n. [U]) 地理學"
+      ],
+      [
+       "barrier",
+       "(n.[C]) 隔閡；障礙；(n. [C]) 屏障；障礙物"
+      ],
+      [
+       "indeed",
+       "(adv.) 的確；確實"
+      ],
+      [
+       "opportunity",
+       "(n. [C, U]) 機會；時機"
+      ],
+      [
+       "severe",
+       "(adj.) 非常嚴重的；嚴厲的"
+      ],
+      [
+       "at a time",
+       "一次"
+      ],
+      [
+       "base...on...",
+       "以……為基礎"
+      ],
+      [
+       "at risk (of)",
+       "有危險；冒……的風險"
+      ],
+      [
+       "rise above",
+       "克服（困難、限制）"
+      ]
+     ]
+    },
+    {
+     "name": "L3 Progress and Preservation: Striking a Balance",
+     "pairs": [
+      [
+       "progress",
+       "(n. [U]) 進步；進展；(vi.) 進行；進展"
+      ],
+      [
+       "preservation",
+       "(n. [U]) 維護；保存"
+      ],
+      [
+       "preserve",
+       "(vt.) 維護；保留"
+      ],
+      [
+       "glimpse",
+       "(n. [C]) 短暫的體驗、感受；(n. usually sing.) 一瞥；一眼"
+      ],
+      [
+       "identity",
+       "(n. [U]) 認同；(n. [C]) 身分"
+      ],
+      [
+       "development",
+       "(n. [U]) 發展"
+      ],
+      [
+       "treasure",
+       "(n. usually pl.) 瑰寶（尤指歷史或藝術珍品）；(n. [U]) 寶藏；金銀財寶；(vt.) 珍視；珍藏"
+      ],
+      [
+       "replace",
+       "(vt.) 取代；代替"
+      ],
+      [
+       "replacement",
+       "(n. [C]) 替換物；代替者"
+      ],
+      [
+       "endanger",
+       "(vt.) 危及；危害"
+      ],
+      [
+       "abundance",
+       "(n. sing., [U]) 大量；豐盛"
+      ],
+      [
+       "abundant",
+       "(adj.) 大量的；豐盛的"
+      ],
+      [
+       "campaign",
+       "(n. [C]) （尤指政治、商業或軍事的）活動；運動；(vi.) 參加或領導某運動"
+      ],
+      [
+       "conclude",
+       "(vt.) 作出結論；斷定"
+      ],
+      [
+       "conclusion",
+       "(n. [C]) 結論"
+      ],
+      [
+       "transport",
+       "(vt.) （用交通工具）運輸；輸送"
+      ],
+      [
+       "transportation",
+       "(n. [U]) 交通工具"
+      ],
+      [
+       "situated",
+       "(adj.) 位於；坐落在"
+      ],
+      [
+       "situate",
+       "(vt.) 使坐落於"
+      ],
+      [
+       "drown",
+       "(vt.) 淹沒；(vi. vt.) （使）溺斃"
+      ],
+      [
+       "spare",
+       "(vt.) 使避免；抽空；撥出"
+      ],
+      [
+       "priceless",
+       "(adj.) 極珍貴的；極重要的"
+      ],
+      [
+       "relieve",
+       "(vt.) 緩解；減輕"
+      ],
+      [
+       "relief",
+       "(n. sing., [U]) （不快後的）解脫；寬心"
+      ],
+      [
+       "urban",
+       "(adj.) 城市的；都市的"
+      ],
+      [
+       "resident",
+       "(n. [C]) 居民；住戶"
+      ],
+      [
+       "residence",
+       "(n. [C]) 住所；宅第"
+      ],
+      [
+       "crucial",
+       "(adj.) 至關重要的；決定性的"
+      ],
+      [
+       "urgent",
+       "(adj.) 緊急的；緊迫的"
+      ],
+      [
+       "urgency",
+       "(n. [U]) 緊迫"
+      ],
+      [
+       "enormous",
+       "(adj.) 極大的；龐大的"
+      ],
+      [
+       "mission",
+       "(n. [C]) 任務"
+      ],
+      [
+       "fond",
+       "(adj.) 快樂美好的；深情的；喜愛……的"
+      ],
+      [
+       "strike a balance",
+       "（在對立之下）取得平衡"
+      ],
+      [
+       "in the end",
+       "最終"
+      ],
+      [
+       "in need of",
+       "需要"
+      ],
+      [
+       "as a whole",
+       "總體上；整個來看"
+      ],
+      [
+       "all in all",
+       "從各方面考慮；總的說來"
+      ],
+      [
+       "on track",
+       "進展順利；進展如預期"
+      ],
+      [
+       "clear out",
+       "把……清空；丟掉"
+      ],
+      [
+       "make way (for)",
+       "讓路、讓出位置（給……）"
+      ],
+      [
+       "depend on",
+       "取決於；視……而定"
+      ]
+     ]
+    },
+    {
+     "name": "R1 Grasse: The Perfume Capital of the World",
+     "pairs": [
+      [
+       "perfume",
+       "(n. [U, C]) 香水"
+      ],
+      [
+       "scent",
+       "(n. [C]) 香水；香味"
+      ],
+      [
+       "tan",
+       "(vt.) 鞣（革）"
+      ],
+      [
+       "primary",
+       "(adj.) 主要的"
+      ],
+      [
+       "cradle",
+       "(n. usually sing.) 發源地"
+      ],
+      [
+       "ideal",
+       "(adj.) 理想的"
+      ],
+      [
+       "vegetation",
+       "(n. [U]) 植物"
+      ],
+      [
+       "fertile",
+       "(adj.) 肥沃的"
+      ],
+      [
+       "household name",
+       "(n. [C]) 家喻戶曉的名字"
+      ],
+      [
+       "reputation",
+       "(n. [C]) 名譽"
+      ],
+      [
+       "status",
+       "(n. [U]) 地位；身分"
+      ],
+      [
+       "professional",
+       "(n. [C]) 專業人士"
+      ],
+      [
+       "remarkable",
+       "(adj.) 非凡的"
+      ],
+      [
+       "identify",
+       "(vt.) 識別"
+      ],
+      [
+       "specialized",
+       "(adj.) 專業的"
+      ],
+      [
+       "precise",
+       "(adj.) 準確的"
+      ],
+      [
+       "talented",
+       "(adj.) 有天賦的"
+      ],
+      [
+       "soak",
+       "(vt.) 浸泡"
+      ],
+      [
+       "guardian",
+       "(n. [C]) 保衛者"
+      ],
+      [
+       "glorious",
+       "(adj.) 輝煌的"
+      ],
+      [
+       "more or less",
+       "大約"
+      ],
+      [
+       "come to mind",
+       "想起"
+      ],
+      [
+       "spring up",
+       "迅速興起"
+      ],
+      [
+       "by chance",
+       "碰巧"
+      ],
+      [
+       "be blessed with",
+       "享有……"
+      ]
+     ]
+    },
+    {
+     "name": "L4 Living under Nature's Wing",
+     "pairs": [
+      [
+       "adventurous",
+       "(adj.) 好冒險的"
+      ],
+      [
+       "adventure",
+       "(n. [C, U]) 冒險；探險"
+      ],
+      [
+       "indigenous",
+       "(adj.) 當地的；本地的"
+      ],
+      [
+       "tribe",
+       "(n. [C]) 部落"
+      ],
+      [
+       "tribal",
+       "(adj.) 部落的；部族的"
+      ],
+      [
+       "span",
+       "(vt.) 持續；貫穿；(n. [C]) 一段持續的時間"
+      ],
+      [
+       "multiple",
+       "(adj.) 多種多樣的；多個的"
+      ],
+      [
+       "multiply",
+       "(vi. vt.) 成倍增加；迅速增加"
+      ],
+      [
+       "prosperous",
+       "(adj.) 繁榮的；富裕的"
+      ],
+      [
+       "prosperity",
+       "(n. [U]) 繁榮；興旺；成功"
+      ],
+      [
+       "prosper",
+       "(vi.) 繁榮；興旺"
+      ],
+      [
+       "plentiful",
+       "(adj.) 豐富的；大量的"
+      ],
+      [
+       "plenty",
+       "(pron.) 大量；眾多；(n. [U]) 充裕；富裕"
+      ],
+      [
+       "elaborate",
+       "(adj.) 精巧的；精心製作的；(vi. vt.) 詳盡闡述；詳盡描述"
+      ],
+      [
+       "appeal",
+       "(vi.) 請求；懇求；呼籲；(n. [C]) 呼籲；請求；(n. [U]) 吸引力；感染力"
+      ],
+      [
+       "shallow",
+       "(adj.) 淺的；膚淺的"
+      ],
+      [
+       "species",
+       "(n. [C]) 物種"
+      ],
+      [
+       "harmony",
+       "(n. [U]) 融洽；和睦"
+      ],
+      [
+       "harvest",
+       "(n. [C, U]) 收穫；收成；(vt. vi.) 收割（莊稼）；捕獵（動物、魚）"
+      ],
+      [
+       "guarantee",
+       "(vt.) 保證；擔保；(n. [C]) 保證；擔保"
+      ],
+      [
+       "guideline",
+       "(n. [C] usually pl.) 指導方針；準則"
+      ],
+      [
+       "private",
+       "(adj.) 私有的；私用的"
+      ],
+      [
+       "privacy",
+       "(n. [U]) 隱密；私密"
+      ],
+      [
+       "sample",
+       "(vt.) 試吃；品嚐；嘗試；體驗；(n. [C]) 樣本；樣品"
+      ],
+      [
+       "spoil",
+       "(vt.) 破壞"
+      ],
+      [
+       "consequence",
+       "(n. [C]) 結果；後果"
+      ],
+      [
+       "consequent",
+       "(adj.) 隨之發生的；作為結果的"
+      ],
+      [
+       "dive",
+       "(vi.) 潛水"
+      ],
+      [
+       "disturb",
+       "(vt.) 干擾；打擾"
+      ],
+      [
+       "disturbance",
+       "(n. [U, C]) 打擾；干擾；引起混亂或騷動的事物"
+      ],
+      [
+       "wisdom",
+       "(n. [U]) 智慧；才智"
+      ],
+      [
+       "inhabitant",
+       "(n. [C]) （某地的）居民、棲息動物"
+      ],
+      [
+       "inhabit",
+       "(vt.) 居住在；棲息於"
+      ],
+      [
+       "under one’s wing",
+       "在某人的庇護之下"
+      ],
+      [
+       "come with",
+       "伴隨"
+      ],
+      [
+       "to come",
+       "在未來"
+      ],
+      [
+       "a fish out of water",
+       "在陌生環境不得其所的人"
+      ],
+      [
+       "in the same boat",
+       "在同一艘船上；面臨同樣的困境"
+      ]
+     ]
+    },
+    {
+     "name": "L5 Irena Sendler: A Holocaust Hero",
+     "pairs": [
+      [
+       "agent",
+       "(n. [C]) 特務；（企業、政治等的）代理人；經紀人"
+      ],
+      [
+       "agency",
+       "(n. [C]) 服務機構；（尤指）代理機構"
+      ],
+      [
+       "burst",
+       "(vi.) 猛衝；突然出現；突然（大哭、大笑等）；(n. [C]) 突然爆發"
+      ],
+      [
+       "arrest",
+       "(vt.) 逮捕；(n. [U, C]) 逮捕"
+      ],
+      [
+       "sigh",
+       "(n. [C]) 嘆氣；嘆息；(vi.) 嘆氣；嘆息"
+      ],
+      [
+       "compassionate",
+       "(adj.) 有同情心的；表示憐憫的"
+      ],
+      [
+       "compassion",
+       "(n. [U]) 同情；憐憫"
+      ],
+      [
+       "seize",
+       "(vt.) 奪取；攻占；（用手）抓住；奪"
+      ],
+      [
+       "starvation",
+       "(n. [U]) 飢餓；餓死"
+      ],
+      [
+       "seal",
+       "(vt.) （軍隊、警察等）封鎖；關閉；密封；(n. [C]) 印章；圖章；印記"
+      ],
+      [
+       "recruit",
+       "(vt.) 動員（某人）以幫助；(vt. vi.) 徵募；吸收（新成員）"
+      ],
+      [
+       "colleague",
+       "(n. [C]) 同事；同僚"
+      ],
+      [
+       "sneak",
+       "(vt.) 偷帶；偷拿；(vi.) 偷偷地走；溜"
+      ],
+      [
+       "isolated",
+       "(adj.) 被隔離的；偏遠的；孤獨的；孤立的"
+      ],
+      [
+       "isolate",
+       "(vt.) 隔離；孤立"
+      ],
+      [
+       "isolation",
+       "(n. [U]) 隔離；孤立；孤獨"
+      ],
+      [
+       "obtain",
+       "(vt.) 獲得；贏得"
+      ],
+      [
+       "convince",
+       "(vt.) 說服；勸說（某人做某事）；使相信；使信服"
+      ],
+      [
+       "suitcase",
+       "(n. [C]) 行李箱"
+      ],
+      [
+       "sack",
+       "(n. [C]) 麻布（或厚紙、塑膠等）大袋"
+      ],
+      [
+       "smuggle",
+       "(vt.) 偷運；走私"
+      ],
+      [
+       "smuggler",
+       "(n. [C]) 偷運者；走私者"
+      ],
+      [
+       "ambulance",
+       "(n. [C]) 救護車"
+      ],
+      [
+       "courageous",
+       "(adj.) 勇敢的；無畏的"
+      ],
+      [
+       "execution",
+       "(n. [U, C]) 處決；處死；(n. [U]) 執行；實施"
+      ],
+      [
+       "execute",
+       "(vt.) 處決；處死；執行；實施"
+      ],
+      [
+       "fake",
+       "(adj.) 偽造的；假的；仿製的；(n. [C]) 假貨；贋品；(vt.) 偽造；冒充"
+      ],
+      [
+       "document",
+       "(n. [C]) 證件；文件"
+      ],
+      [
+       "selfless",
+       "(adj.) 無私的"
+      ],
+      [
+       "admit",
+       "(vt. vi.) 承認"
+      ],
+      [
+       "bravery",
+       "(n. [U]) 勇敢"
+      ],
+      [
+       "from top to bottom",
+       "徹底地"
+      ],
+      [
+       "breathe a sigh of relief",
+       "（如釋重負地）鬆了一口氣"
+      ],
+      [
+       "drown out...",
+       "壓過（……聲音）"
+      ],
+      [
+       "take in...",
+       "收留"
+      ],
+      [
+       "keep a record",
+       "做紀錄"
+      ],
+      [
+       "to this day",
+       "直到如今；甚至現在"
+      ]
+     ]
+    },
+    {
+     "name": "L6 Dabbawalas: Door-to-Door Meal Delivery in Mumbai",
+     "pairs": [
+      [
+       "enterprise",
+       "(n. [C]) 組織；公司；企業"
+      ],
+      [
+       "transaction",
+       "(n. [C]) 交易；買賣"
+      ],
+      [
+       "rate",
+       "(n. [C]) 比率"
+      ],
+      [
+       "merely",
+       "(adv.) 僅僅；只不過"
+      ],
+      [
+       "mere",
+       "(adj.) （用於強調不大、不重要或效果不大）僅僅的；只不過的"
+      ],
+      [
+       "accuracy",
+       "(n. [U]) 準確性"
+      ],
+      [
+       "suburb",
+       "(n. [C]) 郊區；城外"
+      ],
+      [
+       "commute",
+       "(vi.) 通勤；上下班往返；(n. [C]) 上下班路程"
+      ],
+      [
+       "commuter",
+       "(n. [C]) 上下班往返的人；通勤者"
+      ],
+      [
+       "network",
+       "(n. [C]) 網絡；網狀系統"
+      ],
+      [
+       "efficiency",
+       "(n. [U]) 效率；效能"
+      ],
+      [
+       "efficient",
+       "(adj.) 效率高的"
+      ],
+      [
+       "roughly",
+       "(adv.) 大約；差不多"
+      ],
+      [
+       "rough",
+       "(adj.) 大致的；粗略的"
+      ],
+      [
+       "swiftly",
+       "(adv.) 迅速地"
+      ],
+      [
+       "swift",
+       "(adj.) 迅速的"
+      ],
+      [
+       "sort",
+       "(vt.) 整理；把……分類；(n. [C]) 種類；類別"
+      ],
+      [
+       "load",
+       "(vt. vi.) 裝載；(n. [C]) 負重；負荷"
+      ],
+      [
+       "retrace",
+       "(vt.) 沿原路返回；折回"
+      ],
+      [
+       "massive",
+       "(adj.) 龐大的；巨大的"
+      ],
+      [
+       "handle",
+       "(vt.) 搬動；觸摸；弄"
+      ],
+      [
+       "code",
+       "(vt.) 為……編碼；(n. [C, U]) 密碼；暗碼"
+      ],
+      [
+       "particular",
+       "(adj.) 特定的；特別的"
+      ],
+      [
+       "scheme",
+       "(n. [C]) 系統；配置"
+      ],
+      [
+       "tactic",
+       "(n. [C]) 策略；手法"
+      ],
+      [
+       "flawless",
+       "(adj.) 無瑕的；完美的"
+      ],
+      [
+       "flaw",
+       "(n. [C]) 錯誤；缺點"
+      ],
+      [
+       "classic",
+       "(adj.) 典型的；有代表性的；(n. [C]) 經典名著"
+      ],
+      [
+       "classical",
+       "(adj.) 古典的"
+      ],
+      [
+       "excellence",
+       "(n. [U]) 優秀；傑出"
+      ],
+      [
+       "excellent",
+       "(adj.) 優秀的；傑出的"
+      ],
+      [
+       "in large part",
+       "在很大程度上"
+      ],
+      [
+       "bring back",
+       "把……送回；歸還"
+      ],
+      [
+       "on time",
+       "準時"
+      ],
+      [
+       "without a doubt",
+       "毫無疑問；的確"
+      ]
+     ]
+    },
+    {
+     "name": "R2 Watch Out! Danger Ahead on the Information Superhighway",
+     "pairs": [
+      [
+       "virtual",
+       "(adj.) 虛擬的；模擬的"
+      ],
+      [
+       "amuse",
+       "(vt.) （提供）消遣；（使）娛樂"
+      ],
+      [
+       "leak",
+       "(n. [C]) （祕密訊息的）洩露；透露"
+      ],
+      [
+       "manipulation",
+       "(n. [U]) 操縱"
+      ],
+      [
+       "personality",
+       "(n. [U]) 性格；個性"
+      ],
+      [
+       "account",
+       "(n. [C]) 帳號"
+      ],
+      [
+       "participant",
+       "(n. [C]) 參與者"
+      ],
+      [
+       "survey",
+       "(n. [C]) 調查"
+      ],
+      [
+       "analysis",
+       "(n. [U]) 分析"
+      ],
+      [
+       "presidential",
+       "(adj.) 總統的"
+      ],
+      [
+       "election",
+       "(n. [U]) 選舉"
+      ],
+      [
+       "monitor",
+       "(vt.) 監控"
+      ],
+      [
+       "advertiser",
+       "(n. [C]) 廣告商"
+      ],
+      [
+       "violate",
+       "(vt.) 侵犯（隱私等）"
+      ],
+      [
+       "browse",
+       "(vt.) （在網路上）瀏覽訊息"
+      ],
+      [
+       "tracker blocker",
+       "(n. [C]) 追蹤器攔截器"
+      ],
+      [
+       "ultimately",
+       "(adv. �) 終"
+      ],
+      [
+       "watch out",
+       "注意；小心"
+      ],
+      [
+       "to one’s heart’s content",
+       "心滿意足地；盡情地"
+      ],
+      [
+       "fall into the wrong hands",
+       "落入不當的人手中"
+      ],
+      [
+       "log in",
+       "登入"
+      ],
+      [
+       "sign in",
+       "登入"
+      ]
+     ]
+    },
+    {
+     "name": "L7 Iceland's Road to Gender Equality",
+     "pairs": [
+      [
+       "gender",
+       "(n. [U]) 性別"
+      ],
+      [
+       "gap",
+       "(n. [C]) 差距；分歧；間隙"
+      ],
+      [
+       "population",
+       "(n. [C,U]) （地區、國家的）人口；人口數量"
+      ],
+      [
+       "protest",
+       "(vi. vt.) 抗議；反對；(n. [U, C]) 抗議"
+      ],
+      [
+       "injustice",
+       "(n. [C, U]) 不公正；不公平"
+      ],
+      [
+       "justice",
+       "(n. [U]) 正義；公平"
+      ],
+      [
+       "domestic",
+       "(adj.) 家庭的；家用的；國內的"
+      ],
+      [
+       "chore",
+       "(n. [C]) 日常瑣事；例行工作"
+      ],
+      [
+       "majority",
+       "(n. [C]) 大多數"
+      ],
+      [
+       "chaos",
+       "(n. [U]) 混亂"
+      ],
+      [
+       "additionally",
+       "(adv.) 另外；此外"
+      ],
+      [
+       "addition",
+       "(n. [C]) 增加（物）；添加（物）"
+      ],
+      [
+       "additional",
+       "(adj.) 附加的；額外的"
+      ],
+      [
+       "nursery",
+       "(n. [C]) 幼兒園"
+      ],
+      [
+       "paralyze",
+       "(vt.) 使陷入癱瘓；使不能正常運作；使癱瘓；使麻痺"
+      ],
+      [
+       "council",
+       "(n.[C]) 委員會；理事會；(n. [C]) （市、鎮等）議會"
+      ],
+      [
+       "ban",
+       "(vt.) 明令禁止；(n. [C]) 禁令"
+      ],
+      [
+       "discrimination",
+       "(n. [U]) 歧視；偏袒"
+      ],
+      [
+       "discriminate",
+       "(vi.) 歧視；偏袒；(vi. vt.) 辨別；區分"
+      ],
+      [
+       "democratic",
+       "(adj.) 民主的"
+      ],
+      [
+       "democracy",
+       "(n. [U]) 民主"
+      ],
+      [
+       "anniversary",
+       "(n. [C]) 週年紀念日"
+      ],
+      [
+       "salary",
+       "(n. [C]) 薪水"
+      ],
+      [
+       "tough",
+       "(adj.) 嚴厲的；強硬的；艱難的；困苦的"
+      ],
+      [
+       "revolutionary",
+       "(adj.) 革命性的；巨大轉變的；革命的"
+      ],
+      [
+       "revolution",
+       "(n. [C, U]) 革命；(n. [C]) 巨變；重大變革"
+      ],
+      [
+       "certificate",
+       "(n.[C]) 證明（書）；(n. [C]) 文憑；結業證書"
+      ],
+      [
+       "strict",
+       "(adj.) 嚴格的"
+      ],
+      [
+       "bold",
+       "(adj.) 大膽的"
+      ],
+      [
+       "eliminate",
+       "(vt.) 消除"
+      ],
+      [
+       "marvelous",
+       "(adj.) 極好的；非凡的"
+      ],
+      [
+       "marvel",
+       "(vi. vt.) 感到驚奇；(n. [C]) 奇蹟；令人驚奇的人或事物"
+      ],
+      [
+       "(take...) day off",
+       "休假"
+      ],
+      [
+       "look after",
+       "照顧"
+      ],
+      [
+       "take to the streets",
+       "走上街頭；上街示威遊行"
+      ],
+      [
+       "come to a standstill",
+       "停頓"
+      ],
+      [
+       "take (...) steps",
+       "採取措施"
+      ],
+      [
+       "in this regard",
+       "在這方面"
+      ]
+     ]
+    },
+    {
+     "name": "L8 Too Much of a Good Thing — Overtourism in Barcelona",
+     "pairs": [
+      [
+       "overflow",
+       "(vt. vi.) 溢出；氾濫；(n. [U]) 溢出；容納不下的人"
+      ],
+      [
+       "narrow",
+       "(adj.) 狹窄的；窄小的；(vt. vi.) 使窄小；變窄"
+      ],
+      [
+       "extent",
+       "(n. sing., [U]) 程度；限度"
+      ],
+      [
+       "decline",
+       "(vi.) 減少；衰退；(n. sing., [U]) 減少；衰退"
+      ],
+      [
+       "dramatically",
+       "(adv.) 突然地；顯著地"
+      ],
+      [
+       "dramatic",
+       "(adj.) 突然的；顯著的"
+      ],
+      [
+       "flock",
+       "(vi.) 蜂擁；聚集；(n. [C]) 一大群"
+      ],
+      [
+       "expansion",
+       "(n. [C, U]) 擴大；增加"
+      ],
+      [
+       "expand",
+       "(vt. vi.) 增加；擴大"
+      ],
+      [
+       "invasion",
+       "(n. [C]) 湧入；武裝入侵；侵略"
+      ],
+      [
+       "invade",
+       "(vt.) 武裝入侵；侵略"
+      ],
+      [
+       "complaint",
+       "(n. [C]) 抱怨；投訴"
+      ],
+      [
+       "complain",
+       "(vi. vt.) 抱怨；投訴"
+      ],
+      [
+       "thoughtless",
+       "(adj.) 粗心的；欠考慮的"
+      ],
+      [
+       "thoughtful",
+       "(adj.) 體貼的；關心的"
+      ],
+      [
+       "tenant",
+       "(n. [C]) 房客"
+      ],
+      [
+       "landlord",
+       "(n. [C]) 房東；地主"
+      ],
+      [
+       "partial",
+       "(adj.) 偏愛……的；喜歡……的；不完全的；部分的"
+      ],
+      [
+       "rent",
+       "(vt. vi.) 出租；租金為……；(n. [C, U]) 租金"
+      ],
+      [
+       "rental",
+       "(n. [C, U]) 出租；租賃"
+      ],
+      [
+       "option",
+       "(n. [C]) 選擇；選擇權"
+      ],
+      [
+       "optional",
+       "(adj.) 可選擇的"
+      ],
+      [
+       "measure",
+       "(n. [C]) 措施；方法；(vt.) 測量"
+      ],
+      [
+       "measurable",
+       "(adj.) 可測量的"
+      ],
+      [
+       "measurement",
+       "(n. [C, U]) 測量"
+      ],
+      [
+       "license",
+       "(vt.) 許可；授權；(n. [C]) 許可證；執照"
+      ],
+      [
+       "thorough",
+       "(adj.) 全面的；徹底的"
+      ],
+      [
+       "strive",
+       "(vi.) 努力；奮鬥"
+      ],
+      [
+       "negative",
+       "(adj.) 壞的；有害的"
+      ],
+      [
+       "in question",
+       "討論中的……"
+      ],
+      [
+       "to such an extent that...",
+       "到如此程度，以致於……"
+      ],
+      [
+       "be fed up (with)",
+       "厭煩；不愉快"
+      ],
+      [
+       "throw up",
+       "嘔吐"
+      ],
+      [
+       "take down",
+       "拿下；拆掉"
+      ]
+     ]
+    },
+    {
+     "name": "L9 To Kill a Mockingbird",
+     "pairs": [
+      [
+       "sin",
+       "(n. [C]) 罪；罪過"
+      ],
+      [
+       "widowed",
+       "(adj.) 守寡的；喪偶的"
+      ],
+      [
+       "widow",
+       "(n. [C]) 寡婦；遺孀"
+      ],
+      [
+       "widower",
+       "(n. [C]) 鰥夫"
+      ],
+      [
+       "appoint",
+       "(vt.) 任命；委任；安排（時間、地點）"
+      ],
+      [
+       "appointment",
+       "(n. [C]) 預約；約定"
+      ],
+      [
+       "accuse",
+       "(vt.) 指控"
+      ],
+      [
+       "accusation",
+       "(n. [C, U]) 指控；指責"
+      ],
+      [
+       "assault",
+       "(vt.) 猛烈攻擊；侵犯；(n. [U, C]) 傷害罪；攻擊"
+      ],
+      [
+       "alcohol",
+       "(n. [U]) 酒"
+      ],
+      [
+       "alcoholic",
+       "(n. [C]) 酗酒者；酒鬼"
+      ],
+      [
+       "despise",
+       "(vt.) 鄙視；蔑視"
+      ],
+      [
+       "criticism",
+       "(n. [U, C]) 批評；責備"
+      ],
+      [
+       "criticize",
+       "(vi. vt.) 批評；責備"
+      ],
+      [
+       "critical",
+       "(adj.) 批判性的"
+      ],
+      [
+       "critic",
+       "(n. [C]) 批評家；評論家"
+      ],
+      [
+       "comfort",
+       "(vt.) 安慰；撫慰；(n. [U]) 安慰；撫慰；舒服；安逸"
+      ],
+      [
+       "version",
+       "(n.[C]) （從不同角度的）說法，描述；(n. [C]) 版本"
+      ],
+      [
+       "meanwhile",
+       "(adv.) 在此同時；期間"
+      ],
+      [
+       "instinctively",
+       "(adv.) 直覺地"
+      ],
+      [
+       "instinctive",
+       "(adj.) 直覺的"
+      ],
+      [
+       "instinct",
+       "(n. [U, C]) 直覺；本能；天性"
+      ],
+      [
+       "jury",
+       "(n. [C]) 陪審團"
+      ],
+      [
+       "despair",
+       "(n. [U]) 絕望"
+      ],
+      [
+       "sensible",
+       "(adj.) 明智的；合理的"
+      ],
+      [
+       "moral",
+       "(adj.) 合乎道德的"
+      ],
+      [
+       "morality",
+       "(n. [U]) 道德"
+      ],
+      [
+       "sway",
+       "(vt.) 說服；使相信；使動搖；(vi.) 搖擺；搖動"
+      ],
+      [
+       "verdict",
+       "(n. [C]) 判決"
+      ],
+      [
+       "victory",
+       "(n. [C, U]) 勝利；成功"
+      ],
+      [
+       "victor",
+       "(n. [C]) 勝利者"
+      ],
+      [
+       "definitely",
+       "(adv.) 當然；確實"
+      ],
+      [
+       "definite",
+       "(adj.) 肯定的；確定的"
+      ],
+      [
+       "stand up for",
+       "支持；維護"
+      ],
+      [
+       "hold one’s head up",
+       "昂首挺胸；抬頭起來"
+      ],
+      [
+       "come over",
+       "過來"
+      ],
+      [
+       "scare…off",
+       "把……嚇跑"
+      ],
+      [
+       "have high hopes",
+       "對……有信心"
+      ]
+     ]
+    },
+    {
+     "name": "R3 Marathons: Going the Extra Mile",
+     "pairs": [
+      [
+       "witness",
+       "(vt.) 目擊；親眼見證"
+      ],
+      [
+       "solidarity",
+       "(n. [U]) 團結"
+      ],
+      [
+       "atmosphere",
+       "(n. [U]) 氣氛"
+      ],
+      [
+       "legend",
+       "(n. [C]) 傳說"
+      ],
+      [
+       "competitor",
+       "(n. [C]) 競爭者"
+      ],
+      [
+       "nationality",
+       "(n. [C]) 國籍"
+      ],
+      [
+       "outlet",
+       "(n. [C]) 出口"
+      ],
+      [
+       "excess",
+       "(adj.) 超過的；額外的"
+      ],
+      [
+       "stress",
+       "(n. [U]) 壓力"
+      ],
+      [
+       "addicted",
+       "(adj.) 嗜好的；上癮的"
+      ],
+      [
+       "endurance",
+       "(n. [U]) 耐力"
+      ],
+      [
+       "confidence",
+       "(n. [U]) 信心"
+      ],
+      [
+       "carbohydrate",
+       "(n. [C]) 碳水化合物"
+      ],
+      [
+       "hydrated",
+       "(adj.) 有水分的"
+      ],
+      [
+       "digest",
+       "(vi.) 消化"
+      ],
+      [
+       "greasy",
+       "(adj.) 油膩的"
+      ],
+      [
+       "protein",
+       "(n. [U]) 蛋白質"
+      ],
+      [
+       "go the extra mile",
+       "加倍努力；加把勁"
+      ],
+      [
+       "heat up",
+       "激烈起來"
+      ],
+      [
+       "keep in shape",
+       "保持健康"
+      ],
+      [
+       "push... to the limit",
+       "以最大限度逼迫某人"
+      ],
+      [
+       "get cold feet",
+       "臨陣膽怯；畏縮"
+      ],
+      [
+       "sign up",
+       "報名（參加比賽或課程）"
+      ],
+      [
+       "work one’s way up",
+       "逐漸進步"
+      ],
+      [
+       "before long",
+       "很快地"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "name": "B5 第五冊",
+   "lessons": [
+    {
+     "name": "L1 The Road Not Taken",
+     "pairs": [
+      [
+       "contemporary",
+       "(n. [C]) 同時代的人；同輩；(adj.) 當代的；現代的"
+      ],
+      [
+       "complicated",
+       "(adj.) 複雜的；難懂的"
+      ],
+      [
+       "complicate",
+       "(vt.) 使複雜化"
+      ],
+      [
+       "complication",
+       "(n. [C]) 使更複雜化或困難的事物"
+      ],
+      [
+       "plain",
+       "(adj.) 簡單的；不加修飾的；清楚的；明顯的；(n. [C]) 平原"
+      ],
+      [
+       "penetrating",
+       "(adj.) 精闢的；具洞察力的"
+      ],
+      [
+       "penetrate",
+       "(vt.) 穿過；進入"
+      ],
+      [
+       "renowned",
+       "(adj.) 著名的；有名的"
+      ],
+      [
+       "outstanding",
+       "(adj.) 傑出的；出色的"
+      ],
+      [
+       "publish",
+       "(vt.) 出版；刊登；發行"
+      ],
+      [
+       "publication",
+       "(n. [U]) 出版；刊登；發行；(n. [C]) 出版物"
+      ],
+      [
+       "compose",
+       "(vt.) 創作（詩歌或樂曲等）；組成；構成"
+      ],
+      [
+       "composition",
+       "(n. [U]) 成分；構成"
+      ],
+      [
+       "comment",
+       "(n. [C, U]) 評論；(vi.) 作出評論；表達意見"
+      ],
+      [
+       "commentary",
+       "(n. [C]) （電臺或電視臺所作的）現場解說；實況講評"
+      ],
+      [
+       "indecision",
+       "(n. [U]) 猶豫不決；優柔寡斷"
+      ],
+      [
+       "indecisive",
+       "(adj.) 猶豫不決的；優柔寡斷的"
+      ],
+      [
+       "depict",
+       "(vt.) 描繪；刻劃"
+      ],
+      [
+       "depiction",
+       "(n. [C]) 描繪；刻劃"
+      ],
+      [
+       "solitary",
+       "(adj.) 獨自的；孤身的"
+      ],
+      [
+       "solitude",
+       "(n. [U]) 獨處；獨居"
+      ],
+      [
+       "compelling",
+       "(adj.) 扣人心弦的；引人入勝的"
+      ],
+      [
+       "compel",
+       "(vt.) 迫使；使必須"
+      ],
+      [
+       "prediction",
+       "(n. [C]) 預測；預料"
+      ],
+      [
+       "predict",
+       "(vt.) 預測；預料"
+      ],
+      [
+       "acceptance",
+       "(n.[U]) 接受或忍受（困境等）；(n. [U]) 認可；接納"
+      ],
+      [
+       "acceptable",
+       "(adj.) 可接受的；可容許的"
+      ],
+      [
+       "declaration",
+       "(n. [C]) 宣告；聲明；（官方或正式的）公告；宣言"
+      ],
+      [
+       "declare",
+       "(vt.) （官方或正式）公告；宣布"
+      ],
+      [
+       "unconventional",
+       "(adj.) 不因循守舊的；與眾不同的"
+      ],
+      [
+       "conventional",
+       "(adj.) 傳統的；常規的"
+      ],
+      [
+       "convention",
+       "(n. [C]) 習俗；常規"
+      ],
+      [
+       "justify",
+       "(vt.) 證明……有理；為……辯護"
+      ],
+      [
+       "justification",
+       "(n. [U]) 正當理由"
+      ],
+      [
+       "encounter",
+       "(vt.) 遭遇、遇到（難事或挑戰）；(n. [C]) 相遇；遭遇"
+      ],
+      [
+       "essence",
+       "(n. [U]) 本質"
+      ],
+      [
+       "walk of life",
+       "行業；社會階層"
+      ],
+      [
+       "lay out",
+       "清楚說明"
+      ],
+      [
+       "stem from",
+       "源自；由……造成"
+      ],
+      [
+       "get at",
+       "點出；查明"
+      ],
+      [
+       "strike a chord (with sb.)",
+       "引起（某人的）共鳴"
+      ]
+     ]
+    },
+    {
+     "name": "L2 Battling Fake News: A Critical Mindset",
+     "pairs": [
+      [
+       "define",
+       "(vt.) 解釋；給……下定義"
+      ],
+      [
+       "definition",
+       "(n. [C, U]) 解釋；定義"
+      ],
+      [
+       "misleading",
+       "(adj.) 誤導的"
+      ],
+      [
+       "mislead",
+       "(vt.) 誤導；使誤信"
+      ],
+      [
+       "truthful",
+       "(adj.) 真實的；誠實的"
+      ],
+      [
+       "deceive",
+       "(vt.) 欺騙"
+      ],
+      [
+       "journalism",
+       "(n. [U]) 新聞工作"
+      ],
+      [
+       "journalist",
+       "(n. [C]) 新聞記者"
+      ],
+      [
+       "prior",
+       "(adj.) 先前的；較早的"
+      ],
+      [
+       "political",
+       "(adj.) 政治的；政府的"
+      ],
+      [
+       "politics",
+       "(n. [U]) 政治；政治事務"
+      ],
+      [
+       "politician",
+       "(n. [C]) 從政者；政客"
+      ],
+      [
+       "attempt",
+       "(n. [C]) 試圖；嘗試；(vt.) 嘗試；試圖"
+      ],
+      [
+       "candidate",
+       "(n. [C]) 候選人；申請人"
+      ],
+      [
+       "illustrate",
+       "(vt.) 說明；解釋；加插圖於……；給……做圖表"
+      ],
+      [
+       "illustration",
+       "(n. [C]) 插圖；圖表"
+      ],
+      [
+       "extensive",
+       "(adj.) 廣泛的；廣闊的；廣大的"
+      ],
+      [
+       "extend",
+       "(vt.) 延伸；延長"
+      ],
+      [
+       "extension",
+       "(n. [U, C]) 擴大；延伸"
+      ],
+      [
+       "flawed",
+       "(adj.) 有錯誤的；有缺點的"
+      ],
+      [
+       "shatter",
+       "(vt.) （使希望或信念）破滅；(vt. vi.) （使）破碎"
+      ],
+      [
+       "subsequent",
+       "(adj.) 之後的；隨後的"
+      ],
+      [
+       "mainstream",
+       "(adj.) 主流的；(n. sing.) 主流"
+      ],
+      [
+       "panic",
+       "(n. [U]) 人心惶惶的局面；恐慌；(vi.) 恐慌"
+      ],
+      [
+       "necessity",
+       "(n. [C]) 必需的事物；必需品"
+      ],
+      [
+       "evaluate",
+       "(vt.) 評估；評價"
+      ],
+      [
+       "evaluation",
+       "(n. [C, U]) 評估；評價"
+      ],
+      [
+       "validity",
+       "(n. [U]) 正確性；正當性；（法律上的）有效；合法性"
+      ],
+      [
+       "valid",
+       "(adj.) 有根據的；合理的；（法律上）有效的"
+      ],
+      [
+       "notable",
+       "(adj.) 顯著的；值得注意的"
+      ],
+      [
+       "biography",
+       "(n. [C]) 傳記；傳記作品"
+      ],
+      [
+       "verify",
+       "(vt.) 證實；查核"
+      ],
+      [
+       "verification",
+       "(n. [U]) 證實；證明"
+      ],
+      [
+       "credibility",
+       "(n.[U]) 可信性；可靠性"
+      ],
+      [
+       "credible",
+       "(adj.) 可信的；可靠的"
+      ],
+      [
+       "cite",
+       "(vt.) 引用；引述；提及（原因）；舉出（例子）"
+      ],
+      [
+       "objective",
+       "(adj.) 客觀的；(n. [C]) 目標；目的"
+      ],
+      [
+       "prior to",
+       "在……之前"
+      ],
+      [
+       "stock up",
+       "貯備；備足（某物）"
+      ],
+      [
+       "mistake…for…",
+       "把……錯當成……"
+      ],
+      [
+       "last but not least",
+       "最後但同樣重要的"
+      ],
+      [
+       "fall for",
+       "受……的騙；上……的當"
+      ]
+     ]
+    },
+    {
+     "name": "L3 Formosa: One Name, Two Stories",
+     "pairs": [
+      [
+       "differ",
+       "(vi.) 相異；不同於；不同意；持不同看法"
+      ],
+      [
+       "differentiate",
+       "(vi. vt.) 區分；辨別"
+      ],
+      [
+       "crew",
+       "(n. [C]) （尤指飛機或船的）全體工作人員"
+      ],
+      [
+       "sailor",
+       "(n. [C]) 水手；海員"
+      ],
+      [
+       "sail",
+       "(vi.) （乘船）航行；(n. [C]) 帆"
+      ],
+      [
+       "settle",
+       "(vi. vt.) （尤指作為移民在某地）定居；(vt. vi.) 解決（爭論、分歧）"
+      ],
+      [
+       "settlement",
+       "(n. [C]) （解決紛爭的）協議"
+      ],
+      [
+       "settler",
+       "(n. [C]) 移民；殖民者"
+      ],
+      [
+       "possess",
+       "(vt.) 具有；擁有"
+      ],
+      [
+       "possession",
+       "(n. [U]) 具有；擁有；(n. [C] usually pl.) 私人物品；個人財產"
+      ],
+      [
+       "exceptional",
+       "(adj.) 傑出的；優秀的；特別的；罕見的"
+      ],
+      [
+       "exception",
+       "(n. [U, C]) 例外（的人、事、物）"
+      ],
+      [
+       "strategic",
+       "(adj.) 戰略的；戰略性的"
+      ],
+      [
+       "strategy",
+       "(n. [C]) 策略"
+      ],
+      [
+       "opposite",
+       "(adj. only before noun) 對面的；另一邊的；(adj. usually before noun) 相反的；(prep.) 在……對面"
+      ],
+      [
+       "core",
+       "(n.[C]) （物體的）中心部分；果核；(n. [C]) 核心；最重要的部分；(adj.) 核心的；最重要的"
+      ],
+      [
+       "considerably",
+       "(adv.) 相當大（或多）地；非常"
+      ],
+      [
+       "considerable",
+       "(adj.) 相當大（或多、重要）的"
+      ],
+      [
+       "densely",
+       "(adv.) 密集地"
+      ],
+      [
+       "dense",
+       "(adj.) 密集的；稠密的；濃的；濃重的"
+      ],
+      [
+       "density",
+       "(n. [U]) 密度；濃度"
+      ],
+      [
+       "majestic",
+       "(adj.) 雄偉的；壯觀的"
+      ],
+      [
+       "majesty",
+       "(n. [U]) 雄偉壯觀；莊嚴"
+      ],
+      [
+       "soar",
+       "(vi.) 高聳；聳立；急升；猛增"
+      ],
+      [
+       "valley",
+       "(n. [C]) 山谷；溪谷"
+      ],
+      [
+       "stream",
+       "(n. [C]) 溪；小河；（液、氣）流；(vi.) 流（動）；流出"
+      ],
+      [
+       "stark",
+       "(adj.) （區別）明顯的；鮮明的；簡陋的；毫無裝飾的"
+      ],
+      [
+       "lively",
+       "(adj.) 活躍的；精力充沛的；熱烈的；充滿趣味的"
+      ],
+      [
+       "cattle",
+       "(n. pl.) 牛"
+      ],
+      [
+       "agricultural",
+       "(adj.) 農業的"
+      ],
+      [
+       "exceed",
+       "(vt.) 超過；超過（法律、命令等的）限制"
+      ],
+      [
+       "gorgeous",
+       "(adj.) 絢麗的；美麗的；極好的；很棒的"
+      ],
+      [
+       "lush",
+       "(adj.) 茂盛的；草木繁盛的；優美的；華麗的"
+      ],
+      [
+       "bustling",
+       "(adj.) 繁忙的；熙熙攘攘的"
+      ],
+      [
+       "bustle",
+       "(vi.) 忙碌"
+      ],
+      [
+       "mighty",
+       "(adj.) 巨大的；非凡的；強而有力的"
+      ],
+      [
+       "mountainous",
+       "(adj.) 多山的"
+      ],
+      [
+       "take a look at",
+       "檢視；瞧一瞧"
+      ],
+      [
+       "be worlds apart",
+       "有天壤之別；截然不同"
+      ],
+      [
+       "by contrast",
+       "相比之下"
+      ],
+      [
+       "make up",
+       "形成；構成"
+      ],
+      [
+       "from far and wide",
+       "從四處；從各處"
+      ],
+      [
+       "make for",
+       "促成；造成"
+      ]
+     ]
+    },
+    {
+     "name": "L4 Lab-Grown Meat: To Eat or Not to Eat",
+     "pairs": [
+      [
+       "primitive",
+       "(adj.) 原始的；早期的"
+      ],
+      [
+       "fiber",
+       "(n. [C]) （人、動植物身體組織的）纖維；（織物或繩等的）纖維"
+      ],
+      [
+       "tissue",
+       "(n. [U]) （人、動植物的）組織；(n. [C]) 紙巾；手巾紙"
+      ],
+      [
+       "provoke",
+       "(vt.) 激起；引起"
+      ],
+      [
+       "recent",
+       "(adj.) 最近的；近來的"
+      ],
+      [
+       "substantial",
+       "(adj.) 大量的；重大的"
+      ],
+      [
+       "unethical",
+       "(adj.) 不道德的"
+      ],
+      [
+       "ethical",
+       "(adj.) 道德的"
+      ],
+      [
+       "ethics",
+       "(n. pl.) 道德準則；倫理標準"
+      ],
+      [
+       "torment",
+       "(n. [U]) （尤指精神上的）折磨；痛苦"
+      ],
+      [
+       "livestock",
+       "(n. [U]) 牲畜；家畜"
+      ],
+      [
+       "toll",
+       "(n. [C] usually sing.) （戰爭、災難等造成的）毀壞；傷亡人數"
+      ],
+      [
+       "estimate",
+       "(vt.) 估計；估算；(n. [C]) （對大小、數量、成本等的）估計；估價"
+      ],
+      [
+       "underestimate",
+       "(vt.) 低估"
+      ],
+      [
+       "switch",
+       "(vi. vt.) （使）改變；轉變；(n. [C]) （電路的）開關"
+      ],
+      [
+       "vitamin",
+       "(n. [C]) 維他命"
+      ],
+      [
+       "mineral",
+       "(n. [C]) 礦物質"
+      ],
+      [
+       "concern",
+       "(n. [C, U]) 擔心（的事）；憂慮；(vt.) 讓（某人）擔憂"
+      ],
+      [
+       "concerning",
+       "(prep.) 關於；涉及"
+      ],
+      [
+       "infrastructure",
+       "(n. [U]) 基礎建設"
+      ],
+      [
+       "quantity",
+       "(n. [C]) 數量"
+      ],
+      [
+       "genetically",
+       "(adv.) 由基因決定地"
+      ],
+      [
+       "genetic",
+       "(adj.) 基因的"
+      ],
+      [
+       "gene",
+       "(n. [C]) 基因"
+      ],
+      [
+       "latter",
+       "(n.) （剛提及的兩者中）後者；(adj.) 後者的"
+      ],
+      [
+       "induce",
+       "(vt.) 引起；導致"
+      ],
+      [
+       "allergic",
+       "(adj.) 過敏的"
+      ],
+      [
+       "allergy",
+       "(n. [C]) 過敏反應"
+      ],
+      [
+       "reaction",
+       "(n. [C]) 生理反應；副作用；反應；回應"
+      ],
+      [
+       "react",
+       "(vi.) 起反應；回應"
+      ],
+      [
+       "somewhat",
+       "(adv.) 有點；有幾分"
+      ],
+      [
+       "alter",
+       "(vt. vi.) （使）改變；更動"
+      ],
+      [
+       "suit",
+       "(vt.) 滿足（某人）需要；合（某人）心意"
+      ],
+      [
+       "suitable",
+       "(adj.) 合適的；適宜的"
+      ],
+      [
+       "scale",
+       "(n. [C]) 規模"
+      ],
+      [
+       "comprehensive",
+       "(adj.) 詳盡的；全面的"
+      ],
+      [
+       "have...at heart",
+       "在意；關心"
+      ],
+      [
+       "rest assured",
+       "（強調所言確鑿無誤）儘管放心"
+      ],
+      [
+       "better still",
+       "更好的是；何不"
+      ],
+      [
+       "take a...toll",
+       "造成惡果"
+      ],
+      [
+       "in theory",
+       "理論上；按理說"
+      ],
+      [
+       "at a price",
+       "付出代價"
+      ],
+      [
+       "jump to conclusions",
+       "匆忙下結論；貿然斷定"
+      ],
+      [
+       "keep a(n) (...) eye on…",
+       "照看；留意"
+      ]
+     ]
+    },
+    {
+     "name": "L5 Venice: A Sinking City",
+     "pairs": [
+      [
+       "prominent",
+       "(adj.) 著名的；重要的"
+      ],
+      [
+       "commerce",
+       "(n. [U]) 貿易"
+      ],
+      [
+       "tranquil",
+       "(adj.) 平靜的"
+      ],
+      [
+       "vast",
+       "(adj.) 龐大的；大量的"
+      ],
+      [
+       "literally",
+       "(adv.) 字面上；（用於強調）真正地"
+      ],
+      [
+       "literal",
+       "(adj.) 字面意義的"
+      ],
+      [
+       "tide",
+       "(n. [C, U]) 潮汐"
+      ],
+      [
+       "surge",
+       "(vi.) 湧動；(n. [C]) （感情的）湧現"
+      ],
+      [
+       "likelihood",
+       "(n. [U]) 可能性"
+      ],
+      [
+       "solid",
+       "(adj.) 堅固的；堅硬的"
+      ],
+      [
+       "shift",
+       "(vi. vt.) 移動；(n. [C]) 移動；改變"
+      ],
+      [
+       "beneath",
+       "(prep.) 在……下面"
+      ],
+      [
+       "elevation",
+       "(n. [U, C]) 海拔；(n. [U]) 晉升"
+      ],
+      [
+       "elevate",
+       "(vt.) 提升；提拔"
+      ],
+      [
+       "elevator",
+       "(n. [C]) 電梯"
+      ],
+      [
+       "sustain",
+       "(vt.) 使保持穩定；維持"
+      ],
+      [
+       "accelerate",
+       "(vi. vt.) 加速"
+      ],
+      [
+       "acceleration",
+       "(n. [U, C]) 加速"
+      ],
+      [
+       "contend",
+       "(vi.) 競爭；(vt.) 主張"
+      ],
+      [
+       "fuel",
+       "(n.[C,U]) 燃料；(vt.) 給……添加燃料"
+      ],
+      [
+       "excessive",
+       "(adj.) 過量的；過度的"
+      ],
+      [
+       "melt",
+       "(vi. vt.) 融化"
+      ],
+      [
+       "polar",
+       "(adj.) 極地的"
+      ],
+      [
+       "pole",
+       "(n. [C]) 桿；柱子"
+      ],
+      [
+       "overall",
+       "(adj. only before noun) 整體的；(adv.) 大體上"
+      ],
+      [
+       "confirm",
+       "(vt.) 證實"
+      ],
+      [
+       "incidence",
+       "(n. usually sing.) 發生率"
+      ],
+      [
+       "sweep",
+       "(vi.) 席捲；(vt.) 打掃"
+      ],
+      [
+       "extraordinary",
+       "(adj.) 不平常的；非凡的；意想不到的"
+      ],
+      [
+       "outlook",
+       "(n. usually sing.) 前景"
+      ],
+      [
+       "joint",
+       "(adj.) 聯合的"
+      ],
+      [
+       "curb",
+       "(vt.) 遏止；控制；(n. [C]) 遏止；控制"
+      ],
+      [
+       "acknowledge",
+       "(vt.) 承認"
+      ],
+      [
+       "acknowledgement",
+       "(n. [C, U]) 承認"
+      ],
+      [
+       "generation",
+       "(n. [C]) 世代"
+      ],
+      [
+       "set...apart (from...)",
+       "使……與眾不同"
+      ],
+      [
+       "in consequence",
+       "結果"
+      ],
+      [
+       "contend with",
+       "處理；應付"
+      ],
+      [
+       "result in",
+       "導致"
+      ],
+      [
+       "as a matter of fact",
+       "事實上"
+      ],
+      [
+       "owing to",
+       "因為"
+      ],
+      [
+       "far from",
+       "完全不……"
+      ]
+     ]
+    },
+    {
+     "name": "L6 I Have a Dream",
+     "pairs": [
+      [
+       "march",
+       "(vi.) 遊行示威；遊行抗議；齊步走；行進；(n. [C]) 示威遊行；抗議遊行"
+      ],
+      [
+       "memorial",
+       "(n. [C]) 紀念物；紀念碑；(adj.) 紀念的；悼念的"
+      ],
+      [
+       "outline",
+       "(vt.) 概述；略述；(n. [C, U]) 大綱；概要"
+      ],
+      [
+       "racism",
+       "(n. [U]) 種族主義；種族歧視"
+      ],
+      [
+       "racist",
+       "(n. [C]) 種族主義者"
+      ],
+      [
+       "racial",
+       "(adj.) 種族的"
+      ],
+      [
+       "decisive",
+       "(adj.) 關鍵的；決定性的"
+      ],
+      [
+       "civil",
+       "(adj.) 人民的；國民的"
+      ],
+      [
+       "grant",
+       "(vt.) 授予；准予；(n. [C]) 補助金；撥款"
+      ],
+      [
+       "flame",
+       "(n. [C]) 火焰"
+      ],
+      [
+       "wither",
+       "(vt. vi.) （使）枯萎；（使）乾枯；(vi.) 消逝；萎縮"
+      ],
+      [
+       "captivity",
+       "(n. [U]) 監禁"
+      ],
+      [
+       "captive",
+       "(n. [C]) 俘虜；(adj.) 被囚禁的"
+      ],
+      [
+       "cripple",
+       "(vt.) 使不良於行；使殘廢"
+      ],
+      [
+       "segregation",
+       "(n. [U]) 隔離；分開"
+      ],
+      [
+       "segregate",
+       "(vt.) 隔離；分開"
+      ],
+      [
+       "midst",
+       "(n. [U]) 中間"
+      ],
+      [
+       "exile",
+       "(n. [C]) 流亡者；(n. [U]) 流亡；(vt.) 流放；放逐"
+      ],
+      [
+       "shameful",
+       "(adj.) 可恥的"
+      ],
+      [
+       "shame",
+       "(n. [U]) 羞恥；羞愧；(n. sing.) 令人惋惜或遺憾的事"
+      ],
+      [
+       "fatigue",
+       "(n. [U]) 疲勞"
+      ],
+      [
+       "mobility",
+       "(n.[U]) 流動性；(n. [U]) 活動力"
+      ],
+      [
+       "mobile",
+       "(adj.) 可移動的"
+      ],
+      [
+       "rob",
+       "(vt.) 剝奪；搶劫"
+      ],
+      [
+       "robber",
+       "(n. [C]) 搶犯；強盜"
+      ],
+      [
+       "robbery",
+       "(n. [U, C]) 搶劫"
+      ],
+      [
+       "dignity",
+       "(n. [U]) 自尊；尊嚴；莊重"
+      ],
+      [
+       "oppression",
+       "(n. [U]) 壓迫"
+      ],
+      [
+       "oppress",
+       "(vt.) 壓迫"
+      ],
+      [
+       "vicious",
+       "(adj.) 邪惡的；兇殘的"
+      ],
+      [
+       "symphony",
+       "(n. [C]) 交響樂"
+      ],
+      [
+       "eloquence",
+       "(n. [U]) 雄辯；口才"
+      ],
+      [
+       "eloquent",
+       "(adj.) 雄辯的；有說服力的"
+      ],
+      [
+       "rhetorical",
+       "(adj.) 修辭的"
+      ],
+      [
+       "rhetoric",
+       "(n. [U]) 修辭（學）"
+      ],
+      [
+       "conscience",
+       "(n. [C, U]) 良心；良知"
+      ],
+      [
+       "warrior",
+       "(n. [C]) 戰士"
+      ],
+      [
+       "go down in history",
+       "載入史冊；留名青史"
+      ],
+      [
+       "as long as",
+       "只要"
+      ],
+      [
+       "be heavy with",
+       "充滿"
+      ],
+      [
+       "live out",
+       "實現"
+      ],
+      [
+       "have yet to",
+       "還沒有；尚未"
+      ]
+     ]
+    }
+   ]
+  }
+ ]
 }
