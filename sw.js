@@ -1,7 +1,7 @@
 /* 單字測驗生成器 Service Worker — 離線可用
    HTML 採 network-first（確保更新即時），靜態資源 cache-first，
    跨網域（Gemini / Google）一律走網路、不快取。 */
-const CACHE = 'vqg-v5';
+const CACHE = 'vqg-v6';
 const ASSETS = ['./', './index.html', './manifest.json', './icon.svg'];
 // 只處理本 App 自己路徑下的請求；跨路徑（例如 /grammarpath/ 的課程 JSON）一律走網路、永遠取最新
 const SCOPE_PATH = new URL(self.registration.scope).pathname;
@@ -12,7 +12,8 @@ self.addEventListener('install', e=>{
 
 self.addEventListener('activate', e=>{
   e.waitUntil(
-    caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k))))
+    // 只清自己的舊版快取（vqg-*）。同網域的英語貓咪島（eci-*）等其他 App 的快取絕不能動。
+    caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('vqg-') && k!==CACHE).map(k=>caches.delete(k))))
       .then(()=>self.clients.claim())
   );
 });
