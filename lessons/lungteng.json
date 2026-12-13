@@ -1,5 +1,168 @@
 {
   "publisher": "龍騰",
-  "note": "把各課單字填進 books[].lessons[].words，格式 [英文, 中文]。可交給 Claude 代填，或自行編輯本檔。填好後 push 即生效。",
-  "books": []
+  "source": "龍騰官方 Quizlet（lungtengenglish）",
+  "books": [
+    {
+      "name": "B1 第一冊",
+      "lessons": [
+        {
+          "name": "L1 Firsts in Life",
+          "words": [
+            [
+              "memorable",
+              "難忘的"
+            ],
+            [
+              "memorize",
+              "記憶；記住"
+            ],
+            [
+              "memory",
+              "回憶；記憶；(n. [C, U]) 記憶力；記性"
+            ],
+            [
+              "reply",
+              "回答；回覆；(vi. vt.) 回答；回覆"
+            ],
+            [
+              "yell",
+              "大喊；大吼"
+            ],
+            [
+              "perfect",
+              "完美的"
+            ],
+            [
+              "accidentally",
+              "意外地；不小心地"
+            ],
+            [
+              "accident",
+              "意外；事故"
+            ],
+            [
+              "accidental",
+              "意外的"
+            ],
+            [
+              "failure",
+              "失敗"
+            ],
+            [
+              "recall",
+              "記起；回想起"
+            ],
+            [
+              "presentation",
+              "報告；介紹"
+            ],
+            [
+              "present",
+              "提交；(vt.) 授予；贈送"
+            ],
+            [
+              "skip",
+              "故意不參加；不做（該做的事）；(vt. vi.) 略過；跳過"
+            ],
+            [
+              "ruin",
+              "破壞；毀壞；(n. [U]) 破壞；毀壞"
+            ],
+            [
+              "embarrassed",
+              "尷尬的；難堪的"
+            ],
+            [
+              "embarrassing",
+              "令人尷尬的；令人難堪的"
+            ],
+            [
+              "embarrass",
+              "使尷尬；使難堪"
+            ],
+            [
+              "embarrassment",
+              "尷尬；難堪"
+            ],
+            [
+              "depressed",
+              "沮喪的；消沉的"
+            ],
+            [
+              "depress",
+              "使沮喪；使消沉"
+            ],
+            [
+              "depression",
+              "沮喪；消沉"
+            ],
+            [
+              "upset",
+              "使難過；使沮喪；(adj.) 難過的；沮喪的"
+            ],
+            [
+              "reflect",
+              "認真思考；沉思；(vt.) 映出（影像等）"
+            ],
+            [
+              "reflection",
+              "映出的影像"
+            ],
+            [
+              "remind",
+              "提醒；使想起"
+            ],
+            [
+              "realize",
+              "了解；領悟；(vt.) 實現"
+            ],
+            [
+              "traditional",
+              "傳統的"
+            ],
+            [
+              "tradition",
+              "傳統"
+            ],
+            [
+              "fortunately",
+              "幸運地"
+            ],
+            [
+              "fortunate",
+              "幸運的"
+            ],
+            [
+              "the rest (of)",
+              "其餘（的......）"
+            ],
+            [
+              "in person",
+              "親自"
+            ],
+            [
+              "take...seriously",
+              "認真看待......"
+            ],
+            [
+              "let...down",
+              "讓......失望"
+            ],
+            [
+              "make sure",
+              "確保；確定"
+            ],
+            [
+              "put...first",
+              "認為......最重要"
+            ],
+            [
+              "dress up",
+              "裝扮"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
 }
