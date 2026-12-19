@@ -1,0 +1,310 @@
+{
+"lesson": "B2 R1",
+"topic": "How Do You Take Your Tea, High or Low?",
+"level": "senior high school",
+"vocab": [
+{
+"word": "disagree",
+"stem": "I ______ with you; I think the movie was too long and boring.",
+"answer": "disagree",
+"distractors": [
+"spread",
+"host",
+"include"
+]
+},
+{
+"word": "delightful",
+"stem": "We had a ______ afternoon chatting and drinking tea in the garden.",
+"answer": "delightful",
+"distractors": [
+"restricted",
+"starving",
+"fundamental"
+]
+},
+{
+"word": "typically",
+"stem": "British people ______ drink their tea with milk.",
+"answer": "typically",
+"distractors": [
+"luxuriously",
+"barely",
+"hardly"
+]
+},
+{
+"word": "spread",
+"stem": "The news of the singer's wedding ______ quickly on social media.",
+"answer": "spread",
+"distractors": [
+"disagreed",
+"restricted",
+"invited"
+]
+},
+{
+"word": "host",
+"stem": "As the ______ of the party, Amy greeted every guest at the door.",
+"answer": "host",
+"distractors": [
+"quality",
+"energy",
+"agriculture"
+]
+},
+{
+"word": "quality",
+"stem": "This shop is famous for its high-______ tea leaves.",
+"answer": "quality",
+"distractors": [
+"affair",
+"engagement",
+"agriculture"
+]
+},
+{
+"word": "exquisite",
+"stem": "The museum displays ______ teacups painted by hand with tiny flowers.",
+"answer": "exquisite",
+"distractors": [
+"starving",
+"restricted",
+"fundamental"
+]
+},
+{
+"word": "luxurious",
+"stem": "They stayed in a ______ hotel with a private pool and a view of the sea.",
+"answer": "luxurious",
+"distractors": [
+"starving",
+"typical",
+"restricted"
+]
+},
+{
+"word": "starving",
+"stem": "I skipped lunch, so I'm ______ now. Let's eat!",
+"answer": "starving",
+"distractors": [
+"exquisite",
+"delightful",
+"luxurious"
+]
+},
+{
+"word": "restricted",
+"stem": "Entry to this area is ______ to staff only.",
+"answer": "restricted",
+"distractors": [
+"delightful",
+"exquisite",
+"characteristic"
+]
+}
+],
+"cloze": {
+"passage": "Have you ever [[1]] bubble tea? It is one of Taiwan's most famous drinks. Last weekend, I [[2]] to show them how to make it. I told them that many people in Taiwan [[3]] it as \"pearl milk tea.\"\n\nWe kept the recipe [[4]]: just black tea, milk, sugar, and tapioca balls. Everyone loved the drink, and some of my classmates even [[5]] the recipe.",
+"blanks": [
+{
+"options": [
+"asked for",
+"made it to",
+"heard of",
+"referred to"
+],
+"answer": 2
+},
+{
+"options": [
+"invited some classmates over",
+"asked some classmates for",
+"heard of some classmates",
+"referred to some classmates"
+],
+"answer": 0
+},
+{
+"options": [
+"ask for",
+"hear of",
+"make it to",
+"refer to"
+],
+"answer": 3
+},
+{
+"options": [
+"so simple that",
+"as simple as possible",
+"simple enough to",
+"too simple to"
+],
+"answer": 1
+},
+{
+"options": [
+"referred to",
+"heard of",
+"asked for",
+"made it to"
+],
+"answer": 2
+}
+]
+},
+"fill": {
+"passage": "Many people think that \"high tea\" is a fancy event, with [[1]] teacups, tiny sandwiches, and cakes. In fact, they are thinking of afternoon tea, or \"low tea.\" Afternoon tea started in the 1840s, when a British duchess often felt [[2]] in the afternoon, since dinner was served late. She began inviting friends to enjoy tea and snacks in her home. The custom soon [[3]] among wealthy families and became an elegant social [[4]]. It was called \"low tea\" because guests sat in comfortable, low chairs. High tea, on the other hand, was a meal for working families. After a long day in factories or on farms, workers needed food that gave them [[5]]. They [[6]] ate meat, bread, and potatoes with strong tea at a high dining table. This is why it was called \"high tea.\" Today, the [[7]] difference between the two is often forgotten. Many hotels offer \"high tea\" that is actually [[8]] afternoon tea. Whatever you call it, a good cup of tea and [[9]] company can make any afternoon [[10]].",
+"blanks": [
+{
+"word": "exquisite",
+"form": "exquisite"
+},
+{
+"word": "starving",
+"form": "starving"
+},
+{
+"word": "spread",
+"form": "spread"
+},
+{
+"word": "affair",
+"form": "affair"
+},
+{
+"word": "energy",
+"form": "energy"
+},
+{
+"word": "typically",
+"form": "typically"
+},
+{
+"word": "fundamental",
+"form": "fundamental"
+},
+{
+"word": "luxurious",
+"form": "luxurious"
+},
+{
+"word": "quality",
+"form": "quality"
+},
+{
+"word": "delightful",
+"form": "delightful"
+}
+]
+},
+"struct": {
+"passage": "Tea is one of the most popular drinks in the world, and every culture has its own way of enjoying it. [[1]]\n\nIn Britain, black tea is usually served with milk and sometimes sugar. [[2]]\n\nIn Morocco, green tea is mixed with fresh mint leaves and lots of sugar. [[3]] Serving it to visitors is a sign of friendship and respect.\n\nIn Taiwan, oolong tea is a local favorite. [[4]] Many visitors also enjoy taking tours of tea farms in the mountains.",
+"sentences": [
+"Here are a few examples from around the world.",
+"People have argued for years about whether the milk should go into the cup before or after the tea.",
+"The tea is poured from high above the glass to create a light foam on top.",
+"It is often brewed in small teapots and served in tiny cups so that its aroma can be fully enjoyed."
+]
+},
+"read": {
+"passage": "According to an old Chinese legend, tea was discovered by accident almost 5,000 years ago. The emperor Shen Nong was resting under a tree while his servant boiled drinking water. A few leaves from the tree fell into the pot, turning the water light brown. Curious, the emperor tasted it and found it delightful. That tree, the story says, was a tea plant.\n\nWhether or not the legend is true, tea has been part of Chinese life for thousands of years. It was first used as a medicine, and later it became an everyday drink. Over time, tea culture spread to Japan and Korea, where special tea ceremonies developed.\n\nTea reached Europe in the early 1600s, brought by Dutch traders. At first, it was so expensive that only the rich could afford it. By the 1700s, however, tea had become Britain's national drink. The British later started growing tea in India so they no longer had to buy it from China.\n\nToday, tea is the second most popular drink in the world, after water.",
+"questions": [
+{
+"q": "What is the passage mainly about?",
+"options": [
+"How to make a perfect cup of tea.",
+"The history of tea and how it spread around the world.",
+"The life of the emperor Shen Nong.",
+"Why tea is better than coffee."
+],
+"answer": 1
+},
+{
+"q": "According to the legend, how was tea discovered?",
+"options": [
+"A servant planted a tea tree.",
+"Leaves fell into boiling water by accident.",
+"Dutch traders brought it to China.",
+"A doctor used it as medicine."
+],
+"answer": 1
+},
+{
+"q": "In paragraph 3, the word \"afford\" is closest in meaning to ______.",
+"options": [
+"have enough money to buy",
+"grow",
+"dislike",
+"sell"
+],
+"answer": 0
+},
+{
+"q": "Why did the British start growing tea in India?",
+"options": [
+"Because tea grew better in Britain.",
+"Because Indian people asked them to.",
+"Because tea had become too cheap.",
+"Because they wanted to stop depending on China for tea."
+],
+"answer": 3
+}
+]
+},
+"mixed": {
+"title": "Afternoon Tea at the Rosewood Hotel",
+"text": "Enjoy a delightful afternoon at the Rosewood Hotel! Our afternoon tea is served daily from 2:30 to 5:00 p.m. in the Garden Lounge. Each set includes a pot of tea of your choice, three kinds of small sandwiches, freshly baked scones with cream and jam, and a selection of exquisite cakes. The price is NT$1,280 for two people. Children under six can join for free. Because seating is restricted, reservations must be made at least two days in advance. Guests are kindly asked to avoid wearing sportswear. Special vegetarian sets are available upon request.",
+"multi": {
+"q": "Which of the following are TRUE?",
+"options": [
+"Afternoon tea is served every day.",
+"The set price is for one person.",
+"Reservations must be made in advance.",
+"Children under twelve can join for free.",
+"Guests are encouraged to wear sportswear."
+],
+"answers": [
+0,
+2
+]
+},
+"fill": {
+"items": [
+{
+"sentence": "Afternoon tea is served in the Garden ______.",
+"answer": "Lounge"
+},
+{
+"sentence": "Each set includes freshly baked ______ with cream and jam.",
+"answer": "scones"
+},
+{
+"sentence": "Because seating is ______, reservations are required.",
+"answer": "restricted"
+}
+]
+},
+"short": {
+"q": "How much does an afternoon tea set cost?",
+"answer": "NT$1,280 for two people."
+}
+},
+"trans": [
+{
+"zh": "我們邀請鄰居到家裡來喝下午茶。",
+"en": "We invited our neighbors over for afternoon tea.",
+"keys": [
+"invite someone over"
+]
+},
+{
+"zh": "請盡可能早點到達。",
+"en": "Please arrive as early as possible.",
+"keys": [
+"as…as possible"
+]
+}
+]
+}

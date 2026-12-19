@@ -1,0 +1,312 @@
+{
+"lesson": "B2 L1",
+"topic": "The Heart of a Champion",
+"level": "senior high school",
+"vocab": [
+{
+"word": "dedicate",
+"stem": "Mother Teresa ______ her life to helping the poor and the sick.",
+"answer": "dedicated",
+"distractors": [
+"collapsed",
+"struggled",
+"injured"
+]
+},
+{
+"word": "injury",
+"stem": "Because of a knee ______, the player had to miss the rest of the season.",
+"answer": "injury",
+"distractors": [
+"pride",
+"medal",
+"courage"
+]
+},
+{
+"word": "succeed",
+"stem": "If you keep practicing, you will ______ in the end.",
+"answer": "succeed",
+"distractors": [
+"collapse",
+"admire",
+"dedicate"
+]
+},
+{
+"word": "painful",
+"stem": "Breaking up with her boyfriend was a ______ experience for Lisa.",
+"answer": "painful",
+"distractors": [
+"medical",
+"proud",
+"immediate"
+]
+},
+{
+"word": "immediately",
+"stem": "When the fire alarm rang, everyone left the building ______.",
+"answer": "immediately",
+"distractors": [
+"painfully",
+"proudly",
+"emotionally"
+]
+},
+{
+"word": "collapse",
+"stem": "The old bridge ______ during the strong earthquake.",
+"answer": "collapsed",
+"distractors": [
+"succeeded",
+"admired",
+"dedicated"
+]
+},
+{
+"word": "courage",
+"stem": "It took great ______ for her to speak in front of the whole school.",
+"answer": "courage",
+"distractors": [
+"injury",
+"staff",
+"medal"
+]
+},
+{
+"word": "struggle",
+"stem": "The old man ______ up the steep hill with a heavy bag on his back.",
+"answer": "struggled",
+"distractors": [
+"admired",
+"dedicated",
+"injured"
+]
+},
+{
+"word": "emotional",
+"stem": "The singer became ______ and started to cry while thanking her fans.",
+"answer": "emotional",
+"distractors": [
+"medical",
+"successful",
+"immediate"
+]
+},
+{
+"word": "admire",
+"stem": "I ______ my grandmother for her kindness and strength.",
+"answer": "admire",
+"distractors": [
+"collapse",
+"struggle",
+"injure"
+]
+}
+],
+"cloze": {
+"passage": "Since she was ten, Mia [[1]] becoming a professional dancer. She practiced for hours every day. Last year, however, she hurt her ankle and had to stop dancing for six months.\n\nDuring that hard time, her family's love [[2]]. When she returned to the stage, she was nervous, but the music started to [[3]], and she danced better than ever. At the end, the whole audience [[4]] and clapped. Mia's story [[5]] people who are facing difficulties.",
+"blanks": [
+{
+"options": [
+"had her heart set on",
+"had a change of heart",
+"took heart from",
+"lost heart in"
+],
+"answer": 0
+},
+{
+"options": [
+"carried her away",
+"carried her through",
+"carried her out",
+"carried her off"
+],
+"answer": 1
+},
+{
+"options": [
+"slow down",
+"calm down",
+"speed up",
+"break up"
+],
+"answer": 2
+},
+{
+"options": [
+"fell to their knees",
+"took their seats",
+"turned their backs",
+"rose to their feet"
+],
+"answer": 3
+},
+{
+"options": [
+"is an inspiration to",
+"is a threat to",
+"is a burden to",
+"is a stranger to"
+],
+"answer": 0
+}
+]
+},
+"fill": {
+"passage": "At the 1992 Olympics in Barcelona, British runner Derek Redmond was one of the favorites in the 400-meter race. He had worked hard for years and was hoping to win a [[1]]. Halfway through the semi-final, however, he suddenly felt a sharp [[2]] in his leg and fell to the track. He had torn a muscle. [[3]] staff rushed toward him with a stretcher, but Derek refused to give up. With great [[4]], he got up and began hopping toward the finish line. Every step was [[5]]. Then a man pushed past the security guards and ran onto the track. It was Derek's father. He put his arm around his son and said, \"We started this together, and we'll finish it together.\" Leaning on his father for [[6]], Derek [[7]] the rest of the way. The crowd of 65,000 stood and cheered. Many people watching were so [[8]] that they cried. Derek did not win a medal that day, but he won the [[9]] and [[10]] of millions of people around the world.",
+"blanks": [
+{
+"word": "medal",
+"form": "medal"
+},
+{
+"word": "pain",
+"form": "pain"
+},
+{
+"word": "medical",
+"form": "Medical"
+},
+{
+"word": "courage",
+"form": "courage"
+},
+{
+"word": "painful",
+"form": "painful"
+},
+{
+"word": "support",
+"form": "support"
+},
+{
+"word": "struggle",
+"form": "struggled"
+},
+{
+"word": "emotional",
+"form": "emotional"
+},
+{
+"word": "respect",
+"form": "respect"
+},
+{
+"word": "admiration",
+"form": "admiration"
+}
+]
+},
+"struct": {
+"passage": "Sports injuries are common, but many of them can be prevented. [[1]]\n\nFirst, always warm up before exercising. [[2]] Light jogging and stretching for ten minutes are usually enough.\n\nSecond, use the right equipment. [[3]] For example, running in old, worn-out shoes can hurt your knees and ankles.\n\nFinally, listen to your body. [[4]] Resting for a few days is much better than missing a whole season because of a serious injury.",
+"sentences": [
+"Here are a few simple tips to keep you safe.",
+"Warm muscles are less likely to be injured than cold ones.",
+"Shoes, helmets, and pads should fit well and be in good condition.",
+"If you feel pain, stop immediately instead of trying to play through it."
+]
+},
+"read": {
+"passage": "Every four years, thousands of athletes with physical disabilities compete in the Paralympic Games. Few people know, however, that the event began in a hospital.\n\nAfter World War II, many soldiers returned home with serious spinal injuries. At that time, most doctors believed that such patients had little hope of living a normal life. Dr. Ludwig Guttmann, who worked at Stoke Mandeville Hospital in England, disagreed. He believed that sports could help patients build strength, confidence, and a sense of pride.\n\nOn the opening day of the 1948 London Olympics, Guttmann held a small archery competition for 16 patients in wheelchairs. The event was a success, and it was held again each year, with more sports and more countries taking part. In 1960, the games were held in Rome after the Olympics, and these are now remembered as the first Paralympic Games.\n\nToday, the Paralympics include more than 20 sports and attract athletes from over 160 countries. They show the world that a disability does not have to stop anyone from becoming a champion.",
+"questions": [
+{
+"q": "What is the passage mainly about?",
+"options": [
+"How to treat spinal injuries.",
+"How the Paralympic Games began and developed.",
+"Why archery is popular in England.",
+"The history of the London Olympics."
+],
+"answer": 1
+},
+{
+"q": "What did Dr. Guttmann believe?",
+"options": [
+"Patients should stay in bed as much as possible.",
+"Only soldiers should play sports.",
+"Sports could help patients build strength and confidence.",
+"The Olympics should be held in hospitals."
+],
+"answer": 2
+},
+{
+"q": "In paragraph 3, the word \"it\" in \"it was held again each year\" refers to ______.",
+"options": [
+"the archery competition",
+"the London Olympics",
+"the hospital",
+"the opening day"
+],
+"answer": 0
+},
+{
+"q": "What does the last paragraph suggest?",
+"options": [
+"The Paralympics have become smaller over time.",
+"Only a few countries join the Paralympics.",
+"Most Paralympic athletes are doctors.",
+"People with disabilities can also achieve great success in sports."
+],
+"answer": 3
+}
+]
+},
+"mixed": {
+"title": "School Sports Day: Volunteers Needed",
+"text": "Our annual Sports Day will be held on Saturday, November 16. We need student volunteers to help make the day a success! Volunteers can work at the information desk, help set up equipment, keep scores, or assist the medical staff at the first-aid tent. All volunteers must attend a one-hour meeting on November 12 at 4 p.m. in the gym. Volunteers will receive a free T-shirt and lunch on Sports Day. Please note that volunteers cannot take part in any races. If you are interested, please sign up with your class leader by November 8.",
+"multi": {
+"q": "Which of the following are TRUE?",
+"options": [
+"Volunteers may help the medical staff.",
+"Volunteers can also run in races.",
+"Volunteers must attend a meeting on November 12.",
+"Volunteers will be paid for their work.",
+"Sports Day will be held on November 8."
+],
+"answers": [
+0,
+2
+]
+},
+"fill": {
+"items": [
+{
+"sentence": "Volunteers can help the medical staff at the first-aid ______.",
+"answer": "tent"
+},
+{
+"sentence": "The meeting will be held in the ______.",
+"answer": "gym"
+},
+{
+"sentence": "Volunteers will receive a free ______ and lunch.",
+"answer": "T-shirt"
+}
+]
+},
+"short": {
+"q": "Who should students sign up with?",
+"answer": "Their class leader."
+}
+},
+"trans": [
+{
+"zh": "他跌倒後立刻站了起來，繼續跑完比賽。",
+"en": "After he fell, he immediately rose to his feet and finished the race.",
+"keys": [
+"immediately",
+"rise to one’s feet"
+]
+},
+{
+"zh": "家人的支持幫助她度過了最困難的時期。",
+"en": "Her family's support carried her through the hardest time.",
+"keys": [
+"support",
+"carry...through"
+]
+}
+]
+}
