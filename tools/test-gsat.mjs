@@ -3,8 +3,9 @@
 //   node tools/test-gsat.mjs                     離線檢查（詞性、詞形、洗牌、配分）
 //   node tools/test-gsat.mjs --live [--out f]   另外用 GEMINI_API_KEY 實際生成各題型並驗證
 //   node tools/test-gsat.mjs --mock              用 tools/gsat-mock.js 的模擬回應跑完整驗證流程（不需金鑰）
+//   node tools/test-gsat.mjs --bank              檢查 lessons/gsat/ 全部預製題庫（格式、題數、用字都在該課單字表）
 //   --model gemini-2.5-flash-lite  換模型；--lesson "B3 L7" 換課
-import { readFileSync, writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 import vm from "node:vm";
@@ -82,6 +83,54 @@ assert.equal(pts.reduce((s, x) => s + x, 0), 100);
 same(pts.slice(0, 10), Array(10).fill(2));
 assert.equal(G.allocWeighted(37, [2, 2, 3, 8]).reduce((s, x) => s + x, 0), 37);
 console.log(`離線檢查通過（${les.name}，${words.length} 字，詞性全數有標記）`);
+
+/* ---------- 預製題庫檢查（--bank） ---------- */
+if (process.argv.includes("--bank")) {
+  const dir = join(root, "lessons/gsat");
+  const files = readdirSync(dir).filter(f => /^B\d-[LR]\d+\.json$/.test(f)).sort();
+  const index = JSON.parse(readFileSync(join(dir, "index.json"), "utf8"));
+  const ids = index.lessons.map(l => l.id).sort();
+  same(ids, files.map(f => f.replace(".json", "")), "index.json 與題庫檔案不一致");
+  const FULL = { vocab: 10, cloze: 5, fill: 10, struct: 4, read: 4, mixed: 3, trans: 2 };
+  const stem = w => w.toLowerCase().replace(/(e|y)$/, "");
+  const wc = t => String(t).replace(/\[\[\d+\]\]/g, "x").split(/\s+/).filter(Boolean).length;
+  let errors = 0;
+  for (const f of files) {
+    const [bk, un] = f.replace(".json", "").split("-");
+    const L = lt.books.find(b => b.name.startsWith(bk)).lessons.find(l => l.name.startsWith(un + " "));
+    const lw = new Set(L.words.map(w => w[0].toLowerCase()));
+    const b = JSON.parse(readFileSync(join(dir, f), "utf8"));
+    const err = [], warn = [];
+    let r;
+    try { r = G.fromBank(b, FULL); } catch (e) { err.push(e.message); }
+    if (r) {
+      const c = r.content;
+      Object.entries(FULL).forEach(([k, n]) => { if (!c[k]) err.push("缺 " + k); });
+      if (c.vocab && c.vocab.length !== 10) err.push(`詞彙題 ${c.vocab.length} 題`);
+      if (c.cloze && c.cloze.blanks.length !== 5) err.push(`綜合測驗 ${c.cloze.blanks.length} 格`);
+      if (c.fill && c.fill.forms.length !== 10) err.push(`文意選填 ${c.fill.forms.length} 格`);
+      if (c.read && c.read.questions.length !== 4) err.push(`閱讀 ${c.read.questions.length} 題`);
+      if (r.notes.length) err.push(r.notes.join("；"));
+    }
+    const vw = (b.vocab || []).map(v => String(v.word).toLowerCase());
+    if (new Set(vw).size !== vw.length) err.push("詞彙題目標字重複");
+    (b.vocab || []).forEach(v => {
+      if (!lw.has(String(v.word).toLowerCase())) err.push(`詞彙題 ${v.word} 不在本課單字表`);
+      if (!String(v.answer).toLowerCase().startsWith(stem(v.word).slice(0, 4))) warn.push(`詞彙題 ${v.word}→${v.answer} 詞形請確認`);
+      const out = v.distractors.filter(d => !lw.has(d.toLowerCase()) && ![...lw].some(w => d.toLowerCase().startsWith(stem(w).slice(0, 5))));
+      if (out.length) warn.push(`詞彙題 ${v.word} 誘答非本課字：${out.join(",")}`);
+    });
+    (b.fill ? b.fill.blanks : []).forEach(x => { if (!lw.has(String(x.word).toLowerCase())) err.push(`文意選填 ${x.word} 不在本課單字表`); });
+    const fw = (b.fill ? b.fill.blanks : []).map(x => String(x.word).toLowerCase());
+    if (new Set(fw).size !== fw.length) err.push("文意選填用字重複");
+    (b.trans || []).forEach(t => t.keys.forEach(k => { if (!lw.has(k.toLowerCase())) warn.push(`中譯英重點 ${k} 不在本課單字表`); }));
+    const lens = ["cloze", "fill", "struct", "read"].map(k => b[k] ? `${k}${wc(b[k].passage)}` : "").join(" ") + (b.mixed ? ` mixed${wc(b.mixed.text)}` : "");
+    errors += err.length;
+    console.log(`${err.length ? "✗" : "✓"} ${f.padEnd(11)} 字數 ${lens}${err.length ? "\n    錯誤：" + err.join("；") : ""}${warn.length ? "\n    提醒：" + warn.join("；") : ""}`);
+  }
+  console.log(`題庫 ${files.length} 課，錯誤 ${errors} 項`);
+  process.exit(errors ? 1 : 0);
+}
 
 /* ---------- 實際呼叫 Gemini（--live）或模擬回應（--mock） ---------- */
 const MOCK = process.argv.includes("--mock");

@@ -1,8 +1,52 @@
 {
  "lessons": [
   {
+   "id": "B3-L1",
+   "name": "B3 L1 The Day I Broke the Rules"
+  },
+  {
+   "id": "B3-L2",
+   "name": "B3 L2 The Marshmallow Challenge: A Lesson in Keeping It Simple"
+  },
+  {
+   "id": "B3-L3",
+   "name": "B3 L3 Prometheus: The Champion of Humankind"
+  },
+  {
+   "id": "B3-R1",
+   "name": "B3 R1 3D Printing: Imagination Is the Only Limit"
+  },
+  {
+   "id": "B3-L4",
+   "name": "B3 L4 Day of the Dead: A Joyous Celebration of Death"
+  },
+  {
+   "id": "B3-L5",
+   "name": "B3 L5 Kyoto: The Heart of Japan"
+  },
+  {
+   "id": "B3-L6",
+   "name": "B3 L6 The Country of the Blind"
+  },
+  {
+   "id": "B3-R2",
+   "name": "B3 R2 The Mystery of the Disappearing Bees"
+  },
+  {
    "id": "B3-L7",
    "name": "B3 L7 Bodies Speak Louder Than Words"
+  },
+  {
+   "id": "B3-L8",
+   "name": "B3 L8 Elephant Abuse: The Thai Tourism Industry's Dark Secret"
+  },
+  {
+   "id": "B3-L9",
+   "name": "B3 L9 Mazu Mania: A Great Pilgrimage That Unifies the People"
+  },
+  {
+   "id": "B3-R3",
+   "name": "B3 R3 Fast Fashion, but at What Cost?"
   }
  ]
 }
