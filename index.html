@@ -1479,10 +1479,15 @@ Return ONLY a JSON array with one item per word, in the same order, no markdown 
       try{
         await ensureAiBank(words, $('level').value);
       }catch(err){
-        status.className='status err';
-        status.textContent='AI 生成失敗（'+err.message+'）。請確認 Gemini 金鑰與網路，或改用「自己輸入」模式。';
         $('genBtn').disabled=false; $('reshuffleBtn').disabled=false;
-        return;
+        // 金鑰失效／額度用完：自動改走「貼到 AI 聊天」，不讓第二大題空白
+        const missing = words.filter(w=>!hasSentence(w));
+        if(missing.length){
+          openSentPaste(missing);
+          status.className='status err';
+          status.textContent='Gemini 金鑰無法使用（'+err.message+'），已改用「貼到 AI 聊天」：請依視窗步驟替 '+missing.length+' 個字補例句。';
+          return;
+        }
       }
       $('genBtn').disabled=false; $('reshuffleBtn').disabled=false;
     }
