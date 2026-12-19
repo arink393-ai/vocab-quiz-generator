@@ -1,6 +1,54 @@
 {
  "lessons": [
   {
+   "id": "B1-L1",
+   "name": "B1 L1 Firsts in Life"
+  },
+  {
+   "id": "B1-L2",
+   "name": "B1 L2 Goodbye, John"
+  },
+  {
+   "id": "B1-L3",
+   "name": "B1 L3 Do Animals Sleep like You and Me?"
+  },
+  {
+   "id": "B1-R1",
+   "name": "B1 R1 When Shocked in Rome"
+  },
+  {
+   "id": "B1-L4",
+   "name": "B1 L4 Sniffing Out More Than Just Bones"
+  },
+  {
+   "id": "B1-L5",
+   "name": "B1 L5 The Life of a Plastic Bag"
+  },
+  {
+   "id": "B1-L6",
+   "name": "B1 L6 Built for Freedom: The Statue of Liberty"
+  },
+  {
+   "id": "B1-R2",
+   "name": "B1 R2 Having Fun with Change"
+  },
+  {
+   "id": "B1-L7",
+   "name": "B1 L7 From Trash to Triumph"
+  },
+  {
+   "id": "B1-L8",
+   "name": "B1 L8 Convenience Stores: Where Our Wallets Are Always Open"
+  },
+  {
+   "id": "B1-L9",
+   "name": "B1 L9 Fighting for or against Graffiti"
+  },
+  {
+   "id": "B1-R3",
+   "name": "B1 R3 An Island's Beauty, an Islander's Duty"
+  },
+  {
    "id": "B3-L1",
    "name": "B3 L1 The Day I Broke the Rules"
   },

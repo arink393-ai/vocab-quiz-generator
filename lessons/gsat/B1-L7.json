@@ -1,0 +1,312 @@
+{
+"lesson": "B1 L7",
+"topic": "From Trash to Triumph",
+"level": "senior high school",
+"vocab": [
+{
+"word": "apply",
+"stem": "My sister plans to ______ for a summer job at the bookstore.",
+"answer": "apply",
+"distractors": [
+"dazzle",
+"pursue",
+"receive"
+]
+},
+{
+"word": "instrument",
+"stem": "The piano is my favorite musical ______.",
+"answer": "instrument",
+"distractors": [
+"application",
+"determination",
+"scream"
+]
+},
+{
+"word": "barely",
+"stem": "He was so tired that he could ______ keep his eyes open.",
+"answer": "barely",
+"distractors": [
+"somehow",
+"overseas",
+"faithfully"
+]
+},
+{
+"word": "invaluable",
+"stem": "Her advice was ______ to me when I was preparing for the interview.",
+"answer": "invaluable",
+"distractors": [
+"dizzy",
+"bare",
+"faithful"
+]
+},
+{
+"word": "encourage",
+"stem": "My parents always ______ me to try new things.",
+"answer": "encourage",
+"distractors": [
+"discourage",
+"dazzle",
+"determine"
+]
+},
+{
+"word": "dazzle",
+"stem": "The young dancer ______ the audience with her amazing moves.",
+"answer": "dazzled",
+"distractors": [
+"discouraged",
+"applied",
+"pursued"
+]
+},
+{
+"word": "potential",
+"stem": "The coach saw great ______ in the young player and gave him extra training.",
+"answer": "potential",
+"distractors": [
+"scream",
+"concert",
+"application"
+]
+},
+{
+"word": "dizzy",
+"stem": "After spinning around ten times, I felt so ______ that I had to sit down.",
+"answer": "dizzy",
+"distractors": [
+"invaluable",
+"faithful",
+"bare"
+]
+},
+{
+"word": "determination",
+"stem": "With hard work and ______, she finally passed the exam after three tries.",
+"answer": "determination",
+"distractors": [
+"concert",
+"instrument",
+"scream"
+]
+},
+{
+"word": "pursue",
+"stem": "After college, he moved to Paris to ______ a career in fashion.",
+"answer": "pursue",
+"distractors": [
+"dazzle",
+"discourage",
+"scream"
+]
+}
+],
+"cloze": {
+"passage": "My cousin Ben has always loved drawing. He spends hours every day [[1]] new ideas. His parents worried that he couldn't [[2]] as an artist, but Ben never gave up.\n\nLast month, his first comic book was published, and [[3]] it came out, it sold out. He has received [[4]] letters from readers. Now, he is [[5]] writing his second book.",
+"blanks": [
+{
+"options": [
+"looking for",
+"looking after",
+"looking into",
+"looking down on"
+],
+"answer": 0
+},
+{
+"options": [
+"make a mistake",
+"make a living",
+"make a wish",
+"make a decision"
+],
+"answer": 1
+},
+{
+"options": [
+"as long as",
+"as far as",
+"as soon as",
+"as well as"
+],
+"answer": 2
+},
+{
+"options": [
+"a few",
+"plenty",
+"tons of",
+"a little of"
+],
+"answer": 2
+},
+{
+"options": [
+"looking forward to",
+"getting rid of",
+"running out of",
+"coming up with"
+],
+"answer": 0
+}
+]
+},
+"fill": {
+"passage": "Cateura is a poor town in Paraguay built next to a huge landfill. Many families there [[1]] make a living by collecting trash that can be sold. For children in Cateura, a musical [[2]] was something they could only dream of, because a violin cost more than a family's house. Then a music teacher came up with a creative idea. With the help of a local trash picker, he began making instruments out of trash. Old oil cans became violins, and water pipes became flutes. [[3]], these instruments produced beautiful music. The teacher gave the children lessons and [[4]] them to practice every day. The Recycled Orchestra was born. A documentary about the orchestra made them famous, and they soon [[5]] invitations to perform [[6]]. At their [[7]], the young musicians [[8]] audiences around the world. The orchestra has shown that every child has [[9]], no matter where they come from. It has also taught the children an [[10]] lesson: with hard work, beautiful things can come out of trash.",
+"blanks": [
+{
+"word": "barely",
+"form": "barely"
+},
+{
+"word": "instrument",
+"form": "instrument"
+},
+{
+"word": "somehow",
+"form": "Somehow"
+},
+{
+"word": "encourage",
+"form": "encouraged"
+},
+{
+"word": "receive",
+"form": "received"
+},
+{
+"word": "overseas",
+"form": "overseas"
+},
+{
+"word": "concert",
+"form": "concerts"
+},
+{
+"word": "dazzle",
+"form": "dazzled"
+},
+{
+"word": "potential",
+"form": "potential"
+},
+{
+"word": "invaluable",
+"form": "invaluable"
+}
+]
+},
+"struct": {
+"passage": "Making musical instruments out of trash is not as easy as it sounds. [[1]]\n\nFirst, the makers search the landfill for useful materials. [[2]] Old forks, coins, and bottle caps are also collected for smaller parts.\n\nNext, they shape and put the pieces together. [[3]] This process requires patience and skill, since even a small mistake can ruin the sound.\n\nFinally, the instruments are tested by the musicians. [[4]] Only when the sound is right are the instruments ready to be played on stage.",
+"sentences": [
+"It takes a lot of time, creativity, and careful work.",
+"They look for things like oil cans, wooden boxes, and water pipes.",
+"For example, an oil can may be cut and joined to a wooden neck to make a violin.",
+"If an instrument does not sound right, the makers adjust it again and again."
+]
+},
+"read": {
+"passage": "Before the Recycled Orchestra became famous, very few people had heard of Cateura. The town's main industry was collecting and selling recyclable trash, and many children had to work instead of going to school. Life was hard, and hope seemed far away.\n\nFor these children, joining the orchestra changed everything. Practicing music gave them a reason to stay in school and keep away from trouble on the streets. They learned to work as a team, to listen to each other, and to keep going even when a piece was difficult. Many said that music made them feel proud for the first time in their lives.\n\nAs the orchestra became well known, it received donations that helped improve life in the town. Some members later went on to study music at university, something no one in their families had ever done before.\n\nThe orchestra's director often says that the world sends them trash, but they send back music. The story of Cateura reminds us that people, like trash, should never be judged only by where they come from.",
+"questions": [
+{
+"q": "What is the passage mainly about?",
+"options": [
+"How to recycle trash at home.",
+"How the orchestra changed the lives of children in Cateura.",
+"Why Cateura has a large landfill.",
+"How to become a music director."
+],
+"answer": 1
+},
+{
+"q": "According to the passage, what did the children learn from the orchestra?",
+"options": [
+"How to sell trash for more money.",
+"How to build houses.",
+"How to work as a team and keep going.",
+"How to speak English."
+],
+"answer": 2
+},
+{
+"q": "In paragraph 3, the word \"donations\" is closest in meaning to ______.",
+"options": [
+"gifts of money or help",
+"difficult problems",
+"musical performances",
+"school lessons"
+],
+"answer": 0
+},
+{
+"q": "What does the director mean by \"the world sends them trash, but they send back music\"?",
+"options": [
+"The orchestra sells its instruments around the world.",
+"The town wants other countries to stop sending trash.",
+"Musicians in Cateura do not like trash.",
+"They turn something unwanted into something beautiful."
+],
+"answer": 3
+}
+]
+},
+"mixed": {
+"title": "Join Our School Orchestra!",
+"text": "Do you play a musical instrument, or would you like to learn one? The school orchestra is looking for new members! We practice every Tuesday and Thursday from 4:30 to 6:00 p.m. in the music room. Beginners are welcome; experienced members will teach you the basics. The school can lend violins and cellos to students who do not have their own, but you must take good care of them. This year, we will perform at the school anniversary concert in December. To apply, please fill out an application form and give it to Mr. Wang by September 15. We look forward to making music with you!",
+"multi": {
+"q": "Which of the following are TRUE about the orchestra?",
+"options": [
+"Beginners can join the orchestra.",
+"Members practice every day.",
+"The school can lend some instruments.",
+"Students must buy their own violins.",
+"The concert will be held in September."
+],
+"answers": [
+0,
+2
+]
+},
+"fill": {
+"items": [
+{
+"sentence": "The orchestra practices in the ______ room.",
+"answer": "music"
+},
+{
+"sentence": "The school can lend violins and ______ to students.",
+"answer": "cellos"
+},
+{
+"sentence": "Students should give an ______ form to Mr. Wang.",
+"answer": "application"
+}
+]
+},
+"short": {
+"q": "When will the orchestra perform this year?",
+"answer": "At the school anniversary concert in December."
+}
+},
+"trans": [
+{
+"zh": "我很期待下週的音樂會。",
+"en": "I am looking forward to the concert next week.",
+"keys": [
+"look forward to",
+"concert"
+]
+},
+{
+"zh": "只要有決心，你就能追求自己的夢想。",
+"en": "With determination, you can pursue your dreams.",
+"keys": [
+"determination",
+"pursue"
+]
+}
+]
+}

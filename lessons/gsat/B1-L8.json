@@ -1,0 +1,311 @@
+{
+"lesson": "B1 L8",
+"topic": "Convenience Stores: Where Our Wallets Are Always Open",
+"level": "senior high school",
+"vocab": [
+{
+"word": "familiar",
+"stem": "The song sounds ______; I think I've heard it somewhere before.",
+"answer": "familiar",
+"distractors": [
+"visible",
+"profitable",
+"aware"
+]
+},
+{
+"word": "strategy",
+"stem": "Our team needs a new ______ to win the next game.",
+"answer": "strategy",
+"distractors": [
+"impulse",
+"customer",
+"profit"
+]
+},
+{
+"word": "visible",
+"stem": "On a clear day, the mountains are ______ from the top of the building.",
+"answer": "visible",
+"distractors": [
+"familiar",
+"clever",
+"eventual"
+]
+},
+{
+"word": "purchase",
+"stem": "You can ______ tickets online or at the station.",
+"answer": "purchase",
+"distractors": [
+"display",
+"aim",
+"trap"
+]
+},
+{
+"word": "profitable",
+"stem": "Selling coffee turned out to be very ______ for the small shop.",
+"answer": "profitable",
+"distractors": [
+"visible",
+"similar",
+"aware"
+]
+},
+{
+"word": "display",
+"stem": "The museum ______ paintings by famous artists from around the world.",
+"answer": "displays",
+"distractors": [
+"purchases",
+"aims",
+"traps"
+]
+},
+{
+"word": "customer",
+"stem": "The store gives every ______ a free cookie on its birthday.",
+"answer": "customer",
+"distractors": [
+"strategy",
+"impulse",
+"advantage"
+]
+},
+{
+"word": "eventually",
+"stem": "After waiting for two hours, we ______ got a table at the popular restaurant.",
+"answer": "eventually",
+"distractors": [
+"similarly",
+"barely",
+"cleverly"
+]
+},
+{
+"word": "aware",
+"stem": "Many people are not ______ of how much sugar is in their drinks.",
+"answer": "aware",
+"distractors": [
+"familiar",
+"visible",
+"profitable"
+]
+},
+{
+"word": "clever",
+"stem": "It was a ______ idea to put the candy next to the cash register.",
+"answer": "clever",
+"distractors": [
+"aware",
+"visible",
+"similar"
+]
+}
+],
+"cloze": {
+"passage": "A new bubble tea shop opened near our school last week. On the first day, hundreds of students [[1]] to buy drinks. The shop [[2]] with a special offer: buy one, get one free.\n\nMany students wanted to [[3]] the deal. However, people who drink too much sugar [[4]] gain weight. So, I only bought one cup and kept my wallet out of [[5]] after that.",
+"blanks": [
+{
+"options": [
+"lined up",
+"gave up",
+"set up",
+"showed off"
+],
+"answer": 0
+},
+{
+"options": [
+"took off",
+"started off",
+"turned off",
+"paid off"
+],
+"answer": 1
+},
+{
+"options": [
+"take care of",
+"take part in",
+"take advantage of",
+"take place"
+],
+"answer": 2
+},
+{
+"options": [
+"are used to",
+"are aware of",
+"are familiar with",
+"are likely to"
+],
+"answer": 3
+},
+{
+"options": [
+"reach",
+"sight",
+"touch",
+"mind"
+],
+"answer": 0
+}
+]
+},
+"fill": {
+"passage": "Have you ever gone into a convenience store to buy a bottle of water and come out with a bag full of snacks? If so, you are not alone. Convenience stores use many [[1]] tricks to make [[2]] spend more money. One common [[3]] is to put popular items, such as drinks and lunch boxes, at the back of the store. To reach them, you must walk past many other products. Another trick is to [[4]] candy, gum, and other small items right next to the cash register, where they are easily [[5]]. While you wait to pay, you may suddenly feel the [[6]] to [[7]] one. These are known as [[8]] buys. Stores also offer special deals, such as \"buy two, get the second at half price.\" These deals are often [[9]] at people who are in a hurry and do not think carefully. Being [[10]] of these tricks can help you save money.",
+"blanks": [
+{
+"word": "clever",
+"form": "clever"
+},
+{
+"word": "customer",
+"form": "customers"
+},
+{
+"word": "strategy",
+"form": "strategy"
+},
+{
+"word": "display",
+"form": "display"
+},
+{
+"word": "visible",
+"form": "visible"
+},
+{
+"word": "urge",
+"form": "urge"
+},
+{
+"word": "purchase",
+"form": "purchase"
+},
+{
+"word": "impulse",
+"form": "impulse"
+},
+{
+"word": "aim",
+"form": "aimed"
+},
+{
+"word": "aware",
+"form": "aware"
+}
+]
+},
+"struct": {
+"passage": "Taiwan has one of the highest numbers of convenience stores per person in the world. [[1]]\n\nIn Taiwan, convenience stores offer much more than snacks and drinks. [[2]] Some even let customers wash clothes or print documents.\n\nMany stores also have seating areas. [[3]] On hot summer days, some people simply go there to enjoy the air conditioning.\n\nBecause they are open 24 hours a day, convenience stores also make people feel safe. [[4]] For many people in Taiwan, they are almost like a second home.",
+"sentences": [
+"In some cities, you can find two or three of them on the same street.",
+"People can pay bills, pick up packages, and buy train tickets there.",
+"Students often study or chat with friends there after school.",
+"Someone who feels lost or in danger at night can always go inside for help."
+]
+},
+"read": {
+"passage": "Supermarkets are carefully designed to make shoppers spend more. Next time you go shopping, look around, and you may notice some of these tricks.\n\nFirst, the most expensive products are usually placed at eye level, where they are easiest to see. Cheaper choices are often on the top or bottom shelves. Products for children, such as sugary cereal, are placed lower, right where kids can see and grab them.\n\nSecond, everyday items like milk and eggs are often located at the far end of the store. To get them, shoppers must walk through many aisles, which gives them more chances to pick up things they did not plan to buy.\n\nEven the music matters. Studies have shown that when stores play slow music, shoppers walk more slowly and spend more time, and money, inside.\n\nTo avoid these traps, experts suggest making a shopping list before you go and sticking to it. It also helps not to shop when you are hungry, since hungry shoppers tend to buy more snacks.",
+"questions": [
+{
+"q": "What is the passage mainly about?",
+"options": [
+"How supermarkets choose their music.",
+"Ways supermarkets encourage people to spend more.",
+"Why milk and eggs are expensive.",
+"How to start a supermarket business."
+],
+"answer": 1
+},
+{
+"q": "Where are the most expensive products usually placed?",
+"options": [
+"On the bottom shelves.",
+"Near the entrance.",
+"At eye level.",
+"At the far end of the store."
+],
+"answer": 2
+},
+{
+"q": "In paragraph 3, the word \"them\" in \"To get them\" refers to ______.",
+"options": [
+"everyday items like milk and eggs",
+"shoppers",
+"aisles",
+"stores"
+],
+"answer": 0
+},
+{
+"q": "According to the passage, what is a good way to avoid spending too much?",
+"options": [
+"Shopping when you are hungry.",
+"Listening to slow music.",
+"Buying products on the top shelves.",
+"Making a shopping list and following it."
+],
+"answer": 3
+}
+]
+},
+"mixed": {
+"title": "Grand Opening: FreshMart Convenience Store",
+"text": "FreshMart is opening a new store on Zhongshan Road on Saturday, March 1! To celebrate, we are offering special deals for the first week. All coffee will be half price from 7 to 10 a.m. every day. Customers who spend over NT$200 will receive a free reusable bag. In addition, the first 100 customers on opening day will get a gift card worth NT$50. Our new store has a large seating area, free Wi-Fi, and a self-service printer. We are open 24 hours a day, seven days a week. Come and visit us; we look forward to serving you!",
+"multi": {
+"q": "Which of the following are TRUE?",
+"options": [
+"Coffee is half price in the morning during the first week.",
+"Every customer gets a free gift card.",
+"Customers who spend over NT$200 get a free bag.",
+"The store closes at midnight.",
+"There is no seating area."
+],
+"answers": [
+0,
+2
+]
+},
+"fill": {
+"items": [
+{
+"sentence": "The new store is on ______ Road.",
+"answer": "Zhongshan"
+},
+{
+"sentence": "Customers who spend over NT$200 will receive a free ______ bag.",
+"answer": "reusable"
+},
+{
+"sentence": "The store has a self-service ______.",
+"answer": "printer"
+}
+]
+},
+"short": {
+"q": "What will the first 100 customers on opening day get?",
+"answer": "A gift card worth NT$50."
+}
+},
+"trans": [
+{
+"zh": "商店常把糖果放在顧客伸手可及的地方。",
+"en": "Stores often put candy within customers' reach.",
+"keys": [
+"within (...) reach",
+"customer"
+]
+},
+{
+"zh": "我們應該利用這個機會好好學英文。",
+"en": "We should take advantage of this chance to learn English well.",
+"keys": [
+"take advantage of"
+]
+}
+]
+}

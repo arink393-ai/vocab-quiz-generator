@@ -1,0 +1,312 @@
+{
+"lesson": "B1 L2",
+"topic": "Goodbye, John",
+"level": "senior high school",
+"vocab": [
+{
+"word": "relationship",
+"stem": "Ken and his father have a close ______; they talk about everything.",
+"answer": "relationship",
+"distractors": [
+"attention",
+"ignorance",
+"romance"
+]
+},
+{
+"word": "inspire",
+"stem": "Her story ______ many young people to follow their dreams.",
+"answer": "inspired",
+"distractors": [
+"denied",
+"ignored",
+"refreshed"
+]
+},
+{
+"word": "communicate",
+"stem": "Babies ______ by crying when they are hungry or tired.",
+"answer": "communicate",
+"distractors": [
+"deny",
+"ignore",
+"refresh"
+]
+},
+{
+"word": "throughout",
+"stem": "It rained ______ the night, so the streets were wet in the morning.",
+"answer": "throughout",
+"distractors": [
+"personally",
+"in case",
+"beneath"
+]
+},
+{
+"word": "refresh",
+"stem": "If the page doesn't load, try to ______ it.",
+"answer": "refresh",
+"distractors": [
+"deny",
+"respond",
+"satisfy"
+]
+},
+{
+"word": "romantic",
+"stem": "They had a ______ dinner by candlelight to celebrate their anniversary.",
+"answer": "romantic",
+"distractors": [
+"disappointed",
+"personal",
+"satisfying"
+]
+},
+{
+"word": "ignore",
+"stem": "Don't ______ the warning signs; the road ahead is dangerous.",
+"answer": "ignore",
+"distractors": [
+"inspire",
+"satisfy",
+"refresh"
+]
+},
+{
+"word": "deny",
+"stem": "The boy ______ breaking the window, but his friends said they saw him do it.",
+"answer": "denied",
+"distractors": [
+"inspired",
+"refreshed",
+"satisfied"
+]
+},
+{
+"word": "respond",
+"stem": "She still hasn't ______ to my message, so I'm not sure if she's coming.",
+"answer": "responded",
+"distractors": [
+"denied",
+"ignored",
+"inspired"
+]
+},
+{
+"word": "disappointed",
+"stem": "We were ______ that the concert was canceled because of the typhoon.",
+"answer": "disappointed",
+"distractors": [
+"romantic",
+"satisfying",
+"personal"
+]
+}
+],
+"cloze": {
+"passage": "When my best friend moved to another city, I felt very lonely. I didn't want to [[1]] with anyone else. [[2]], I stayed at home every weekend.\n\nOne day, I [[3]] my old diary and found many happy memories. I decided to call her. She said she missed me too. [[4]], she invited me to visit her during the summer. Now, whenever I feel sad, I know I can [[5]] her.",
+"blanks": [
+{
+"options": [
+"take off",
+"hang out",
+"give out",
+"work out"
+],
+"answer": 1
+},
+{
+"options": [
+"For example",
+"On the contrary",
+"In fact",
+"In case"
+],
+"answer": 2
+},
+{
+"options": [
+"went through",
+"got over",
+"looked after",
+"ran out of"
+],
+"answer": 0
+},
+{
+"options": [
+"Instead",
+"Otherwise",
+"In case",
+"In addition"
+],
+"answer": 3
+},
+{
+"options": [
+"turn down",
+"turn off",
+"turn to",
+"turn into"
+],
+"answer": 2
+}
+]
+},
+"fill": {
+"passage": "Ending a [[1]] is never easy, but how we do it matters. Today, many people choose to break up through a short text [[2]] rather than face to face. Some even simply stop replying, hoping the other person will get the hint. Experts say this way of ending things can be very hurtful. When someone [[3]] your calls and messages without explanation, you may keep checking your phone, [[4]] the screen again and again for a [[5]]. This can leave you confused and deeply [[6]]. Good [[7]] is the key to ending things kindly. Explaining your feelings honestly, even if it is difficult, shows respect for the other person. It also helps both people [[8]] what went wrong. If you are the one who has been left, try not to take it too [[9]]. Instead, [[10]] on the things you enjoy and spend time with people who care about you.",
+"blanks": [
+{
+"word": "relationship",
+"form": "relationship"
+},
+{
+"word": "message",
+"form": "message"
+},
+{
+"word": "ignore",
+"form": "ignores"
+},
+{
+"word": "refresh",
+"form": "refreshing"
+},
+{
+"word": "response",
+"form": "response"
+},
+{
+"word": "disappointed",
+"form": "disappointed"
+},
+{
+"word": "communication",
+"form": "communication"
+},
+{
+"word": "relate",
+"form": "relate"
+},
+{
+"word": "personally",
+"form": "personally"
+},
+{
+"word": "focus",
+"form": "focus"
+}
+]
+},
+"struct": {
+"passage": "Many teenagers spend hours chatting with friends online. [[1]] However, some experts worry that online chatting cannot fully replace face-to-face talks.\n\nWhen we talk in person, we can see each other's faces and hear each other's voices. [[2]] In a text message, however, a simple joke may be misunderstood.\n\nAnother problem is that people often feel less connected online. [[3]] As a result, they may feel lonely even with hundreds of online friends.\n\nSo what should we do? [[4]] That way, we can enjoy the best of both worlds.",
+"sentences": [
+"It is a fast and easy way to stay in touch.",
+"These help us understand the real feelings behind each other's words.",
+"They may share many messages but rarely talk about deeper feelings.",
+"Experts suggest using online chats to plan time to meet in person."
+]
+},
+"read": {
+"passage": "Have you ever had a friend who seems to be on the phone all the time, even when you are talking to them? This behavior has a name: \"phubbing,\" which comes from the words \"phone\" and \"snubbing.\" To snub someone means to ignore them in a rude way.\n\nPhubbing is common among people of all ages. You might see a family at a restaurant where every member is looking at a screen instead of talking. Or you might be telling a friend about your day while they keep scrolling through social media.\n\nAlthough the phubber may not mean to be rude, the other person often feels hurt and unimportant. Studies show that couples who phub each other often are less satisfied with their relationships. Friends, too, may feel that the person cares more about the phone than about them.\n\nThe good news is that phubbing is easy to fix. Try putting your phone away during meals and conversations. If you must answer an important call, say sorry and explain. These small actions show the people around you that they deserve your full attention.",
+"questions": [
+{
+"q": "What is the passage mainly about?",
+"options": [
+"How to choose a new phone.",
+"What phubbing is and why we should avoid it.",
+"Why families should eat at restaurants.",
+"How social media helps people make friends."
+],
+"answer": 1
+},
+{
+"q": "Where does the word \"phubbing\" come from?",
+"options": [
+"The name of a phone company.",
+"An old English story.",
+"The words \"phone\" and \"snubbing.\"",
+"A popular video game."
+],
+"answer": 2
+},
+{
+"q": "In paragraph 3, the word \"satisfied\" is closest in meaning to ______.",
+"options": [
+"happy with something",
+"worried about something",
+"tired of something",
+"surprised by something"
+],
+"answer": 0
+},
+{
+"q": "What does the author suggest in the last paragraph?",
+"options": [
+"People should never use their phones.",
+"Important calls should always be ignored.",
+"Phubbing cannot be changed.",
+"Small actions can show respect to the people around us."
+],
+"answer": 3
+}
+]
+},
+"mixed": {
+"title": "Phone-Free Friday",
+"text": "Our Student Council is starting a new event called Phone-Free Friday. Every Friday during lunch break, students are encouraged to put their phones away and spend time talking with friends. Board games, card games, and drawing materials will be available in the student center. Students who join the event can collect a stamp each week. After collecting five stamps, you can exchange them for a free drink at the school store. Don't worry: in case of an emergency, you can still use your phone. We hope this event will help everyone connect with their friends in person and enjoy a more relaxing lunch break.",
+"multi": {
+"q": "Which of the following are TRUE about Phone-Free Friday?",
+"options": [
+"It takes place during lunch break.",
+"Students must give their phones to teachers.",
+"Students can play board games in the student center.",
+"Students get a free drink every week.",
+"Phones cannot be used even in an emergency."
+],
+"answers": [
+0,
+2
+]
+},
+"fill": {
+"items": [
+{
+"sentence": "The event is organized by the Student ______.",
+"answer": "Council"
+},
+{
+"sentence": "Students can collect a ______ each week.",
+"answer": "stamp"
+},
+{
+"sentence": "The event hopes to help students ______ with their friends in person.",
+"answer": "connect"
+}
+]
+},
+"short": {
+"q": "What can students get after collecting five stamps?",
+"answer": "A free drink at the school store."
+}
+},
+"trans": [
+{
+"zh": "他忽略我的訊息時，我感到很失望。",
+"en": "I felt disappointed when he ignored my message.",
+"keys": [
+"disappointed",
+"ignore",
+"message"
+]
+},
+{
+"zh": "帶把傘吧，以防萬一下雨。",
+"en": "Take an umbrella in case it rains.",
+"keys": [
+"in case"
+]
+}
+]
+}

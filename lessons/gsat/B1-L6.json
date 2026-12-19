@@ -1,0 +1,315 @@
+{
+"lesson": "B1 L6",
+"topic": "Built for Freedom: The Statue of Liberty",
+"level": "senior high school",
+"vocab": [
+{
+"word": "remove",
+"stem": "Please ______ your shoes before you enter the room.",
+"answer": "remove",
+"distractors": [
+"celebrate",
+"attract",
+"symbolize"
+]
+},
+{
+"word": "celebrate",
+"stem": "We ______ my grandmother's 80th birthday with a big family dinner.",
+"answer": "celebrated",
+"distractors": [
+"removed",
+"represented",
+"attracted"
+]
+},
+{
+"word": "independence",
+"stem": "After years of war, the country finally won its ______.",
+"answer": "independence",
+"distractors": [
+"treatment",
+"landmark",
+"tourism"
+]
+},
+{
+"word": "monument",
+"stem": "A ______ was built in the park to remember the soldiers who died in the war.",
+"answer": "monument",
+"distractors": [
+"globe",
+"slavery",
+"treatment"
+]
+},
+{
+"word": "symbolize",
+"stem": "In many cultures, the color white ______ purity and peace.",
+"answer": "symbolizes",
+"distractors": [
+"removes",
+"attracts",
+"celebrates"
+]
+},
+{
+"word": "firmly",
+"stem": "Hold the rope ______ so that you don't fall.",
+"answer": "firmly",
+"distractors": [
+"globally",
+"unfairly",
+"symbolically"
+]
+},
+{
+"word": "ancient",
+"stem": "The museum displays tools used by people in ______ Egypt over 4,000 years ago.",
+"answer": "ancient",
+"distractors": [
+"global",
+"attractive",
+"independent"
+]
+},
+{
+"word": "unfair",
+"stem": "It's ______ that she has to do all the housework while her brother does nothing.",
+"answer": "unfair",
+"distractors": [
+"ancient",
+"global",
+"firm"
+]
+},
+{
+"word": "attract",
+"stem": "The lantern festival ______ thousands of visitors every year.",
+"answer": "attracts",
+"distractors": [
+"removes",
+"symbolizes",
+"represents"
+]
+},
+{
+"word": "landmark",
+"stem": "Taipei 101 is a famous ______ that can be seen from almost anywhere in the city.",
+"answer": "landmark",
+"distractors": [
+"slavery",
+"treatment",
+"independence"
+]
+}
+],
+"cloze": {
+"passage": "Last spring, my family and I [[1]] my aunt in New York. [[2]], she took us to see the city's most famous sights. [[3]] it was raining, we went to see the Statue of Liberty by boat.\n\nThere were [[4]] a thousand people waiting in line. My aunt told us that the city has changed a lot [[5]], but the statue still looks the same as it did when she was a child.",
+"blanks": [
+{
+"options": [
+"paid a visit to",
+"made fun of",
+"took care of",
+"got rid of"
+],
+"answer": 0
+},
+{
+"options": [
+"As a result",
+"As always",
+"At last",
+"In contrast"
+],
+"answer": 1
+},
+{
+"options": [
+"Because of",
+"As soon as",
+"Even though",
+"In order that"
+],
+"answer": 2
+},
+{
+"options": [
+"far from",
+"close to",
+"next to",
+"free of"
+],
+"answer": 1
+},
+{
+"options": [
+"at once",
+"in time",
+"for good",
+"over time"
+],
+"answer": 3
+}
+]
+},
+"fill": {
+"passage": "The Statue of Liberty is one of the most famous [[1]] in the world. It was a gift from France to the United States to [[2]] the 100th anniversary of American [[3]]. The statue shows a woman dressed in a robe like those worn in [[4]] Rome. In her right hand, she holds a torch high in the air, which [[5]] the light of freedom. In her left hand, she holds a tablet with the date July 4, 1776, written on it. At her feet lie broken chains, a [[6]] of the end of [[7]] and other [[8]] treatment. When the statue was completed in 1886, it was made of shiny brown copper. Over time, the copper turned green because of the air and rain. Today, the statue is one of the most popular [[9]] attractions in New York, drawing millions of visitors from across the [[10]] every year.",
+"blanks": [
+{
+"word": "monument",
+"form": "monuments"
+},
+{
+"word": "celebrate",
+"form": "celebrate"
+},
+{
+"word": "independence",
+"form": "independence"
+},
+{
+"word": "ancient",
+"form": "ancient"
+},
+{
+"word": "represent",
+"form": "represents"
+},
+{
+"word": "symbol",
+"form": "symbol"
+},
+{
+"word": "slavery",
+"form": "slavery"
+},
+{
+"word": "unfair",
+"form": "unfair"
+},
+{
+"word": "tourist",
+"form": "tourist"
+},
+{
+"word": "globe",
+"form": "globe"
+}
+]
+},
+"struct": {
+"passage": "Building the Statue of Liberty was a huge project that took many years. [[1]]\n\nThe statue was designed by a French artist named Frédéric Auguste Bartholdi. [[2]] Gustave Eiffel, who later built the Eiffel Tower, designed the strong iron frame inside it.\n\nThe statue was first built in France and then taken apart. [[3]] When they arrived in New York, workers put the pieces back together on a small island.\n\nThere was one more problem: money. [[4]] Thanks to him, thousands of ordinary people donated money, and the statue was finally completed in 1886.",
+"sentences": [
+"People from two countries worked together to make it possible.",
+"However, he needed help to make sure such a tall statue could stand firmly.",
+"Its pieces were packed into more than 200 boxes and sent across the Atlantic Ocean by ship.",
+"A newspaper owner named Joseph Pulitzer asked readers to give even a little money to build its base."
+]
+},
+"read": {
+"passage": "From 1892 to 1954, more than 12 million immigrants arrived in the United States through Ellis Island, a small island near the Statue of Liberty in New York Harbor. For many of them, the statue was the first thing they saw of their new home.\n\nAfter weeks at sea in crowded ships, the passengers would rush to the deck when the statue came into view. Many cried with joy. To them, the statue symbolized hope, freedom, and the chance of a better life.\n\nHowever, arriving did not mean they could stay. At Ellis Island, every newcomer had to pass a health check and answer questions about their plans. Doctors looked for signs of disease, and those who were seriously ill could be sent back. Most people passed within a few hours, but for some, the island became known as the \"Island of Tears.\"\n\nToday, Ellis Island is a museum. Visitors can walk through the same halls the immigrants once did, and many Americans search its records to learn about their own family history.",
+"questions": [
+{
+"q": "What is the passage mainly about?",
+"options": [
+"How the Statue of Liberty was built.",
+"Ellis Island and the immigrants who arrived there.",
+"Why ships were crowded in the past.",
+"How to search for family records online."
+],
+"answer": 1
+},
+{
+"q": "What did newcomers have to do at Ellis Island?",
+"options": [
+"Pay a large amount of money.",
+"Build their own houses.",
+"Pass a health check and answer questions.",
+"Learn to speak English fluently."
+],
+"answer": 2
+},
+{
+"q": "In paragraph 2, the phrase \"came into view\" is closest in meaning to ______.",
+"options": [
+"could be seen",
+"disappeared",
+"was built",
+"was destroyed"
+],
+"answer": 0
+},
+{
+"q": "Why was Ellis Island also called the \"Island of Tears\"?",
+"options": [
+"Because it rained there very often.",
+"Because the museum shows sad movies.",
+"Because the statue was made of tears.",
+"Because some people were not allowed to stay."
+],
+"answer": 3
+}
+]
+},
+"mixed": {
+"title": "Visiting the Statue of Liberty",
+"text": "The Statue of Liberty can only be reached by ferry from Battery Park in Manhattan or from Liberty State Park in New Jersey. Ferries leave every 20 to 30 minutes from 8:30 a.m. Tickets include a visit to both Liberty Island and Ellis Island. If you want to climb to the crown, you must book a special ticket in advance, as only a small number of visitors are allowed each day. There are 162 steps from the top of the base to the crown, and there is no elevator. Large bags are not allowed on the islands, so please pack lightly. All visitors must go through a security check before boarding.",
+"multi": {
+"q": "Which of the following are TRUE?",
+"options": [
+"Visitors must take a ferry to reach the statue.",
+"Tickets include only Liberty Island.",
+"A special ticket is needed to climb to the crown.",
+"There is an elevator to the crown.",
+"Large bags are welcome on the islands."
+],
+"answers": [
+0,
+2
+]
+},
+"fill": {
+"items": [
+{
+"sentence": "There is no ______ from the base to the crown.",
+"answer": "elevator"
+},
+{
+"sentence": "There are 162 ______ from the top of the base to the crown.",
+"answer": "steps"
+},
+{
+"sentence": "All visitors must go through a ______ check before boarding.",
+"answer": "security"
+}
+]
+},
+"short": {
+"q": "Why should visitors book crown tickets in advance?",
+"answer": "Because only a small number of visitors are allowed each day."
+}
+},
+"trans": [
+{
+"zh": "儘管下著雨，還是有很多遊客來參觀這個地標。",
+"en": "Even though it was raining, many tourists came to visit the landmark.",
+"keys": [
+"even though",
+"tourist",
+"landmark"
+]
+},
+{
+"zh": "隨著時間過去，這座雕像成為了自由的象徵。",
+"en": "Over time, the statue became a symbol of freedom.",
+"keys": [
+"over time",
+"statue",
+"symbol",
+"freedom"
+]
+}
+]
+}

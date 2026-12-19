@@ -1,0 +1,310 @@
+{
+"lesson": "B1 R3",
+"topic": "An Island's Beauty, an Islander's Duty",
+"level": "senior high school",
+"vocab": [
+{
+"word": "director",
+"stem": "The ______ told the actors to try the scene again with more feeling.",
+"answer": "director",
+"distractors": [
+"disaster",
+"industry",
+"conservation"
+]
+},
+{
+"word": "capture",
+"stem": "The photographer ______ the beauty of the sunrise over the sea.",
+"answer": "captured",
+"distractors": [
+"buried",
+"shed",
+"prevented"
+]
+},
+{
+"word": "proof",
+"stem": "Do you have any ______ that he took your money?",
+"answer": "proof",
+"distractors": [
+"scenery",
+"tragedy",
+"industry"
+]
+},
+{
+"word": "damage",
+"stem": "The typhoon caused serious ______ to farms in southern Taiwan.",
+"answer": "damage",
+"distractors": [
+"proof",
+"director",
+"masterpiece"
+]
+},
+{
+"word": "record",
+"stem": "The scientist ______ the temperature every hour during the experiment.",
+"answer": "recorded",
+"distractors": [
+"buried",
+"shed",
+"prevented"
+]
+},
+{
+"word": "bury",
+"stem": "The dog ______ its bone in the garden.",
+"answer": "buried",
+"distractors": [
+"captured",
+"recorded",
+"prevented"
+]
+},
+{
+"word": "prevent",
+"stem": "Washing your hands often can help ______ the spread of disease.",
+"answer": "prevent",
+"distractors": [
+"bury",
+"shed",
+"capture"
+]
+},
+{
+"word": "masterpiece",
+"stem": "Many people believe the Mona Lisa is Leonardo da Vinci's ______.",
+"answer": "masterpiece",
+"distractors": [
+"disaster",
+"conservation",
+"proof"
+]
+},
+{
+"word": "scenery",
+"stem": "We stopped the car to enjoy the beautiful mountain ______.",
+"answer": "scenery",
+"distractors": [
+"industry",
+"damage",
+"impact"
+]
+},
+{
+"word": "grateful",
+"stem": "I am very ______ to my teachers for all their help and support.",
+"answer": "grateful",
+"distractors": [
+"proper",
+"harmful",
+"messy"
+]
+}
+],
+"cloze": {
+"passage": "When Jenny [[1]] as a swimmer, she could [[2]] swim across a small pool. She practiced hard every day. Her coach was not disappointed when she lost her first race. [[3]], he praised her for trying her best.\n\nYears later, all her hard work [[4]]. She won a gold medal. Seeing her mother cry with joy in the crowd [[5]].",
+"blanks": [
+{
+"options": [
+"started out",
+"found out",
+"went out",
+"turned out"
+],
+"answer": 0
+},
+{
+"options": [
+"no longer",
+"barely",
+"rather",
+"already"
+],
+"answer": 1
+},
+{
+"options": [
+"As a result",
+"For example",
+"On the contrary",
+"In addition"
+],
+"answer": 2
+},
+{
+"options": [
+"paid off",
+"showed off",
+"took off",
+"set off"
+],
+"answer": 0
+},
+{
+"options": [
+"made her day",
+"broke the ice",
+"tore at her heart",
+"let her down"
+],
+"answer": 2
+}
+]
+},
+"fill": {
+"passage": "Chi Po-lin was a Taiwanese [[1]] who spent more than twenty years taking pictures of Taiwan from the air. He started out working for the government, taking aerial photos of roads and bridges. Over time, he began to notice something worrying: hills cut open by building projects, rivers dirtied by [[2]], and coastlines damaged by sand mining. These scenes tore at his heart. Chi decided to [[3]] these problems on film, so that everyone could see them. In 2013, he became a film [[4]] for the first time. His documentary, Beyond Beauty: Taiwan from Above, showed both the stunning [[5]] of the island and the serious [[6]] caused by human activity. It became one of the most successful documentaries in Taiwan's history and had a huge [[7]] on how people thought about the environment. Sadly, in 2017, Chi died in a helicopter crash while filming a second movie. His death was a great [[8]], but his work lives on. It reminds us that [[9]] is not only the government's job. On the contrary, it is the duty of every islander, and every one of us should be [[10]] for the beautiful island we call home.",
+"blanks": [
+{
+"word": "photographer",
+"form": "photographer"
+},
+{
+"word": "industry",
+"form": "industry"
+},
+{
+"word": "record",
+"form": "record"
+},
+{
+"word": "director",
+"form": "director"
+},
+{
+"word": "scenery",
+"form": "scenery"
+},
+{
+"word": "damage",
+"form": "damage"
+},
+{
+"word": "impact",
+"form": "impact"
+},
+{
+"word": "tragedy",
+"form": "tragedy"
+},
+{
+"word": "conservation",
+"form": "conservation"
+},
+{
+"word": "grateful",
+"form": "grateful"
+}
+]
+},
+"struct": {
+"passage": "Taking photos from the air is much harder than it looks. [[1]]\n\nFirst, the photographer must sit in a small helicopter for hours. [[2]] To get a clear shot, he or she often has to lean out of an open door.\n\nThe weather is another challenge. [[3]] Sometimes, a team waits for days just to get a few minutes of good light.\n\nFinally, aerial photography is very expensive. [[4]] Because of this, Chi Po-lin even sold his house to pay for his first film.",
+"sentences": [
+"It takes courage, patience, and a lot of money.",
+"The helicopter shakes and the wind is strong, which makes it difficult to hold the camera steady.",
+"Clouds, rain, or fog can easily block the view.",
+"Renting a helicopter can cost tens of thousands of dollars per hour."
+]
+},
+"read": {
+"passage": "Coral reefs are sometimes called the \"rainforests of the sea.\" Although they cover less than one percent of the ocean floor, they are home to about a quarter of all sea creatures. Taiwan's coasts, especially around Kenting and Green Island, have some beautiful reefs.\n\nUnfortunately, coral reefs around the world are in danger. When ocean water becomes too warm, corals push out the tiny plants that live inside them and give them their color. The corals then turn white, which is known as coral bleaching. If the water does not cool down soon, the corals may die.\n\nHuman activities also cause damage. Pollution from farms and factories flows into the sea, and some tourists break off pieces of coral or step on reefs while snorkeling. Even some sunscreens contain chemicals that can harm corals.\n\nThe good news is that people are taking action. Scientists are growing young corals and planting them on damaged reefs, and divers are cleaning up trash. Visitors can help too, by using reef-safe sunscreen and never touching the coral.",
+"questions": [
+{
+"q": "What is the passage mainly about?",
+"options": [
+"How to go snorkeling safely.",
+"The threats to coral reefs and ways to protect them.",
+"Why the ocean is getting warmer.",
+"How rainforests and coral reefs are different."
+],
+"answer": 1
+},
+{
+"q": "What happens during coral bleaching?",
+"options": [
+"Corals grow larger and stronger.",
+"Corals change from white to bright colors.",
+"Corals lose the tiny plants that give them color and turn white.",
+"Tourists clean the reefs with chemicals."
+],
+"answer": 2
+},
+{
+"q": "In paragraph 1, \"they\" in \"they are home to\" refers to ______.",
+"options": [
+"coral reefs",
+"rainforests",
+"sea creatures",
+"Taiwan's coasts"
+],
+"answer": 0
+},
+{
+"q": "According to the last paragraph, how can visitors help?",
+"options": [
+"By planting young corals themselves.",
+"By taking pieces of coral home.",
+"By swimming only in warm water.",
+"By using reef-safe sunscreen and not touching coral."
+],
+"answer": 3
+}
+]
+},
+"mixed": {
+"title": "Film Night: Beyond Beauty",
+"text": "The Environmental Club invites all students to a special screening of the documentary Beyond Beauty: Taiwan from Above. The film shows Taiwan's amazing scenery from the air, as well as the damage caused by pollution and overdevelopment. It will be shown on Friday, December 6, at 6:30 p.m. in the school auditorium. After the film, a guest speaker from a conservation group will share simple ways to protect our environment. Entry is free, and no registration is needed. Seats are limited, so please come early. Students who attend can write a 300-word reflection to receive one hour of service-learning credit.",
+"multi": {
+"q": "Which of the following are TRUE about the event?",
+"options": [
+"The film will be shown in the auditorium.",
+"Students must pay to watch the film.",
+"A guest speaker will talk after the film.",
+"Students need to register online.",
+"The event will start at 3:30 p.m."
+],
+"answers": [
+0,
+2
+]
+},
+"fill": {
+"items": [
+{
+"sentence": "The film shows Taiwan's amazing ______ from the air.",
+"answer": "scenery"
+},
+{
+"sentence": "The guest speaker comes from a ______ group.",
+"answer": "conservation"
+},
+{
+"sentence": "Students can write a 300-word ______ to receive credit.",
+"answer": "reflection"
+}
+]
+},
+"short": {
+"q": "Why should students come early?",
+"answer": "Because seats are limited."
+}
+},
+"trans": [
+{
+"zh": "他多年來的努力終於得到了回報。",
+"en": "His years of hard work finally paid off.",
+"keys": [
+"pay off"
+]
+},
+{
+"zh": "這裡的河流不再乾淨了。",
+"en": "The rivers here are no longer clean.",
+"keys": [
+"no longer"
+]
+}
+]
+}

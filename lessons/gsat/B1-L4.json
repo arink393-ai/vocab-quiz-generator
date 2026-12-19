@@ -1,0 +1,312 @@
+{
+"lesson": "B1 L4",
+"topic": "Sniffing Out More Than Just Bones",
+"level": "senior high school",
+"vocab": [
+{
+"word": "sensitive",
+"stem": "My skin is very ______, so I can only use mild soap.",
+"answer": "sensitive",
+"distractors": [
+"complete",
+"creative",
+"specific"
+]
+},
+{
+"word": "detect",
+"stem": "The machine can ______ even a tiny amount of smoke in the air.",
+"answer": "detect",
+"distractors": [
+"assign",
+"behave",
+"reward"
+]
+},
+{
+"word": "accomplish",
+"stem": "With hard work and teamwork, we ______ our goal of winning the championship.",
+"answer": "accomplished",
+"distractors": [
+"infected",
+"exposed",
+"assigned"
+]
+},
+{
+"word": "infected",
+"stem": "The doctor cleaned the cut carefully so that it would not become ______.",
+"answer": "infected",
+"distractors": [
+"creative",
+"keen",
+"specific"
+]
+},
+{
+"word": "locate",
+"stem": "With the help of a map app, we quickly ______ the restaurant.",
+"answer": "located",
+"distractors": [
+"exposed",
+"infected",
+"behaved"
+]
+},
+{
+"word": "reward",
+"stem": "As a ______ for his good grades, his parents bought him a new bike.",
+"answer": "reward",
+"distractors": [
+"disease",
+"location",
+"item"
+]
+},
+{
+"word": "predict",
+"stem": "It is hard to ______ the weather in the mountains; it changes very quickly.",
+"answer": "predict",
+"distractors": [
+"expose",
+"behave",
+"assign"
+]
+},
+{
+"word": "expose",
+"stem": "Don't ______ your skin to strong sunlight for too long.",
+"answer": "expose",
+"distractors": [
+"predict",
+"locate",
+"reward"
+]
+},
+{
+"word": "behavior",
+"stem": "The teacher praised the students for their good ______ during the field trip.",
+"answer": "behavior",
+"distractors": [
+"location",
+"disease",
+"infection"
+]
+},
+{
+"word": "assign",
+"stem": "The teacher ______ each group a different country to research.",
+"answer": "assigned",
+"distractors": [
+"exposed",
+"behaved",
+"detected"
+]
+}
+],
+"cloze": {
+"passage": "Last Sunday, I was walking in the park when, [[1]], it started to rain heavily. I ran to a small café nearby. Inside, I [[2]] an old friend from junior high school.\n\nWe had not met for years [[3]] our busy schedules. We talked for hours, and it [[4]] that we were going to the same university. Before leaving, we decided to [[5]] a plan to meet every month.",
+"blanks": [
+{
+"options": [
+"all of a sudden",
+"as usual",
+"in the end",
+"by the way"
+],
+"answer": 0
+},
+{
+"options": [
+"took after",
+"came across",
+"looked into",
+"gave up"
+],
+"answer": 1
+},
+{
+"options": [
+"instead of",
+"in spite of",
+"due to",
+"such as"
+],
+"answer": 2
+},
+{
+"options": [
+"took place",
+"made sense",
+"came true",
+"turned out"
+],
+"answer": 3
+},
+{
+"options": [
+"carry out",
+"run out",
+"put out",
+"give out"
+],
+"answer": 0
+}
+]
+},
+"fill": {
+"passage": "Dogs are famous for their noses. In fact, a dog's nose is thousands of times more [[1]] than a human's. Because of this special [[2]], dogs are often [[3]] to search for missing people after earthquakes or to [[4]] drugs at airports. In recent years, scientists have found that dogs can also smell certain [[5]]. When a person is sick, the body may give off special smells that humans cannot notice. Trained dogs can pick up these smells and [[6]] their trainers by sitting down or barking. In some studies, dogs could tell which people were [[7]] with a virus just by smelling their clothes. During training, each dog is given a [[8]] smell to look for. Whenever the dog finds it, it receives a [[9]], such as a treat or a favorite toy. Training a dog takes months, but the results can be amazing. Scientists hope that with the help of dogs, more diseases can be found early, before they become serious. It is truly a great [[10]].",
+"blanks": [
+{
+"word": "sensitive",
+"form": "sensitive"
+},
+{
+"word": "ability",
+"form": "ability"
+},
+{
+"word": "assign",
+"form": "assigned"
+},
+{
+"word": "detect",
+"form": "detect"
+},
+{
+"word": "disease",
+"form": "diseases"
+},
+{
+"word": "alert",
+"form": "alert"
+},
+{
+"word": "infected",
+"form": "infected"
+},
+{
+"word": "specific",
+"form": "specific"
+},
+{
+"word": "reward",
+"form": "reward"
+},
+{
+"word": "accomplishment",
+"form": "accomplishment"
+}
+]
+},
+"struct": {
+"passage": "Dogs are not the only animals with a keen sense of smell. [[1]]\n\nIn several African countries, a group has trained large rats to find landmines left over from past wars. [[2]] Because the rats are light, they do not set off the landmines when they walk over them.\n\nThe rats work quickly, too. [[3]] This saves a great deal of time and helps keep people safe.\n\nThe same rats can also detect a serious lung disease. [[4]] Thanks to these little heroes, many lives have been saved.",
+"sentences": [
+"Some rats, for example, are also excellent at finding things by smell.",
+"When a rat smells the explosive inside a landmine, it scratches the ground to show its trainer.",
+"A rat can search an area the size of a tennis court in about 30 minutes, while a person with a metal detector may need several days.",
+"By smelling samples taken from patients, they can help doctors find cases that were missed."
+]
+},
+"read": {
+"passage": "Most people know that guide dogs help blind people get around safely. But did you know that dogs can also help people with other health problems?\n\nSome dogs are trained to help people with diabetes, a disease that affects the amount of sugar in the blood. When a person's blood sugar becomes too low, the body gives off a special smell. A trained dog can detect this smell and alert its owner by pawing at them or bringing them a special item, like a small bag with medicine. This gives the owner time to eat something sweet before the problem becomes dangerous.\n\nOther dogs help people who have seizures, sudden attacks in which a person may fall and lose control of their body. Some of these dogs seem able to sense a seizure before it happens. They may lie next to their owner to keep them from falling or press a button to call for help.\n\nThese dogs need up to two years of training, and not every dog can complete it. Still, for many people, a medical alert dog is not only a helper but also a loyal friend.",
+"questions": [
+{
+"q": "What is the passage mainly about?",
+"options": [
+"How guide dogs are trained.",
+"Dogs that help people with health problems.",
+"Why dogs make good pets.",
+"How to treat diabetes."
+],
+"answer": 1
+},
+{
+"q": "How does a dog alert an owner with low blood sugar?",
+"options": [
+"By barking at strangers.",
+"By calling a doctor.",
+"By pawing at the owner or bringing a special item.",
+"By running away."
+],
+"answer": 2
+},
+{
+"q": "In paragraph 3, the word \"them\" in \"to keep them from falling\" refers to ______.",
+"options": [
+"the owners",
+"the dogs",
+"the buttons",
+"the attacks"
+],
+"answer": 0
+},
+{
+"q": "What can be inferred from the last paragraph?",
+"options": [
+"Any dog can become a medical alert dog.",
+"Medical alert dogs need only a few weeks of training.",
+"Medical alert dogs are only helpers, not friends.",
+"Training a medical alert dog is difficult and takes time."
+],
+"answer": 3
+}
+]
+},
+"mixed": {
+"title": "Volunteers Wanted: Animal Shelter",
+"text": "Do you love dogs? Happy Paws Animal Shelter is looking for student volunteers. Volunteers will help feed the dogs, clean their rooms, and take them for walks. Some volunteers will also be assigned to help with simple training, such as teaching dogs to sit and wait. Volunteers must be at least 15 years old and able to work for three hours every Saturday morning. Before starting, all volunteers need to complete a two-hour training class. No experience is needed, but you must be patient and gentle with animals. Volunteers will receive service-learning hours as a reward. Please apply online by September 20.",
+"multi": {
+"q": "Which of the following are TRUE?",
+"options": [
+"Volunteers will take dogs for walks.",
+"Volunteers must have experience with dogs.",
+"Volunteers must complete a training class first.",
+"Volunteers work every Sunday afternoon.",
+"Volunteers will be paid for their work."
+],
+"answers": [
+0,
+2
+]
+},
+"fill": {
+"items": [
+{
+"sentence": "Some volunteers will be ______ to help with simple training.",
+"answer": "assigned"
+},
+{
+"sentence": "Volunteers must be patient and ______ with animals.",
+"answer": "gentle"
+},
+{
+"sentence": "Volunteers will receive service-learning hours as a ______.",
+"answer": "reward"
+}
+]
+},
+"short": {
+"q": "How old must volunteers be?",
+"answer": "At least 15 years old."
+}
+},
+"trans": [
+{
+"zh": "結果那隻狗比我們想像的聰明。",
+"en": "It turned out that the dog was smarter than we thought.",
+"keys": [
+"turn out"
+]
+},
+{
+"zh": "科學家們進行了一項實驗，看狗能否偵測出疾病。",
+"en": "Scientists carried out an experiment to see whether dogs could detect diseases.",
+"keys": [
+"carry out",
+"detect",
+"disease"
+]
+}
+]
+}
