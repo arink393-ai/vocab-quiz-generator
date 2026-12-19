@@ -1,0 +1,313 @@
+{
+"lesson": "B2 L4",
+"topic": "Malala: Stronger Than Violence",
+"level": "senior high school",
+"vocab": [
+{
+"word": "forbid",
+"stem": "The school ______ students to use their phones during class.",
+"answer": "forbids",
+"distractors": [
+"recovers",
+"annoys",
+"establishes"
+]
+},
+{
+"word": "continue",
+"stem": "Despite the rain, the players ______ the game.",
+"answer": "continued",
+"distractors": [
+"forbade",
+"threatened",
+"annoyed"
+]
+},
+{
+"word": "equal",
+"stem": "All citizens should have ______ rights under the law.",
+"answer": "equal",
+"distractors": [
+"female",
+"regional",
+"persuasive"
+]
+},
+{
+"word": "annoy",
+"stem": "It really ______ me when people talk loudly on their phones in the library.",
+"answer": "annoys",
+"distractors": [
+"recovers",
+"establishes",
+"adopts"
+]
+},
+{
+"word": "threaten",
+"stem": "Rising sea levels ______ the homes of millions of people living near the coast.",
+"answer": "threaten",
+"distractors": [
+"recover",
+"persuade",
+"sign"
+]
+},
+{
+"word": "recover",
+"stem": "It took him three months to fully ______ from the car accident.",
+"answer": "recover",
+"distractors": [
+"forbid",
+"threaten",
+"establish"
+]
+},
+{
+"word": "persuade",
+"stem": "I finally ______ my parents to let me go camping with my friends.",
+"answer": "persuaded",
+"distractors": [
+"forbade",
+"recovered",
+"annoyed"
+]
+},
+{
+"word": "adopt",
+"stem": "Many schools have ______ new rules to reduce plastic waste.",
+"answer": "adopted",
+"distractors": [
+"recovered",
+"annoyed",
+"threatened"
+]
+},
+{
+"word": "ensure",
+"stem": "Please check your answers carefully to ______ that there are no mistakes.",
+"answer": "ensure",
+"distractors": [
+"annoy",
+"forbid",
+"recover"
+]
+},
+{
+"word": "establish",
+"stem": "The hospital was ______ in 1950 to serve people in the countryside.",
+"answer": "established",
+"distractors": [
+"persuaded",
+"annoyed",
+"forbidden"
+]
+}
+],
+"cloze": {
+"passage": "In many places, people still face unfair treatment because of their gender or race. Some brave people refuse to stay silent and choose to [[1]] against injustice. They [[2]] equal rights for everyone.\n\nAt first, few people [[3]] them. Some were even threatened by those in power, who wanted to [[4]] their freedom. Still, they never gave up, and slowly the world began to listen. [[5]] all the difficulties, they changed many lives.",
+"blanks": [
+{
+"options": [
+"speak out",
+"make out",
+"hand out",
+"carry out"
+],
+"answer": 0
+},
+{
+"options": [
+"call off",
+"call for",
+"call back",
+"call up"
+],
+"answer": 1
+},
+{
+"options": [
+"paid off",
+"looked after",
+"took notice of",
+"made up for"
+],
+"answer": 2
+},
+{
+"options": [
+"take after",
+"take over",
+"take off",
+"take away"
+],
+"answer": 3
+},
+{
+"options": [
+"Despite",
+"Because of",
+"Instead of",
+"According to"
+],
+"answer": 0
+}
+]
+},
+"fill": {
+"passage": "Malala Yousafzai was born in 1997 in the Swat Valley, a beautiful mountain [[1]] in Pakistan. Her father ran a girls' school and was its [[2]], and he believed that every child deserved an [[3]]. When Malala was eleven, the Taliban took [[4]] of the area. They [[5]] girls to go to school, and those who tried to [[6]] their studies faced great danger. Instead of keeping quiet, Malala began writing an online diary for the BBC about life under the Taliban, using a false name. As she became better known, the Taliban saw her as a [[7]]. In 2012, a gunman got on her school bus and shot her in the head. She was flown to England, where she had several [[8]] and slowly [[9]]. Instead of giving up, Malala became even stronger. In 2014, at just 17, she became the youngest person ever to receive the Nobel Peace Prize. She has used this [[10]] to speak out for girls' education around the world.",
+"blanks": [
+{
+"word": "region",
+"form": "region"
+},
+{
+"word": "principal",
+"form": "principal"
+},
+{
+"word": "education",
+"form": "education"
+},
+{
+"word": "control",
+"form": "control"
+},
+{
+"word": "forbid",
+"form": "forbade"
+},
+{
+"word": "continue",
+"form": "continue"
+},
+{
+"word": "threat",
+"form": "threat"
+},
+{
+"word": "surgery",
+"form": "surgeries"
+},
+{
+"word": "recover",
+"form": "recovered"
+},
+{
+"word": "honor",
+"form": "honor"
+}
+]
+},
+"struct": {
+"passage": "Around the world, millions of girls still do not go to school. [[1]]\n\nPoverty is one of the main reasons. [[2]] Some girls are also kept at home to do housework or care for younger brothers and sisters.\n\nIn some places, girls are forced to marry at a very young age. [[3]]\n\nEducating girls benefits everyone. [[4]] That is why many experts call girls' education one of the best investments a country can make.",
+"sentences": [
+"There are several reasons for this problem.",
+"When families cannot afford school for all their children, they often choose to educate their sons first.",
+"Once they are married, most of them stop going to school.",
+"Educated women tend to earn more, have healthier families, and help their communities grow."
+]
+},
+"read": {
+"passage": "On July 12, 2013, her sixteenth birthday, Malala Yousafzai stood before the United Nations in New York. Less than a year earlier, she had been shot by the Taliban for speaking out about girls' education. Now, she was speaking to young leaders from more than 100 countries.\n\nMalala did not speak with anger or hatred. Instead, she said that she did not even hate the man who had shot her. She explained that the attack had not changed her goals; it had only made her stronger and more determined. She called on world leaders to provide free education for every child and urged young people to use books and pens as their most powerful weapons.\n\nThe speech was met with a standing ovation, and the UN named the day \"Malala Day.\" Malala later established the Malala Fund, an organization that works to ensure that girls everywhere can receive twelve years of free, safe, and quality education.\n\nToday, Malala continues to travel the world, meeting girls who are fighting for their right to learn and sharing their stories with the world.",
+"questions": [
+{
+"q": "What is the passage mainly about?",
+"options": [
+"Malala's speech at the United Nations and her later work.",
+"The history of the United Nations.",
+"How the Taliban controlled Pakistan.",
+"Why Malala celebrated her birthday in New York."
+],
+"answer": 0
+},
+{
+"q": "What did Malala say about the man who shot her?",
+"options": [
+"She wanted him to be punished.",
+"She did not hate him.",
+"She had forgiven the Taliban leaders.",
+"She wanted to meet him."
+],
+"answer": 1
+},
+{
+"q": "In paragraph 3, a \"standing ovation\" most likely means ______.",
+"options": [
+"people leaving the room",
+"a long silence",
+"people standing up and clapping",
+"a sudden argument"
+],
+"answer": 2
+},
+{
+"q": "What is the goal of the Malala Fund?",
+"options": [
+"To build hospitals in Pakistan.",
+"To train young leaders for the UN.",
+"To help girls become famous writers.",
+"To ensure that girls receive twelve years of quality education."
+],
+"answer": 3
+}
+]
+},
+"mixed": {
+"title": "Book Drive: Pens and Books for Every Child",
+"text": "Our school's Global Citizens Club is collecting books and school supplies for children in rural areas of Nepal. We welcome storybooks and picture books in English, as well as new notebooks, pencils, and pens. Please do not donate textbooks or books with missing pages. You can bring your donations to the box in front of the school library from March 3 to March 21. All items will be sent to a partner school in Nepal at the end of March. Students who donate at least five items will receive a thank-you card designed by the children. Let's work together to ensure that every child can enjoy learning!",
+"multi": {
+"q": "Which of the following are TRUE?",
+"options": [
+"The club is collecting books for children in Nepal.",
+"Textbooks are welcome.",
+"Donations can be brought to a box in front of the library.",
+"Items will be sent at the beginning of March.",
+"Every donor will receive a gift card."
+],
+"answers": [
+0,
+2
+]
+},
+"fill": {
+"items": [
+{
+"sentence": "The club welcomes storybooks and ______ books in English.",
+"answer": "picture"
+},
+{
+"sentence": "Students should not donate books with missing ______.",
+"answer": "pages"
+},
+{
+"sentence": "The club wants to ______ that every child can enjoy learning.",
+"answer": "ensure"
+}
+]
+},
+"short": {
+"q": "What will students who donate at least five items receive?",
+"answer": "A thank-you card designed by the children."
+}
+},
+"trans": [
+{
+"zh": "她勇敢地為女孩受教育的權利發聲。",
+"en": "She bravely spoke out for girls' right to education.",
+"keys": [
+"speak out",
+"education"
+]
+},
+{
+"zh": "許多人呼籲政府採取新的政策。",
+"en": "Many people called for the government to adopt a new policy.",
+"keys": [
+"call for",
+"adopt",
+"policy"
+]
+}
+]
+}
