@@ -378,7 +378,8 @@
     <div class="field">
       <label id="srcLabel">第二大題句子來源</label>
       <div class="seg" id="srcSeg">
-        <button data-src="ai" class="on">✨ AI 生成</button>
+        <button data-src="paste">💬 貼到 AI 聊天</button>
+        <button data-src="ai" class="on">✨ Gemini 金鑰</button>
         <button data-src="photo">📷 課本例句</button>
         <button data-src="manual">✏️ 自己輸入</button>
       </div>
@@ -386,7 +387,13 @@
 
     <div id="aiBox">
       <div class="field">
-        <div class="hint">AI 生成使用你上方填入的 Gemini 金鑰，需連網路；沒有金鑰時請改用「自己輸入」。例句會依單字存入例句庫，多卷／重新抽題時自動重用、不會重複呼叫。</div>
+        <div class="hint">使用你上方填入的 Gemini 金鑰，需連網路；沒有金鑰（或額度用完）時請改用「貼到 AI 聊天」。例句會依單字存入例句庫，多卷／重新抽題時自動重用、不會重複呼叫。</div>
+      </div>
+    </div>
+
+    <div id="pasteSrcBox" style="display:none">
+      <div class="field">
+        <div class="hint">免費、免金鑰：按「產生考卷」會跳出視窗 → 複製指令貼到 ChatGPT／Gemini／Claude → 把回覆貼回來，就會替每個單字寫好例句。例句存進例句庫，多卷、「重新抽題」都會重用，不必再貼。</div>
       </div>
     </div>
 
@@ -394,13 +401,13 @@
       <div class="field">
         <label>為每個單字寫一句例句（用底線 <code>___</code> 代表空格）</label>
         <div id="manualInputs" class="manual-scroll"></div>
-        <div class="hint">每個單字一欄，可只填你要考的幾個；空著的字若被抽到第二大題會留空白行。空格寫成 <code>___</code>，沒寫系統會自動補在句尾。學測詞彙題會用單字原形當選項，例句請寫成填原形剛好的句子（例如 Kids ___ their puppy.）。</div>
+        <div class="hint">每個單字一欄，可只填你要考的幾個；沒有例句的字不會出在第二大題（會改抽有例句的字）。空格寫成 <code>___</code>，沒寫系統會自動補在句尾。學測詞彙題會用單字原形當選項，例句請寫成填原形剛好的句子（例如 Kids ___ their puppy.）。</div>
       </div>
     </div>
 
     <div id="photoSrcBox" style="display:none">
       <div class="field" style="margin-top:6px">
-        <div class="hint">將使用「拍照辨識」存入例句庫的課本例句；某個字若沒有對應例句會留空白行。請先在上方完成拍照辨識。</div>
+        <div class="hint">將使用「拍照辨識」存入例句庫的課本例句；沒有例句的字不會出在第二大題（會改抽有例句的字）。請先在上方完成拍照辨識。</div>
       </div>
     </div>
 
@@ -491,7 +498,7 @@
 <div id="pasteModal" class="modal-mask" style="display:none">
   <div class="modal" style="max-width:640px">
     <div class="modal-head">
-      <h2>用免費 AI 聊天出題</h2>
+      <h2 id="pasteTitle">用免費 AI 聊天出題</h2>
       <button class="modal-x" id="pasteClose" aria-label="關閉">✕</button>
     </div>
     <div class="tab-pane">
@@ -906,7 +913,7 @@ weather 天氣
 ready 準備好的`;
 
   let state = {
-    sentSource:'ai',   // ai | photo | manual（第二大題句子來源）
+    sentSource:'ai',   // paste | ai | photo | manual（第二大題句子來源）
     view:'q',          // q | a
     versions:[],       // 多卷：每卷 {sec1, sec3, sec2, bank}
     curVer:0,
@@ -985,6 +992,7 @@ ready 準備好的`;
     state.sentSource = b.dataset.src;
     [...$('srcSeg').children].forEach(c=>c.classList.toggle('on', c===b));
     $('aiBox').style.display     = state.sentSource==='ai' ? '' : 'none';
+    $('pasteSrcBox').style.display = state.sentSource==='paste' ? '' : 'none';
     $('manualBox').style.display = state.sentSource==='manual' ? '' : 'none';
     $('photoSrcBox').style.display = state.sentSource==='photo' ? '' : 'none';
     if(state.sentSource==='manual') buildManualInputs();
@@ -996,7 +1004,7 @@ ready 準備好的`;
     const g = state.mode==='gsat';
     $('basicOpts').style.display = g ? 'none' : '';
     $('gsatOpts').style.display  = g ? '' : 'none';
-    $('levelBox').style.display  = (g || state.sentSource==='ai') ? '' : 'none';
+    $('levelBox').style.display  = (g || state.sentSource==='ai' || state.sentSource==='paste') ? '' : 'none';
     $('srcLabel').textContent    = g ? '詞彙題出題來源' : '第二大題句子來源';
     [...$('modeSeg').children].forEach(c=>c.classList.toggle('on', c.dataset.mode===state.mode));
   }
@@ -1062,6 +1070,8 @@ ready 準備好的`;
 
   /* ---------- Gemini 免費 API ---------- */
   const getKey   = ()=> ($('geminiKey').value||'').trim();
+  // 沒有金鑰：句子來源預設「貼到 AI 聊天」（免費），避免第二大題沒有例句
+  if(!getKey()) $('srcSeg').querySelector('[data-src="paste"]').click();
   const getModel = ()=> $('geminiModel').value;
 
   async function geminiGenerate(parts, opt){
@@ -1147,6 +1157,10 @@ Return ONLY a JSON array, no markdown, no extra text:
     missing.forEach((w,i)=>{ state.bank[w.en.toLowerCase()]={sentence:got[i].sentence, answer:got[i].answer}; });
   }
 
+  function hasSentence(w){
+    const e = state.bank[w.en.toLowerCase()];
+    return !!(e && /_{2,}/.test(e.sentence||''));
+  }
   // 由例句庫取句子（無則留空白）
   function sentenceFor(w){
     const e = state.bank[w.en.toLowerCase()];
@@ -1243,7 +1257,7 @@ Return ONLY a JSON array, no markdown, no extra text:
       cfg.fill=Math.min(cfg.fill, single.length);
       if(cfg.fill<5){ say('err','文意選填至少需要 5 個單字（不含片語）：請取消勾選或補單字。'); return; }
     }
-    const aiVocab = !!cfg.vocab && state.sentSource==='ai';
+    const aiVocab = !!cfg.vocab && (state.sentSource==='ai' || state.sentSource==='paste');
     const aiKeys = keys.filter(k=>GSAT.SECTION[k].ai).concat(aiVocab?['vocab']:[]);
     if(way==='key' && aiKeys.length && !getKey()){
       say('err', `「${aiKeys.map(k=>GSAT.SECTION[k].name).join('、')}」需要 Gemini 金鑰。沒有金鑰的話，把「★AI 題型出題方式」改成「貼到 AI 聊天」即可免費出題。`);
@@ -1296,7 +1310,9 @@ Return ONLY a JSON array, no markdown, no extra text:
   const pendingKeys = () => Object.keys(pending.jobs).filter(k=>!pending.content[k]);
   const pastePromptFor = ks => GSAT.combine(ks.map(k=>({key:k, prompt:pending.jobs[k][0]()})));
   function openPaste(p){
-    pending=p;
+    pasteKind='gsat'; pending=p;
+    $('pasteTitle').textContent='用免費 AI 聊天出題';
+    $('pasteAnswer').placeholder='貼上 AI 回覆的 JSON（{ … }）';
     $('pastePrompt').value=pastePromptFor(Object.keys(p.jobs));
     $('pasteAnswer').value=''; $('pasteCopied').textContent='';
     updatePasteStatus(); $('pasteModal').style.display='flex';
@@ -1317,13 +1333,68 @@ Return ONLY a JSON array, no markdown, no extra text:
     try{ await navigator.clipboard.writeText(t); return true; }
     catch(_){ const ta=$('pastePrompt'); ta.focus(); ta.select(); try{ return document.execCommand('copy'); }catch(__){ return false; } }
   }
+  /* ---------- 📋 第二大題例句：貼到 AI 聊天（與學測共用同一個視窗） ---------- */
+  let pasteKind='gsat', sentMissing=[];
+  function sentPrompt(ws){
+    return `You write fill-in-the-blank sentences for an English vocabulary quiz for ${$('level').value} students in Taiwan.
+For EACH word or phrase below, write ONE natural English sentence of 8-15 words. The context must make the meaning clear, so that only this word or phrase fits the blank.
+Replace the target with exactly "________" (8 underscores). The blank must be filled by the word or phrase EXACTLY as it is listed (same spelling and same form). Do not use any other listed word in the sentence.
+Words (${ws.length}): ${ws.map(w=>w.en).join(' | ')}
+Return ONLY a JSON array with one item per word, in the same order, no markdown and no extra text:
+[{"word":"apple","sentence":"I ate a sweet ________ after lunch."}]`;
+  }
+  const sentLeft = () => sentMissing.filter(w=>!hasSentence(w));
+  function sentStatus(msg){
+    const all=sentMissing.length, left=sentLeft().length;
+    $('pasteStatus').className='status'+(msg?' err':'');
+    $('pasteStatus').textContent=`例句：${all-left}／${all} 個字完成`+(msg?'　'+msg:'');
+    const partial=left>0 && left<all;
+    $('pasteMissing').style.display=partial?'':'none';
+    $('pastePartial').style.display=partial?'':'none';
+  }
+  function openSentPaste(missing){
+    pasteKind='sent'; sentMissing=missing;
+    $('pasteTitle').textContent='用免費 AI 聊天寫例句（第二大題）';
+    $('pastePrompt').value=sentPrompt(missing);
+    $('pasteAnswer').value=''; $('pasteAnswer').placeholder='貼上 AI 回覆的 JSON（[ … ]）'; $('pasteCopied').textContent='';
+    sentStatus(); $('pasteModal').style.display='flex';
+    $('status').className='status';
+    $('status').textContent=`第二大題需要例句：請依視窗步驟，替 ${missing.length} 個字補例句（複製指令 → 貼到 AI 聊天 → 把回覆貼回來）。`;
+  }
+  function applySent(raw){
+    let arr;
+    try{ arr=parseJsonArray(raw); if(!Array.isArray(arr)) throw 0; }
+    catch(_){ sentStatus('看不懂這段回覆：請確認複製到整段 [ … ]，或請 AI「只輸出 JSON」後再貼一次'); return; }
+    const by={};
+    arr.forEach(it=>{ if(it && typeof it.word==='string' && typeof it.sentence==='string') by[it.word.trim().toLowerCase()]=it.sentence.trim(); });
+    sentLeft().forEach(w=>{
+      let s=by[w.en.toLowerCase()]; if(!s) return;
+      if(!/_{2,}/.test(s)){
+        const re=new RegExp('\\b'+w.en.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b','i');
+        if(!re.test(s)) return;
+        s=s.replace(re,'________');
+      }
+      if((s.match(/_{2,}/g)||[]).length!==1) return;
+      state.bank[w.en.toLowerCase()]={sentence:s.replace(/_{2,}/,'________'), answer:w.en};
+    });
+    const left=sentLeft();
+    if(!left.length){ closePaste(); generate(false); return; }
+    sentStatus(`還有 ${left.length} 個字沒有可用的例句（${left.slice(0,6).map(w=>w.en).join('、')}${left.length>6?'…':''}），可按「只複製還沒完成的」請 AI 補寫`);
+  }
+
   $('pasteCopy').addEventListener('click', async ()=>{ $('pasteCopied').textContent=(await copyPrompt())?'已複製 ✓':'請手動全選複製'; });
   $('pasteMissing').addEventListener('click', async ()=>{
+    if(pasteKind==='sent'){
+      $('pastePrompt').value=sentPrompt(sentLeft()); $('pasteAnswer').value='';
+      $('pasteCopied').textContent=(await copyPrompt())?'已複製「還沒完成的字」指令 ✓':'請手動全選複製';
+      return;
+    }
     $('pastePrompt').value=pastePromptFor(pendingKeys()); $('pasteAnswer').value='';
     $('pasteCopied').textContent=(await copyPrompt())?'已複製「還沒完成的題型」指令 ✓':'請手動全選複製';
   });
   $('pasteApply').addEventListener('click', ()=>{
     const raw=$('pasteAnswer').value.trim();
+    if(pasteKind==='sent'){ if(!raw) sentStatus('請先貼上 AI 的回覆'); else applySent(raw); return; }
     if(!raw){ updatePasteStatus(['請先貼上 AI 的回覆']); return; }
     let obj;
     try{ obj=GSAT.parseJson(raw); }catch(_){ updatePasteStatus(['看不懂這段回覆：請確認複製到整段 { … }，或請 AI「只輸出 JSON」後再貼一次']); return; }
@@ -1338,6 +1409,7 @@ Return ONLY a JSON array, no markdown, no extra text:
     updatePasteStatus(errs.concat(['可按「只複製還沒完成的題型」請 AI 補做']));
   });
   $('pastePartial').addEventListener('click', ()=>{
+    if(pasteKind==='sent'){ closePaste(); state.sentPasteSkip=true; generate(false); return; }
     const left=pendingKeys().map(k=>GSAT.SECTION[k].name);
     closePaste(); finishGsat(pending.content, pending.copies, left, pending.notes);
   });
@@ -1393,8 +1465,15 @@ Return ONLY a JSON array, no markdown, no extra text:
       return;
     }
 
-    // 第二大題句子：AI 需先把「所有單字」的例句補齊（多卷任何字都可能被抽到）
-    if(includeFill && state.sentSource==='ai'){
+    // 第二大題句子：先把「所有單字」的例句補齊（多卷任何字都可能被抽到）
+    // 貼到 AI 聊天（或選了金鑰卻沒填金鑰）：缺例句就開視窗請老師貼回覆
+    const usePaste = state.sentSource==='paste' || (state.sentSource==='ai' && !getKey());
+    if(includeFill && usePaste && !state.sentPasteSkip){
+      const missing = words.filter(w=>!hasSentence(w));
+      if(missing.length){ openSentPaste(missing); return; }
+    }
+    state.sentPasteSkip=false;
+    if(includeFill && state.sentSource==='ai' && !usePaste){
       $('genBtn').disabled=true; $('reshuffleBtn').disabled=true;
       status.className='status'; status.innerHTML='<span class="spinner"></span>AI 正在生成例句…';
       try{
@@ -1414,8 +1493,11 @@ Return ONLY a JSON array, no markdown, no extra text:
       const pool = shuffle(words);
       const sec1 = pool.slice(0, n1);
       const sec3 = pool.slice(n1, n1+n3);
-      const sec2 = includeFill ? sec1.map(sentenceFor) : [];
-      versions.push({ sec1, sec3, sec2, bank: shuffle(sec1.map(w=>w.en)) });
+      // 第二大題考第一大題的字；沒有例句的字改抽「兩大題都沒用到」且有例句的字，絕不印空白題
+      let s2w = includeFill ? sec1.filter(hasSentence) : [];
+      if(includeFill && s2w.length<n1) s2w = s2w.concat(pool.slice(n1+n3).filter(hasSentence).slice(0, n1-s2w.length));
+      const sec2 = s2w.map(sentenceFor);
+      versions.push({ sec1, sec3, sec2, bank: shuffle(s2w.map(w=>w.en)) });
     }
     state.versions = versions;
     state.curVer = 0;
@@ -1433,9 +1515,10 @@ Return ONLY a JSON array, no markdown, no extra text:
 
     // 提示：缺例句數（photo/manual）
     let note='';
-    if(includeFill && state.sentSource!=='ai'){
-      const miss = versions[0].sec2.filter(s=>s.sentence==='________').length;
-      if(miss) note=`（本卷 ${miss} 個字無例句，已留空白行，可「重新抽題」換字或補例句）`;
+    if(includeFill){
+      const got = Math.min(...versions.map(v=>v.sec2.length));
+      if(got===0) note=`第二大題沒有任何例句，已先略過。請把「第二大題句子來源」改成「貼到 AI 聊天」補例句後再產生。`;
+      else if(got<n1) note=`第二大題只有 ${got} 題有例句（設定 ${n1} 題），已只出有例句的題目。可用「貼到 AI 聊天」補齊後再產生。`;
     }
     status.className='status ok';
     status.textContent=(copies>1?`已產生 ${copies} 卷（甲／乙…）。`:'完成！')+'可切換「題目卷／答案卷」與版本並列印。'+(note?'　'+note:'');
@@ -1489,7 +1572,8 @@ Return ONLY a JSON array, no markdown, no extra text:
   function buildPaper(ver, showAns, verIdx){
     if(ver.gsat) return buildGsatPaper(ver, showAns, verIdx);
     const n1=ver.sec1.length, n3=ver.sec3.length;
-    const alloc = allocate(state.total, [n1, state.includeFill?n1:0, n3]);
+    const n2 = state.includeFill ? ver.sec2.length : 0;
+    const alloc = allocate(state.total, [n1, n2, n3]);
 
     let html = paperHead(showAns, verIdx);
 
@@ -1502,7 +1586,7 @@ Return ONLY a JSON array, no markdown, no extra text:
       </div>`;
 
     // 第二大題
-    if(state.includeFill){
+    if(n2){
       const bank = ver.bank.map(w=>`<span class="w">${esc(w)}</span>`).join('');
       let s2items='';
       ver.sec2.forEach(it=>{
@@ -1525,7 +1609,7 @@ Return ONLY a JSON array, no markdown, no extra text:
     if(n3){
       html += `
         <div class="q">
-          <div class="q-h">三、看中文寫英文 <span class="pts">（${ptsText(2,alloc)}）</span></div>
+          <div class="q-h">${n2?'三':'二'}、看中文寫英文 <span class="pts">（${ptsText(2,alloc)}）</span></div>
           <div class="q-desc">請在下方空格寫出對應的英文單字。</div>
           ${gridTable(ver.sec3.map(w=>({top:w.zh, ans:w.en})), showAns)}
         </div>`;
